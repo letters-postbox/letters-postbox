@@ -102,7 +102,7 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header Block with Clear Visual Hierarchy */}
+      {/* 1. Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
         {!activeRealm ? (
           <>
@@ -125,18 +125,33 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Plain Category Names (No Preposition, Balanced Hierarchy) */
-              <div className="flex flex-col items-center gap-4 font-poppins text-lg md:text-xl py-6 w-full max-w-xs mx-auto text-center">
-                {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
-                  <button
-                    key={realm}
-                    type="button"
-                    onClick={() => setActiveRealm(realm)}
-                    className="text-[#737373] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide lowercase"
-                  >
-                    {REALM_LABELS[realm]}
-                  </button>
-                ))}
+              /* Step 1: Conversational Comma-Separated Inline Categories */
+              <div className="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 font-poppins text-lg md:text-xl py-6 max-w-sm mx-auto text-center leading-relaxed">
+                <button
+                  type="button"
+                  onClick={() => setActiveRealm("corporate")}
+                  className="text-[#737373] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal lowercase"
+                >
+                  work
+                </button>
+                <span className="text-[#a39c93]">,</span>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveRealm("family")}
+                  className="text-[#737373] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal lowercase"
+                >
+                  family
+                </button>
+                <span className="text-[#a39c93]">, or</span>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveRealm("relationships")}
+                  className="text-[#737373] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal lowercase"
+                >
+                  relationships
+                </button>
               </div>
             ) : (
               /* Step 2: Focused Form View */
@@ -181,7 +196,7 @@ export default function PostboxPage() {
                     className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  {/* Left-Aligned Back Button & Clean Submit Button */}
+                  {/* Bottom Action Bar */}
                   <div className="flex justify-between items-center w-full pt-2">
                     <button
                       type="button"
