@@ -1,4 +1,4 @@
-"use client";
+  "use client";
 
 import React, { useState } from "react";
 
@@ -102,7 +102,7 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-5 py-10 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* Dynamic Dynamic Header Block */}
+      {/* Dynamic Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
         {!activeRealm ? (
           /* Initial Header */
@@ -115,15 +115,15 @@ export default function PostboxPage() {
             </p>
           </>
         ) : (
-          /* Selected Realm Header - Replaces "Hingang malalim." */
+          /* Selected Realm Header */
           <div className="space-y-1">
             <button
               type="button"
               onClick={() => setActiveRealm(null)}
-              className="font-sans text-xs text-[#8c857b] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 mb-1"
+              className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 mb-1 tracking-wide"
             >
               <span>←</span>
-              <span>Choose another context</span>
+              <span>Back to home</span>
             </button>
             <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
               {REALM_LABELS[activeRealm]}
@@ -144,7 +144,7 @@ export default function PostboxPage() {
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="px-4 py-2 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs"
+                    className="px-5 py-2.5 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs"
                   >
                     {REALM_LABELS[realm]}
                   </button>
