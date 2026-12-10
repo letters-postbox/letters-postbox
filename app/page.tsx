@@ -147,14 +147,17 @@ export default function PostboxPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&display=swap');
-        
-        .font-lora {
-          font-family: 'Lora', serif;
-        }
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
+      {/* Safe Lora Font Import */}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&display=swap"
+      />
 
+      <style>{`
+        .font-lora {
+          font-family: 'Lora', Georgia, serif;
+        }
         @keyframes softEntrance {
           0% {
             opacity: 0;
@@ -192,7 +195,7 @@ export default function PostboxPage() {
           </div>
         ) : (
           <div key="realm-header" className="animate-soft-fade">
-            <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
+            <h1 className="font-sans text-3xl md:text-4xl font-medium text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
           </div>
@@ -210,7 +213,7 @@ export default function PostboxPage() {
                   key={realm}
                   type="button"
                   onClick={() => setActiveRealm(realm)}
-                  className="text-[#737373] [@media(hover:hover)]:hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
+                  className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
                 >
                   {REALM_LABELS[realm]}
                 </button>
@@ -221,7 +224,7 @@ export default function PostboxPage() {
               <button
                 type="button"
                 onClick={() => setIsViewingCollective(true)}
-                className="font-sans text-xs text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] active:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide touch-manipulation select-none"
+                className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide touch-manipulation select-none cursor-pointer"
               >
                 Sulyap sa mga linya ng kapwa
               </button>
@@ -236,7 +239,7 @@ export default function PostboxPage() {
               {entries.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white border border-[#e8e6e1]/80 rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
+                  className="bg-white border border-[#e8e6e1] rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
                 >
                   <div className="flex items-center justify-between text-[10px] font-sans tracking-wider uppercase text-[#a39c93]">
                     <span>{REALM_LABELS[item.realm]}</span>
@@ -253,7 +256,7 @@ export default function PostboxPage() {
               <button
                 type="button"
                 onClick={() => setIsViewingCollective(false)}
-                className="font-sans text-xs text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
+                className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
               >
                 <span>←</span>
                 <span>Bumalik</span>
@@ -285,7 +288,7 @@ export default function PostboxPage() {
                   className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none ${
                     activeThreshold === tab.id
                       ? "bg-[#b0382b] text-white font-medium"
-                      : "bg-[#f2f0ea] text-[#737373] [@media(hover:hover)]:hover:bg-[#e8e5de]"
+                      : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
                   }`}
                 >
                   {tab.label}
@@ -301,7 +304,7 @@ export default function PostboxPage() {
                 <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
                   “{currentVignette.couplet}”
                 </p>
-                <p className="font-poppins text-xl md:text-2xl font-medium text-[#545454] leading-snug pt-1">
+                <p className="font-sans text-xl md:text-2xl font-medium text-[#545454] leading-snug pt-1">
                   {currentVignette.question}
                 </p>
               </div>
@@ -320,7 +323,7 @@ export default function PostboxPage() {
                 <button
                   type="button"
                   onClick={() => setActiveRealm(null)}
-                  className="font-sans text-xs text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
+                  className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
                 >
                   <span>←</span>
                   <span>Back to home</span>
@@ -331,7 +334,7 @@ export default function PostboxPage() {
                   disabled={!note.trim()}
                   className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 touch-manipulation select-none ${
                     note.trim()
-                      ? "bg-[#b0382b] text-white [@media(hover:hover)]:hover:bg-[#962e23] cursor-pointer shadow-sm"
+                      ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm"
                       : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                   }`}
                 >
@@ -346,7 +349,7 @@ export default function PostboxPage() {
         {isSubmitted && (
           <div className="animate-soft-fade space-y-10 py-4">
             <div className="text-center space-y-3">
-              <h2 className="font-poppins text-2xl font-medium text-[#545454]">
+              <h2 className="font-sans text-2xl font-medium text-[#545454]">
                 Received.
               </h2>
               <p className="font-sans text-sm text-[#737373] max-w-xs mx-auto leading-relaxed">
@@ -356,7 +359,7 @@ export default function PostboxPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="text-xs font-sans text-[#737373] [@media(hover:hover)]:hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none pt-1"
+                  className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none pt-1 cursor-pointer"
                 >
                   Drop another line
                 </button>
@@ -377,7 +380,7 @@ export default function PostboxPage() {
                 {entries.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white border border-[#e8e6e1]/80 rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
+                    className="bg-white border border-[#e8e6e1] rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
                   >
                     <div className="flex items-center justify-between text-[10px] font-sans tracking-wider uppercase text-[#a39c93]">
                       <span>{REALM_LABELS[item.realm]}</span>
@@ -400,7 +403,7 @@ export default function PostboxPage() {
           href="https://writeletterspostbox.substack.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-sans text-[11px] tracking-widest text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-block opacity-75 [@media(hover:hover)]:hover:opacity-100 touch-manipulation"
+          className="font-sans text-[11px] tracking-widest text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-block opacity-75 hover:opacity-100 touch-manipulation"
         >
           letters.postbox
         </a>
