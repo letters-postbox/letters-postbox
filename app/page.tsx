@@ -264,13 +264,13 @@ export default function PostboxPage() {
                 Received.
               </h2>
               <p className="font-sans text-sm text-[#737373] max-w-xs mx-auto leading-relaxed">
-                Dahan-dahan. Naisalin na ang iyong linya.
+                Dahan-dahan. At your own pace and time.
               </p>
-              <div>
+              <div className="pt-3">
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none pt-1 cursor-pointer"
+                  className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none cursor-pointer"
                 >
                   Drop another line
                 </button>
@@ -278,12 +278,9 @@ export default function PostboxPage() {
             </div>
 
             <div className="border-t border-[#e8e6e1] pt-8 space-y-4">
-              <div className="text-center space-y-1">
-                <p className="font-serif text-sm text-[#545454] font-medium">
-                  Mga Linya ng Kapwa
-                </p>
-                <p className="font-sans text-[11px] text-[#a39c93]">
-                  Quiet anonymous reflections from the postbox
+              <div className="text-center">
+                <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
+                  Other Small Shifts
                 </p>
               </div>
 
