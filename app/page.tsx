@@ -102,22 +102,42 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-5 py-10 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header */}
+      {/* Dynamic Dynamic Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
-        <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
-          Hingang malalim.
-        </h1>
-        <p className="font-sans text-xs md:text-sm text-[#737373] leading-relaxed">
-          Pwede kang matulala, manahimik, at mag-iwan ng linya.
-        </p>
+        {!activeRealm ? (
+          /* Initial Header */
+          <>
+            <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
+              Hingang malalim.
+            </h1>
+            <p className="font-sans text-xs md:text-sm text-[#737373] leading-relaxed">
+              Pwede kang matulala, manahimik, at mag-iwan ng linya.
+            </p>
+          </>
+        ) : (
+          /* Selected Realm Header - Replaces "Hingang malalim." */
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => setActiveRealm(null)}
+              className="font-sans text-xs text-[#8c857b] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 mb-1"
+            >
+              <span>←</span>
+              <span>Choose another context</span>
+            </button>
+            <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
+              {REALM_LABELS[activeRealm]}
+            </h1>
+          </div>
+        )}
       </header>
 
-      {/* 2. Main Area */}
+      {/* Main Interaction Container */}
       <div className="max-w-md mx-auto w-full my-auto py-6">
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Initial Clean Realm Selection */
+              /* Step 1: Initial 3 Category Choice */
               <div className="flex justify-center items-center gap-3 font-sans text-sm py-8">
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
@@ -131,30 +151,19 @@ export default function PostboxPage() {
                 ))}
               </div>
             ) : (
-              /* Step 2: Streamlined Single-Line Controls + Form */
+              /* Step 2: Focused View - Thresholds + Prompt + Textarea */
               <div className="space-y-6 transition-all duration-300">
-                {/* Single Horizontal Strip (Realm Switcher + Thresholds) */}
-                <div className="flex flex-wrap justify-center items-center gap-2 font-sans text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setActiveRealm(null)}
-                    className="font-semibold text-[#545454] bg-[#f2f0ea] px-3 py-1 rounded-full hover:bg-[#e8e5de] cursor-pointer flex items-center gap-1 transition-colors"
-                  >
-                    <span>{REALM_LABELS[activeRealm]}</span>
-                    <span className="text-[10px] text-[#b0382b]">✕</span>
-                  </button>
-
-                  <span className="text-[#e2dfd7]">•</span>
-
+                {/* Threshold Pills */}
+                <div className="flex justify-center gap-2 font-sans text-xs">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveThreshold(tab.id)}
-                      className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                         activeThreshold === tab.id
                           ? "bg-[#b0382b] text-white font-medium"
-                          : "text-[#737373] hover:text-[#545454]"
+                          : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
                       }`}
                     >
                       {tab.label}
@@ -162,7 +171,7 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Compact Prompt Block */}
+                {/* Prompt Block */}
                 {currentVignette && (
                   <div className="text-center space-y-1.5 pt-1">
                     <p className="font-sans text-xs italic text-[#737373]">
@@ -203,7 +212,7 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Success Screen */
+          /* Confirmation Screen */
           <div className="text-center space-y-5 py-8">
             <h2 className="font-poppins text-2xl font-medium text-[#545454]">
               Received.
