@@ -71,7 +71,7 @@ export default function PostboxPage() {
       <div className="max-w-xl mx-auto w-full my-auto py-6">
         {!isSubmitted ? (
           <div className="bg-white border border-[#e8e6e1] rounded-2xl p-6 md:p-10 shadow-xs transition-all duration-300">
-            {/* Threshold Tabs - Clean Text Pills (No Emojis) */}
+            {/* Threshold Tabs */}
             <nav className="flex justify-center gap-2 font-sans text-xs md:text-sm mb-8">
               {THRESHOLDS.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -108,7 +108,7 @@ export default function PostboxPage() {
                 <textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="Isulat mo dito..."
+                  placeholder="Type here..."
                   rows={5}
                   className="w-full bg-[#faf9f6] border border-[#e2dfd7] rounded-xl p-4 md:p-5 text-base text-[#545454] placeholder-[#a39c93] focus:outline-none focus:border-[#b0382b] focus:ring-1 focus:ring-[#b0382b] transition-all resize-none font-sans leading-relaxed"
                 />
@@ -125,7 +125,7 @@ export default function PostboxPage() {
                       : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                   }`}
                 >
-                  <span>Leave it here</span>
+                  <span>Share it here</span>
                   <span>➔</span>
                 </button>
               </div>
