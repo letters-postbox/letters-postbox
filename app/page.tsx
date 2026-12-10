@@ -18,32 +18,8 @@ interface PostboxEntry {
   text: string;
 }
 
-const INITIAL_COLLECTIVE_ENTRIES: PostboxEntry[] = [
-  {
-    id: "1",
-    realm: "corporate",
-    threshold: "huminga",
-    text: "Sinabi kong 'hindi muna ngayon' sa karagdagang task pagpatak ng 6 PM.",
-  },
-  {
-    id: "2",
-    realm: "family",
-    threshold: "dumaloy",
-    text: "Tumahimik na lang muna sa group chat imbes na sumalo ng gulo.",
-  },
-  {
-    id: "3",
-    realm: "relationships",
-    threshold: "tumindig",
-    text: "Pinili kong 'wag magpaliwanag nang paulit-ulit ngayong gabi.",
-  },
-  {
-    id: "4",
-    realm: "corporate",
-    threshold: "dumaloy",
-    text: "Inamin kong pagod na ako bago pa ako tuluyang maglaho.",
-  },
-];
+// Zero dummy entries: purong malinis at walang natitirang halimbawa!
+const INITIAL_COLLECTIVE_ENTRIES: PostboxEntry[] = [];
 
 const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
   corporate: {
@@ -162,19 +138,35 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
+      <style>{`
+        @keyframes softEntrance {
+          0% {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-soft-fade {
+          animation: softEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      `}</style>
+
       {/* 1. Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
         {isSubmitted ? (
-          <div key="submitted-header" className="space-y-2">
+          <div key="submitted-header" className="animate-soft-fade space-y-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Received.
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              Dahan-dahan. At your own pace and time.
+              Close the tab and gently return to your day.
             </p>
           </div>
         ) : !activeRealm ? (
-          <div key="home-header" className="space-y-2">
+          <div key="home-header" className="animate-soft-fade space-y-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
@@ -183,7 +175,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header">
+          <div key="realm-header" className="animate-soft-fade">
             <h1 className="font-sans text-3xl md:text-4xl font-medium text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -199,7 +191,7 @@ export default function PostboxPage() {
               /* Step 1: Categories */
               <div
                 key="home-categories"
-                className="flex flex-col items-center gap-5 md:gap-6 font-serif text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
+                className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-serif text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
               >
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
@@ -214,7 +206,7 @@ export default function PostboxPage() {
               </div>
             ) : (
               /* Step 2: Form View */
-              <div key={activeRealm} className="space-y-6">
+              <div key={activeRealm} className="animate-soft-fade space-y-6">
                 <div className="flex justify-center gap-2 font-sans text-xs">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -235,7 +227,7 @@ export default function PostboxPage() {
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="text-center space-y-4 pt-2 pb-1"
+                    className="animate-soft-fade text-center space-y-4 pt-2 pb-1"
                   >
                     <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
                       &ldquo;{currentVignette.couplet}&rdquo;
@@ -282,48 +274,59 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Confirmation Screen + Collective Feed */
-          <div className="space-y-8 py-2">
+          /* Confirmation Screen + Nuanced Collective Feed */
+          <div className="animate-soft-fade space-y-8 py-2">
             {/* Other Small Shifts Section */}
-            <div className="space-y-4">
-              <div className="text-center pb-1">
+            <div className="space-y-5">
+              <div className="text-center space-y-1 pb-1">
                 <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
                   Other Small Shifts
                 </p>
+                <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide">
+                  Mga tahimik na galaw ng kapwa
+                </p>
               </div>
 
-              <div className="space-y-3">
-                {entries.slice(0, visibleCount).map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-white border border-[#e8e6e1] rounded-xl p-4 space-y-2 text-left shadow-sm transition-all relative"
-                  >
-                    <div className="flex items-center justify-between text-[10px] font-sans tracking-wider uppercase text-[#a39c93]">
-                      <div className="flex items-center gap-1.5">
-                        <span>{REALM_LABELS[item.realm]}</span>
-                        <span>•</span>
-                        <span className="capitalize">{item.threshold}</span>
+              {entries.length === 0 ? (
+                <div className="bg-white/60 border border-dashed border-[#e8e6e1] rounded-xl p-6 text-center">
+                  <p className="font-sans text-xs text-[#a39c93] italic">
+                    Tahimik pa ang espasyo. Ang iyong linya ang unang naitala.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {entries.slice(0, visibleCount).map((item) => (
+                    <div
+                      key={item.id}
+                      className="bg-white border border-[#e8e6e1] rounded-xl p-4.5 space-y-2 text-left shadow-sm transition-all relative"
+                    >
+                      <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
+                        <div className="flex items-center gap-1.5">
+                          <span>{REALM_LABELS[item.realm]}</span>
+                          <span>•</span>
+                          <span className="capitalize">{item.threshold}</span>
+                        </div>
+                        
+                        {/* Secret Admin Mode Hide Button */}
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            onClick={() => handleHideEntry(item.id)}
+                            className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
+                            title="Hide entry"
+                          >
+                            [hide]
+                          </button>
+                        )}
                       </div>
-                      
-                      {/* Quiet Hide Button - ONLY visible in Secret Admin Mode */}
-                      {isAdmin && (
-                        <button
-                          type="button"
-                          onClick={() => handleHideEntry(item.id)}
-                          className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
-                          title="Hide entry"
-                        >
-                          [hide]
-                        </button>
-                      )}
-                    </div>
 
-                    <p className="font-sans text-sm text-[#545454] leading-relaxed">
-                      &ldquo;{item.text}&rdquo;
-                    </p>
-                  </div>
-                ))}
-              </div>
+                      <p className="font-sans text-sm text-[#545454] leading-relaxed">
+                        &ldquo;{item.text}&rdquo;
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* View More Option */}
               {visibleCount < entries.length && (
@@ -345,7 +348,7 @@ export default function PostboxPage() {
       {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-6 pb-2 space-y-3">
         {isSubmitted && (
-          <div>
+          <div className="animate-soft-fade">
             <button
               type="button"
               onClick={handleReset}
