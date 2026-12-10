@@ -338,31 +338,35 @@ export default function PostboxPage() {
                 </div>
               )}
             </div>
-
-            {/* Drop Another Line Option - Placed at the bottom */}
-            <div className="text-center pt-4 border-t border-[#e8e6e1]/80">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none cursor-pointer"
-              >
-                Drop another line
-              </button>
-            </div>
           </div>
         )}
       </div>
 
-      {/* 3. Micro-Footer */}
-      <footer className="text-center pt-4 pb-2">
-        <a
-          href="https://writeletterspostbox.substack.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-sans text-[11px] tracking-widest text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-block opacity-75 hover:opacity-100 touch-manipulation"
-        >
-          letters.postbox
-        </a>
+      {/* 3. Micro-Footer Area */}
+      <footer className="text-center pt-6 pb-2 space-y-3">
+        {isSubmitted && (
+          <div>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="text-xs font-sans text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-1"
+            >
+              <span>&larr;</span>
+              <span>Home</span>
+            </button>
+          </div>
+        )}
+
+        <div>
+          <a
+            href="https://writeletterspostbox.substack.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-[11px] tracking-widest text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-block opacity-75 hover:opacity-100 touch-manipulation"
+          >
+            letters.postbox
+          </a>
+        </div>
       </footer>
     </main>
   );
