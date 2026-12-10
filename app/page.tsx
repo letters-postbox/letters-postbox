@@ -1,4 +1,4 @@
-    "use client";
+  "use client";
 
 import React, { useState } from "react";
 
@@ -125,16 +125,16 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Pure Editorial Typography (No Box Borders) */
+              /* Step 1: Visceral Locative "sa" Options (No Box Borders, No Italics) */
               <div className="flex flex-col items-center gap-5 font-poppins text-xl md:text-2xl py-6 w-full max-w-xs mx-auto text-center">
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="text-[#737373] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal italic tracking-wide"
+                    className="text-[#737373] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide"
                   >
-                    in {REALM_LABELS[realm].toLowerCase()}
+                    sa {REALM_LABELS[realm].toLowerCase()}
                   </button>
                 ))}
               </div>
@@ -181,7 +181,7 @@ export default function PostboxPage() {
                     className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  {/* Strictly Left-Aligned Back Button & Right-Aligned Action */}
+                  {/* Strictly Left-Aligned Back Button & Clean Button Without Arrow */}
                   <div className="flex justify-between items-center w-full pt-2">
                     <button
                       type="button"
@@ -195,14 +195,13 @@ export default function PostboxPage() {
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-5 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-1.5 ${
+                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 ${
                         note.trim()
                           ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
-                      <span>Leave it here</span>
-                      <span>➔</span>
+                      Leave it here
                     </button>
                   </div>
                 </form>
