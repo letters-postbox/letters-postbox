@@ -7,7 +7,6 @@ type Threshold = "huminga" | "dumaloy" | "tumindig";
 interface PromptData {
   id: Threshold;
   label: string;
-  emoji: string;
   subtitle: string;
   question: string;
 }
@@ -16,21 +15,18 @@ const THRESHOLDS: PromptData[] = [
   {
     id: "huminga",
     label: "Huminga",
-    emoji: "🌿",
     subtitle: "Threshold 1 • Body Check-In",
     question: "What small weight did you set down today?",
   },
   {
     id: "dumaloy",
     label: "Dumaloy",
-    emoji: "🍃",
     subtitle: "Threshold 2 • Letting Flow",
     question: "What small, imperfect step did you take today?",
   },
   {
     id: "tumindig",
     label: "Tumindig",
-    emoji: "🪵",
     subtitle: "Threshold 3 • Quiet Sovereignty",
     question: "What quiet boundary did you hold today?",
   },
@@ -55,31 +51,27 @@ export default function PostboxPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-[#2B2927] flex flex-col justify-between px-4 py-10 md:py-16 selection:bg-[#B0382B]/15 selection:text-[#B0382B]">
-      {/* Substack Style Header */}
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-4 py-10 md:py-16 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
+      {/* Header Container */}
       <header className="max-w-xl mx-auto w-full text-center space-y-3 pt-2">
-        <div className="inline-flex items-center justify-center gap-2 font-sans text-xs tracking-widest uppercase text-[#8C857B] font-semibold">
-          <span>Letters.Postbox</span>
-          <span className="text-[#C5BEB5]">•</span>
-          <span>Sanctuary Field Note</span>
-        </div>
-
-        <h1 className="text-3xl md:text-4xl font-serif font-normal text-[#1A1918] tracking-tight leading-tight">
-          Hingang malalim.
+        <h1 className="font-poppins text-2xl md:text-3xl font-semibold text-[#545454] tracking-tight">
+          Letters.Postbox
         </h1>
-
-        <p className="text-base font-serif italic text-[#6E675F] max-w-md mx-auto leading-relaxed">
-          Pwede kang matulala, manahimik, at mag-iwan ng linya.
-        </p>
-
-        <div className="w-12 h-[1px] bg-[#E2DCD5] mx-auto pt-2" />
+        <div className="space-y-1">
+          <p className="font-poppins text-lg md:text-xl font-medium text-[#545454]">
+            Hingang malalim.
+          </p>
+          <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed">
+            Pwede kang matulala, manahimik, at mag-iwan ng linya.
+          </p>
+        </div>
       </header>
 
-      {/* Canva Sanctuary Card Container */}
+      {/* Main Sanctuary Card Container */}
       <div className="max-w-xl mx-auto w-full my-auto py-6">
         {!isSubmitted ? (
-          <div className="bg-white border border-[#EAE5DF] rounded-2xl p-6 md:p-10 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] transition-all duration-300">
-            {/* Canva Style Threshold Tabs */}
+          <div className="bg-white border border-[#e8e6e1] rounded-2xl p-6 md:p-10 shadow-xs transition-all duration-300">
+            {/* Threshold Tabs - Clean Text Pills (No Emojis) */}
             <nav className="flex justify-center gap-2 font-sans text-xs md:text-sm mb-8">
               {THRESHOLDS.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -88,30 +80,29 @@ export default function PostboxPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 py-2 rounded-full transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+                    className={`px-5 py-2 rounded-full transition-all duration-200 cursor-pointer font-medium ${
                       isActive
-                        ? "bg-[#B0382B] text-white shadow-sm font-medium"
-                        : "bg-[#F4F0EB] text-[#6E675F] hover:bg-[#EAE4DD]"
+                        ? "bg-[#b0382b] text-white shadow-xs"
+                        : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
                     }`}
                   >
-                    <span>{tab.emoji}</span>
-                    <span>{tab.label}</span>
+                    {tab.label}
                   </button>
                 );
               })}
             </nav>
 
-            {/* Substack Pullquote Prompt */}
+            {/* Prompt Section */}
             <div className="text-center space-y-2 mb-8 px-2">
-              <span className="block font-sans text-xs uppercase tracking-wider text-[#9E978C] font-medium">
+              <span className="block font-sans text-xs uppercase tracking-wider text-[#737373] font-medium">
                 {currentPrompt.subtitle}
               </span>
-              <p className="text-xl md:text-2xl font-serif font-normal text-[#1A1918] leading-snug">
+              <p className="font-poppins text-xl md:text-2xl font-medium text-[#545454] leading-snug">
                 “{currentPrompt.question}”
               </p>
             </div>
 
-            {/* Writing Field */}
+            {/* Textarea Form */}
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="relative">
                 <textarea
@@ -119,19 +110,19 @@ export default function PostboxPage() {
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Isulat mo dito..."
                   rows={5}
-                  className="w-full bg-[#FAF8F5] border border-[#E2DCD5] rounded-xl p-4 md:p-5 text-base text-[#2B2927] placeholder-[#A39C93] focus:outline-none focus:border-[#B0382B] focus:ring-1 focus:ring-[#B0382B] transition-all resize-none font-serif leading-relaxed"
+                  className="w-full bg-[#faf9f6] border border-[#e2dfd7] rounded-xl p-4 md:p-5 text-base text-[#545454] placeholder-[#a39c93] focus:outline-none focus:border-[#b0382b] focus:ring-1 focus:ring-[#b0382b] transition-all resize-none font-sans leading-relaxed"
                 />
               </div>
 
-              {/* Action Button */}
+              {/* Submit Button */}
               <div className="flex justify-end items-center">
                 <button
                   type="submit"
                   disabled={!note.trim()}
                   className={`px-7 py-3 rounded-full font-sans text-xs tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-2 ${
                     note.trim()
-                      ? "bg-[#B0382B] text-white hover:bg-[#942E23] cursor-pointer shadow-sm"
-                      : "bg-[#EAE5DF] text-[#A8A197] cursor-not-allowed"
+                      ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-xs"
+                      : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                   }`}
                 >
                   <span>Leave it here</span>
@@ -142,21 +133,18 @@ export default function PostboxPage() {
           </div>
         ) : (
           /* Success Screen */
-          <div className="bg-white border border-[#EAE5DF] rounded-2xl p-8 md:p-12 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] text-center space-y-6 my-4">
-            <div className="w-10 h-10 bg-[#F4F0EB] text-[#B0382B] rounded-full flex items-center justify-center mx-auto text-lg">
-              🌿
-            </div>
-            <h2 className="text-2xl md:text-3xl font-serif font-normal text-[#1A1918]">
+          <div className="bg-white border border-[#e8e6e1] rounded-2xl p-8 md:p-12 shadow-xs text-center space-y-6 my-4">
+            <h2 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
               Received.
             </h2>
-            <p className="text-base font-serif italic text-[#6E675F] max-w-sm mx-auto leading-relaxed">
+            <p className="font-sans text-base text-[#737373] max-w-sm mx-auto leading-relaxed">
               Dahan-dahan. You may close this tab and return to your day.
             </p>
             <div className="pt-2">
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-xs font-sans text-[#8C857B] hover:text-[#B0382B] underline underline-offset-4 transition-colors font-medium tracking-wide uppercase"
+                className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors font-medium tracking-wide uppercase"
               >
                 Drop another line
               </button>
@@ -164,6 +152,13 @@ export default function PostboxPage() {
           </div>
         )}
       </div>
+
+      {/* Micro Footer */}
+      <footer className="max-w-xl mx-auto w-full text-center pt-4 font-sans">
+        <p className="text-xs text-[#737373] tracking-wide">
+          Dahan dahan. At your own pace and time.
+        </p>
+      </footer>
     </main>
   );
 }
