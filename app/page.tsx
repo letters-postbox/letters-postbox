@@ -1,4 +1,4 @@
-"use client";
+      "use client";
 
 import React, { useState } from "react";
 
@@ -102,10 +102,27 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header Block (Ultra-Soft 1s Transition) */}
-      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2 transition-all duration-1000 ease-in-out">
+      {/* Custom Keyframe Styles for Smooth 1s Entrance */}
+      <style jsx global>{`
+        @keyframes softEntrance {
+          0% {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-soft-fade {
+          animation: softEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      `}</style>
+
+      {/* 1. Header Block */}
+      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
         {!activeRealm ? (
-          <div key="home-header" className="animate-fade-in space-y-2">
+          <div key="home-header" className="animate-soft-fade space-y-2">
             <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
               Hingang malalim.
             </h1>
@@ -114,7 +131,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-fade-in">
+          <div key="realm-header" className="animate-soft-fade">
             <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -127,27 +144,27 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Capitalized Main Categories with Generous Space */
+              /* Step 1: Capitalized Main Categories */
               <div
                 key="home-categories"
-                className="animate-fade-in flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center transition-all duration-1000 ease-in-out"
+                className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
               >
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-500 cursor-pointer font-normal tracking-wide"
+                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer font-normal tracking-wide"
                   >
                     {REALM_LABELS[realm]}
                   </button>
                 ))}
               </div>
             ) : (
-              /* Step 2: Focused Form View (Un-hurried Entrance) */
+              /* Step 2: Focused Form View with Ultra-Soft Entrance */
               <div
                 key={activeRealm}
-                className="animate-fade-in space-y-6 transition-all duration-1000 ease-in-out"
+                className="animate-soft-fade space-y-6"
               >
                 {/* Threshold Pills */}
                 <div className="flex justify-center gap-2 font-sans text-xs">
@@ -156,7 +173,7 @@ export default function PostboxPage() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveThreshold(tab.id)}
-                      className={`px-4 py-1.5 rounded-full transition-all duration-500 cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                         activeThreshold === tab.id
                           ? "bg-[#b0382b] text-white font-medium"
                           : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
@@ -171,7 +188,7 @@ export default function PostboxPage() {
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-fade-in text-center space-y-4 pt-2 pb-1 transition-all duration-700"
+                    className="animate-soft-fade text-center space-y-4 pt-2 pb-1"
                   >
                     <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
                       “{currentVignette.couplet}”
@@ -206,7 +223,7 @@ export default function PostboxPage() {
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-500 ${
+                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 ${
                         note.trim()
                           ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
@@ -221,7 +238,7 @@ export default function PostboxPage() {
           </div>
         ) : (
           /* Confirmation Screen */
-          <div className="animate-fade-in text-center space-y-5 py-8 transition-all duration-1000">
+          <div className="animate-soft-fade text-center space-y-5 py-8">
             <h2 className="font-poppins text-2xl font-medium text-[#545454]">
               Received.
             </h2>
