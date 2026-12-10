@@ -101,9 +101,9 @@ export default function PostboxPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header Block */}
-      <header className="max-w-lg mx-auto w-full text-center space-y-3 pt-2">
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-16 md:py-24 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
+      {/* Header Block */}
+      <header className="max-w-lg mx-auto w-full text-center space-y-3 pt-4">
         <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
           Hingang malalim.
         </h1>
@@ -112,15 +112,15 @@ export default function PostboxPage() {
         </p>
       </header>
 
-      {/* 2. Main Interaction Container */}
-      <div className="max-w-lg mx-auto w-full my-auto py-8 space-y-8">
+      {/* Main Container */}
+      <div className="max-w-lg mx-auto w-full my-auto py-10 space-y-8">
         {!isSubmitted ? (
           <div className="space-y-8">
-            {/* Step 1: Unselected Category State */}
+            {/* Step 1: Initial State - Clean Prompt */}
             {!activeRealm ? (
-              <div className="space-y-6 text-center py-6">
-                <p className="font-sans text-xs uppercase tracking-widest text-[#a39c93]">
-                  Pumili ng konteksto ngayong araw
+              <div className="space-y-6 text-center py-4">
+                <p className="font-sans text-sm text-[#737373] italic">
+                  Sense where you are right now.
                 </p>
                 <div className="flex justify-center gap-3 font-sans text-sm">
                   {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
@@ -136,11 +136,11 @@ export default function PostboxPage() {
                 </div>
               </div>
             ) : (
-              /* Step 2: Selected Realm Badge & Focused Form */
+              /* Step 2: Selected Realm State */
               <div className="space-y-8 transition-all duration-300">
                 {/* Active Category Badge */}
                 <div className="flex justify-center items-center gap-2 font-sans text-xs">
-                  <span className="text-[#a39c93]">Konteksto:</span>
+                  <span className="text-[#a39c93]">Context:</span>
                   <span className="font-semibold text-[#545454] bg-[#f2f0ea] px-3.5 py-1 rounded-full">
                     {REALM_LABELS[activeRealm]}
                   </span>
@@ -149,7 +149,7 @@ export default function PostboxPage() {
                     onClick={() => setActiveRealm(null)}
                     className="text-[#b0382b] hover:underline cursor-pointer ml-1 text-[11px]"
                   >
-                    (Palitan)
+                    (Switch)
                   </button>
                 </div>
 
@@ -183,7 +183,7 @@ export default function PostboxPage() {
                   </div>
                 )}
 
-                {/* Input & Action */}
+                {/* Textarea Form */}
                 <form onSubmit={handleSubmit} className="space-y-6 pt-1">
                   <textarea
                     value={note}
@@ -232,13 +232,6 @@ export default function PostboxPage() {
           </div>
         )}
       </div>
-
-      {/* 3. Footer */}
-      <footer className="max-w-lg mx-auto w-full text-center font-sans pt-6">
-        <p className="text-xs tracking-widest uppercase font-semibold text-[#8c857b]">
-          Letters.Postbox
-        </p>
-      </footer>
     </main>
   );
 }
