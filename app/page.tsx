@@ -1,4 +1,4 @@
-    "use client";
+"use client";
 
 import React, { useState } from "react";
 
@@ -144,7 +144,7 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Capitalized Main Categories (Fixed 1-Tap Trigger) */
+              /* Step 1: Capitalized Main Categories */
               <div
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
@@ -258,16 +258,15 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer */}
+      {/* 3. Micro-Footer Linked directly to writeletterspostbox.substack.com */}
       <footer className="text-center pt-4 pb-2">
         <a
-          href="https://letters.substack.com"
+          href="https://writeletterspostbox.substack.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-sans text-[11px] tracking-widest text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-flex items-center gap-1 opacity-75 [@media(hover:hover)]:hover:opacity-100 touch-manipulation"
+          className="font-sans text-[11px] tracking-widest text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-block opacity-75 [@media(hover:hover)]:hover:opacity-100 touch-manipulation"
         >
-          <span>letters.postbox</span>
-          <span className="text-[9px]">↗</span>
+          letters.postbox
         </a>
       </footer>
     </main>
