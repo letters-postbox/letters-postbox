@@ -116,7 +116,6 @@ export default function PostboxPage() {
   const [activeThreshold, setActiveThreshold] = useState<Threshold>("huminga");
   const [note, setNote] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isViewingCollective, setIsViewingCollective] = useState(false);
   const [entries, setEntries] = useState<PostboxEntry[]>(INITIAL_COLLECTIVE_ENTRIES);
 
   const currentVignette = activeRealm
@@ -143,12 +142,11 @@ export default function PostboxPage() {
     setIsSubmitted(false);
     setActiveRealm(null);
     setActiveThreshold("huminga");
-    setIsViewingCollective(false);
   };
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
-      {/* Safe Lora Font Import */}
+      {/* Safe Font Import */}
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&display=swap"
@@ -175,22 +173,13 @@ export default function PostboxPage() {
 
       {/* 1. Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
-        {!activeRealm && !isViewingCollective ? (
+        {!activeRealm ? (
           <div key="home-header" className="animate-soft-fade space-y-2">
             <h1 className="font-lora text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
             <p className="font-sans text-base md:text-lg text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
               Pwede kang matulala, manahimik, at mag-iwan ng linya.
-            </p>
-          </div>
-        ) : isViewingCollective ? (
-          <div key="collective-header" className="animate-soft-fade space-y-2">
-            <h1 className="font-lora text-2xl md:text-3xl font-normal text-[#545454]">
-              Mga Linya ng Kapwa
-            </h1>
-            <p className="font-sans text-xs text-[#a39c93]">
-              Quiet anonymous reflections from the postbox
             </p>
           </div>
         ) : (
@@ -204,149 +193,96 @@ export default function PostboxPage() {
 
       {/* 2. Main Interaction Area */}
       <div className="max-w-md mx-auto w-full my-auto py-6">
-        {/* VIEW A: HOME & OPEN VIEWING LINK */}
-        {!activeRealm && !isViewingCollective && (
-          <div key="home-view" className="animate-soft-fade text-center space-y-8">
-            <div className="flex flex-col items-center gap-5 md:gap-6 font-lora text-xl md:text-2xl py-4 w-full max-w-xs mx-auto">
-              {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
-                <button
-                  key={realm}
-                  type="button"
-                  onClick={() => setActiveRealm(realm)}
-                  className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
-                >
-                  {REALM_LABELS[realm]}
-                </button>
-              ))}
-            </div>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => setIsViewingCollective(true)}
-                className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide touch-manipulation select-none cursor-pointer"
-              >
-                Sulyap sa mga linya ng kapwa
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* VIEW B: DIRECT OPEN VIEWING (COLLECTIVE FEED) */}
-        {isViewingCollective && !isSubmitted && (
-          <div key="collective-view" className="animate-soft-fade space-y-6">
-            <div className="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
-              {entries.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-white border border-[#e8e6e1] rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
-                >
-                  <div className="flex items-center justify-between text-[10px] font-sans tracking-wider uppercase text-[#a39c93]">
-                    <span>{REALM_LABELS[item.realm]}</span>
-                    <span className="capitalize">{item.threshold}</span>
-                  </div>
-                  <p className="font-sans text-sm text-[#545454] leading-relaxed">
-                    “{item.text}”
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-between items-center w-full pt-4 border-t border-[#e8e6e1]">
-              <button
-                type="button"
-                onClick={() => setIsViewingCollective(false)}
-                className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
-              >
-                <span>←</span>
-                <span>Bumalik</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setIsViewingCollective(false);
-                  setActiveRealm("corporate");
-                }}
-                className="px-5 py-2 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm touch-manipulation select-none transition-all duration-300"
-              >
-                Mag-iwan ng linya
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* VIEW C: FORM ENTRY VIEW */}
-        {activeRealm && !isSubmitted && (
-          <div key={activeRealm} className="animate-soft-fade space-y-6">
-            <div className="flex justify-center gap-2 font-sans text-xs">
-              {THRESHOLD_LABELS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveThreshold(tab.id)}
-                  className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none ${
-                    activeThreshold === tab.id
-                      ? "bg-[#b0382b] text-white font-medium"
-                      : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            {currentVignette && (
+        {!isSubmitted ? (
+          <div>
+            {!activeRealm ? (
+              /* Step 1: Lora Categories */
               <div
-                key={`${activeRealm}-${activeThreshold}`}
-                className="animate-soft-fade text-center space-y-4 pt-2 pb-1"
+                key="home-categories"
+                className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-lora text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
               >
-                <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
-                  “{currentVignette.couplet}”
-                </p>
-                <p className="font-sans text-xl md:text-2xl font-medium text-[#545454] leading-snug pt-1">
-                  {currentVignette.question}
-                </p>
+                {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+                  <button
+                    key={realm}
+                    type="button"
+                    onClick={() => setActiveRealm(realm)}
+                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
+                  >
+                    {REALM_LABELS[realm]}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              /* Step 2: Form View */
+              <div key={activeRealm} className="animate-soft-fade space-y-6">
+                <div className="flex justify-center gap-2 font-sans text-xs">
+                  {THRESHOLD_LABELS.map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveThreshold(tab.id)}
+                      className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none ${
+                        activeThreshold === tab.id
+                          ? "bg-[#b0382b] text-white font-medium"
+                          : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                {currentVignette && (
+                  <div
+                    key={`${activeRealm}-${activeThreshold}`}
+                    className="animate-soft-fade text-center space-y-4 pt-2 pb-1"
+                  >
+                    <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
+                      “{currentVignette.couplet}”
+                    </p>
+                    <p className="font-sans text-xl md:text-2xl font-medium text-[#545454] leading-snug pt-1">
+                      {currentVignette.question}
+                    </p>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4 pt-1">
+                  <textarea
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    placeholder="Write here..."
+                    rows={5}
+                    className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
+                  />
+
+                  <div className="flex justify-between items-center w-full pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveRealm(null)}
+                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
+                    >
+                      <span>←</span>
+                      <span>Back to home</span>
+                    </button>
+
+                    <button
+                      type="submit"
+                      disabled={!note.trim()}
+                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 touch-manipulation select-none ${
+                        note.trim()
+                          ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm"
+                          : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
+                      }`}
+                    >
+                      Leave it here
+                    </button>
+                  </div>
+                </form>
               </div>
             )}
-
-            <form onSubmit={handleSubmit} className="space-y-4 pt-1">
-              <textarea
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="Write here..."
-                rows={5}
-                className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
-              />
-
-              <div className="flex justify-between items-center w-full pt-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveRealm(null)}
-                  className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
-                >
-                  <span>←</span>
-                  <span>Back to home</span>
-                </button>
-
-                <button
-                  type="submit"
-                  disabled={!note.trim()}
-                  className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 touch-manipulation select-none ${
-                    note.trim()
-                      ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm"
-                      : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
-                  }`}
-                >
-                  Leave it here
-                </button>
-              </div>
-            </form>
           </div>
-        )}
-
-        {/* VIEW D: CONFIRMATION SCREEN + COLLECTIVE FEED */}
-        {isSubmitted && (
+        ) : (
+          /* Confirmation Screen + Collective Feed */
           <div className="animate-soft-fade space-y-10 py-4">
             <div className="text-center space-y-3">
               <h2 className="font-sans text-2xl font-medium text-[#545454]">
