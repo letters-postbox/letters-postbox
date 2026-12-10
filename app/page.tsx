@@ -102,8 +102,14 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* Custom Keyframe Styles for Smooth Entrance */}
+      {/* Import Substack's Classic Lora Font & Custom Keyframe Entrance */}
       <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&display=swap');
+        
+        .font-lora {
+          font-family: 'Lora', serif;
+        }
+
         @keyframes softEntrance {
           0% {
             opacity: 0;
@@ -123,7 +129,8 @@ export default function PostboxPage() {
       <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
         {!activeRealm ? (
           <div key="home-header" className="animate-soft-fade space-y-2">
-            <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
+            {/* Lora Font (Exact Match with Substack Classic Theme) */}
+            <h1 className="font-lora text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
             <p className="font-sans text-base md:text-lg text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
@@ -144,10 +151,10 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Capitalized Main Categories */
+              /* Step 1: Lora Font for Home Categories (Substack Classic Match) */
               <div
                 key="home-categories"
-                className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
+                className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-lora text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
               >
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
@@ -161,7 +168,7 @@ export default function PostboxPage() {
                 ))}
               </div>
             ) : (
-              /* Step 2: Focused Form View */
+              /* Step 2: Focused Form View (Poppins / Inter) */
               <div
                 key={activeRealm}
                 className="animate-soft-fade space-y-6"
@@ -258,7 +265,7 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer Linked directly to writeletterspostbox.substack.com */}
+      {/* 3. Micro-Footer */}
       <footer className="text-center pt-4 pb-2">
         <a
           href="https://writeletterspostbox.substack.com/"
