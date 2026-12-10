@@ -101,7 +101,7 @@ export default function PostboxPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-5 py-10 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
       {/* 1. Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
         {!activeRealm ? (
@@ -125,7 +125,7 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Vertical Main Categories on Home with Abundant Space */
+              /* Step 1: Vertical Main Categories on Home */
               <div className="flex flex-col items-center gap-3.5 font-sans text-base py-6 w-full max-w-xs mx-auto">
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
@@ -139,7 +139,7 @@ export default function PostboxPage() {
                 ))}
               </div>
             ) : (
-              /* Step 2: Focused View - Thresholds + Balanced Subtext + Form */
+              /* Step 2: Focused View */
               <div className="space-y-6 transition-all duration-300">
                 {/* Threshold Pills */}
                 <div className="flex justify-center gap-2 font-sans text-xs">
@@ -159,7 +159,7 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Prompt Block: Balanced Subtext Size & Spacing */}
+                {/* Prompt Block */}
                 {currentVignette && (
                   <div className="text-center space-y-4 pt-2 pb-1">
                     <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
@@ -176,17 +176,17 @@ export default function PostboxPage() {
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    placeholder="Type here..."
+                    placeholder="Write here..."
                     rows={5}
                     className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  {/* Bottom Actions Row */}
-                  <div className="flex justify-between items-center pt-2">
+                  {/* Responsive Bottom Actions */}
+                  <div className="flex flex-col-reverse sm:flex-row justify-between items-center gap-3 sm:gap-0 pt-2">
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
-                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 tracking-wide"
+                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 tracking-wide py-1"
                     >
                       <span>←</span>
                       <span>Back to home</span>
@@ -195,13 +195,13 @@ export default function PostboxPage() {
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-7 py-2.5 rounded-full font-sans text-xs tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-2 ${
+                      className={`px-5 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-1.5 self-end sm:self-auto ${
                         note.trim()
                           ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
-                      <span>Share it here</span>
+                      <span>Leave it here</span>
                       <span>➔</span>
                     </button>
                   </div>
