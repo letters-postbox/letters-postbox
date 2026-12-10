@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 type Realm = "corporate" | "family" | "relationships";
 type Threshold = "huminga" | "dumaloy" | "tumindig";
@@ -118,6 +118,16 @@ export default function PostboxPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
   const [entries, setEntries] = useState<PostboxEntry[]>(INITIAL_COLLECTIVE_ENTRIES);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "true") {
+        setIsAdmin(true);
+      }
+    }
+  }, []);
 
   const currentVignette = activeRealm
     ? VIGNETTE_MATRIX[activeRealm][activeThreshold]
@@ -295,15 +305,17 @@ export default function PostboxPage() {
                         <span className="capitalize">{item.threshold}</span>
                       </div>
                       
-                      {/* Quiet Hide Button for Moderation */}
-                      <button
-                        type="button"
-                        onClick={() => handleHideEntry(item.id)}
-                        className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
-                        title="Hide entry"
-                      >
-                        [hide]
-                      </button>
+                      {/* Quiet Hide Button - ONLY visible in Secret Admin Mode */}
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          onClick={() => handleHideEntry(item.id)}
+                          className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
+                          title="Hide entry"
+                        >
+                          [hide]
+                        </button>
+                      )}
                     </div>
 
                     <p className="font-sans text-sm text-[#545454] leading-relaxed">
