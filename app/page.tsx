@@ -1,4 +1,4 @@
-      "use client";
+    "use client";
 
 import React, { useState } from "react";
 
@@ -101,13 +101,13 @@ export default function PostboxPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* Custom Keyframe Styles for Smooth 1s Entrance */}
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
+      {/* Custom Keyframe Styles for Smooth Entrance */}
       <style jsx global>{`
         @keyframes softEntrance {
           0% {
             opacity: 0;
-            transform: translateY(8px);
+            transform: translateY(6px);
           }
           100% {
             opacity: 1;
@@ -140,11 +140,11 @@ export default function PostboxPage() {
       </header>
 
       {/* 2. Main Interaction Area */}
-      <div className="max-w-md mx-auto w-full my-auto py-8">
+      <div className="max-w-md mx-auto w-full my-auto py-6">
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Capitalized Main Categories */
+              /* Step 1: Capitalized Main Categories (Fixed 1-Tap Trigger) */
               <div
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
@@ -154,14 +154,14 @@ export default function PostboxPage() {
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer font-normal tracking-wide"
+                    className="text-[#737373] [@media(hover:hover)]:hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
                   >
                     {REALM_LABELS[realm]}
                   </button>
                 ))}
               </div>
             ) : (
-              /* Step 2: Focused Form View with Ultra-Soft Entrance */
+              /* Step 2: Focused Form View */
               <div
                 key={activeRealm}
                 className="animate-soft-fade space-y-6"
@@ -173,10 +173,10 @@ export default function PostboxPage() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveThreshold(tab.id)}
-                      className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none ${
                         activeThreshold === tab.id
                           ? "bg-[#b0382b] text-white font-medium"
-                          : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
+                          : "bg-[#f2f0ea] text-[#737373] [@media(hover:hover)]:hover:bg-[#e8e5de]"
                       }`}
                     >
                       {tab.label}
@@ -214,7 +214,7 @@ export default function PostboxPage() {
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
-                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide"
+                      className="font-sans text-xs text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
                     >
                       <span>←</span>
                       <span>Back to home</span>
@@ -223,9 +223,9 @@ export default function PostboxPage() {
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 ${
+                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 touch-manipulation select-none ${
                         note.trim()
-                          ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs"
+                          ? "bg-[#b0382b] text-white [@media(hover:hover)]:hover:bg-[#962e23] cursor-pointer shadow-2xs"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
@@ -249,7 +249,7 @@ export default function PostboxPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase"
+                className="text-xs font-sans text-[#737373] [@media(hover:hover)]:hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none"
               >
                 Drop another line
               </button>
@@ -257,6 +257,19 @@ export default function PostboxPage() {
           </div>
         )}
       </div>
+
+      {/* 3. Micro-Footer */}
+      <footer className="text-center pt-4 pb-2">
+        <a
+          href="https://letters.substack.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-sans text-[11px] tracking-widest text-[#a39c93] [@media(hover:hover)]:hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-flex items-center gap-1 opacity-75 [@media(hover:hover)]:hover:opacity-100 touch-manipulation"
+        >
+          <span>letters.postbox</span>
+          <span className="text-[9px]">↗</span>
+        </a>
+      </footer>
     </main>
   );
 }
