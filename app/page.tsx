@@ -102,8 +102,8 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header Block (Soft 700ms Transition) */}
-      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2 transition-all duration-700 ease-in-out">
+      {/* 1. Header Block (Ultra-Soft 1s Transition) */}
+      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2 transition-all duration-1000 ease-in-out">
         {!activeRealm ? (
           <div key="home-header" className="animate-fade-in space-y-2">
             <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
@@ -127,27 +127,27 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Vertical Plain Categories with Generous White Space */
+              /* Step 1: Capitalized Main Categories with Generous Space */
               <div
                 key="home-categories"
-                className="animate-fade-in flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center transition-all duration-700 ease-in-out"
+                className="animate-fade-in flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center transition-all duration-1000 ease-in-out"
               >
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-500 cursor-pointer font-normal lowercase tracking-wide"
+                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-500 cursor-pointer font-normal tracking-wide"
                   >
                     {REALM_LABELS[realm]}
                   </button>
                 ))}
               </div>
             ) : (
-              /* Step 2: Focused Form View (Ultra-Soft Entrance) */
+              /* Step 2: Focused Form View (Un-hurried Entrance) */
               <div
                 key={activeRealm}
-                className="animate-fade-in space-y-6 transition-all duration-700 ease-in-out"
+                className="animate-fade-in space-y-6 transition-all duration-1000 ease-in-out"
               >
                 {/* Threshold Pills */}
                 <div className="flex justify-center gap-2 font-sans text-xs">
@@ -192,7 +192,7 @@ export default function PostboxPage() {
                     className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  {/* Strictly Left-Aligned Back Button & Clean Submit Button */}
+                  {/* Left-Aligned Back Button & Right Action Button */}
                   <div className="flex justify-between items-center w-full pt-2">
                     <button
                       type="button"
@@ -221,7 +221,7 @@ export default function PostboxPage() {
           </div>
         ) : (
           /* Confirmation Screen */
-          <div className="animate-fade-in text-center space-y-5 py-8 transition-all duration-700">
+          <div className="animate-fade-in text-center space-y-5 py-8 transition-all duration-1000">
             <h2 className="font-poppins text-2xl font-medium text-[#545454]">
               Received.
             </h2>
