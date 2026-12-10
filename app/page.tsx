@@ -116,6 +116,7 @@ export default function PostboxPage() {
   const [activeThreshold, setActiveThreshold] = useState<Threshold>("huminga");
   const [note, setNote] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(3);
   const [entries, setEntries] = useState<PostboxEntry[]>(INITIAL_COLLECTIVE_ENTRIES);
 
   const currentVignette = activeRealm
@@ -142,13 +143,23 @@ export default function PostboxPage() {
     setIsSubmitted(false);
     setActiveRealm(null);
     setActiveThreshold("huminga");
+    setVisibleCount(3);
   };
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
       {/* 1. Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
-        {!activeRealm ? (
+        {isSubmitted ? (
+          <div key="submitted-header" className="space-y-2">
+            <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
+              Received.
+            </h1>
+            <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
+              Dahan-dahan. At your own pace and time.
+            </p>
+          </div>
+        ) : !activeRealm ? (
           <div key="home-header" className="space-y-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
@@ -258,34 +269,17 @@ export default function PostboxPage() {
           </div>
         ) : (
           /* Confirmation Screen + Collective Feed */
-          <div className="space-y-10 py-4">
-            <div className="text-center space-y-3">
-              <h2 className="font-sans text-2xl font-medium text-[#545454]">
-                Received.
-              </h2>
-              <p className="font-sans text-sm text-[#737373] max-w-xs mx-auto leading-relaxed">
-                Dahan-dahan. At your own pace and time.
-              </p>
-              <div className="pt-3">
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none cursor-pointer"
-                >
-                  Drop another line
-                </button>
-              </div>
-            </div>
-
-            <div className="border-t border-[#e8e6e1] pt-8 space-y-4">
-              <div className="text-center">
+          <div className="space-y-8 py-2">
+            {/* Other Small Shifts Section */}
+            <div className="space-y-4">
+              <div className="text-center pb-1">
                 <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
                   Other Small Shifts
                 </p>
               </div>
 
-              <div className="space-y-3 pt-2">
-                {entries.map((item) => (
+              <div className="space-y-3">
+                {entries.slice(0, visibleCount).map((item) => (
                   <div
                     key={item.id}
                     className="bg-white border border-[#e8e6e1] rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
@@ -300,6 +294,30 @@ export default function PostboxPage() {
                   </div>
                 ))}
               </div>
+
+              {/* View More Option */}
+              {visibleCount < entries.length && (
+                <div className="text-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 3)}
+                    className="text-xs font-sans text-[#a39c93] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
+                  >
+                    View more lines
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Drop Another Line Option - Placed at the bottom */}
+            <div className="text-center pt-4 border-t border-[#e8e6e1]/80">
+              <button
+                type="button"
+                onClick={handleReset}
+                className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase touch-manipulation select-none cursor-pointer"
+              >
+                Drop another line
+              </button>
             </div>
           </div>
         )}
