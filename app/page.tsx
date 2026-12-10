@@ -148,7 +148,7 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      <style jsx global>{`
+      <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&display=swap');
         
         .font-lora {
@@ -217,7 +217,6 @@ export default function PostboxPage() {
               ))}
             </div>
 
-            {/* Subtle Open Viewing Button */}
             <div className="pt-2">
               <button
                 type="button"
@@ -237,7 +236,7 @@ export default function PostboxPage() {
               {entries.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white border border-[#e8e6e1]/80 rounded-xl p-4 space-y-2 text-left shadow-2xs transition-all"
+                  className="bg-white border border-[#e8e6e1]/80 rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
                 >
                   <div className="flex items-center justify-between text-[10px] font-sans tracking-wider uppercase text-[#a39c93]">
                     <span>{REALM_LABELS[item.realm]}</span>
@@ -266,7 +265,7 @@ export default function PostboxPage() {
                   setIsViewingCollective(false);
                   setActiveRealm("corporate");
                 }}
-                className="px-5 py-2 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs touch-manipulation select-none transition-all duration-300"
+                className="px-5 py-2 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm touch-manipulation select-none transition-all duration-300"
               >
                 Mag-iwan ng linya
               </button>
@@ -314,7 +313,7 @@ export default function PostboxPage() {
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Write here..."
                 rows={5}
-                className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
+                className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
               />
 
               <div className="flex justify-between items-center w-full pt-2">
@@ -332,7 +331,7 @@ export default function PostboxPage() {
                   disabled={!note.trim()}
                   className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 touch-manipulation select-none ${
                     note.trim()
-                      ? "bg-[#b0382b] text-white [@media(hover:hover)]:hover:bg-[#962e23] cursor-pointer shadow-2xs"
+                      ? "bg-[#b0382b] text-white [@media(hover:hover)]:hover:bg-[#962e23] cursor-pointer shadow-sm"
                       : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                   }`}
                 >
@@ -378,7 +377,7 @@ export default function PostboxPage() {
                 {entries.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white border border-[#e8e6e1]/80 rounded-xl p-4 space-y-2 text-left shadow-2xs transition-all"
+                    className="bg-white border border-[#e8e6e1]/80 rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
                   >
                     <div className="flex items-center justify-between text-[10px] font-sans tracking-wider uppercase text-[#a39c93]">
                       <span>{REALM_LABELS[item.realm]}</span>
