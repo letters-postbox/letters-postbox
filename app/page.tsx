@@ -1,4 +1,4 @@
-"use client";
+    "use client";
 
 import React, { useState } from "react";
 
@@ -125,21 +125,21 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Vertical Main Categories on Home */
-              <div className="flex flex-col items-center gap-3.5 font-sans text-base py-6 w-full max-w-xs mx-auto">
+              /* Step 1: Pure Editorial Typography (No Box Borders) */
+              <div className="flex flex-col items-center gap-5 font-poppins text-xl md:text-2xl py-6 w-full max-w-xs mx-auto text-center">
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="w-full py-3 px-6 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs text-center"
+                    className="text-[#737373] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal italic tracking-wide"
                   >
-                    {REALM_LABELS[realm]}
+                    in {REALM_LABELS[realm].toLowerCase()}
                   </button>
                 ))}
               </div>
             ) : (
-              /* Step 2: Focused View */
+              /* Step 2: Focused Form View */
               <div className="space-y-6 transition-all duration-300">
                 {/* Threshold Pills */}
                 <div className="flex justify-center gap-2 font-sans text-xs">
@@ -181,12 +181,12 @@ export default function PostboxPage() {
                     className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  {/* Responsive Bottom Actions */}
-                  <div className="flex flex-col-reverse sm:flex-row justify-between items-center gap-3 sm:gap-0 pt-2">
+                  {/* Strictly Left-Aligned Back Button & Right-Aligned Action */}
+                  <div className="flex justify-between items-center w-full pt-2">
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
-                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 tracking-wide py-1"
+                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 tracking-wide"
                     >
                       <span>←</span>
                       <span>Back to home</span>
@@ -195,7 +195,7 @@ export default function PostboxPage() {
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-5 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-1.5 self-end sm:self-auto ${
+                      className={`px-5 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-1.5 ${
                         note.trim()
                           ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
