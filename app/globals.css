@@ -1,4 +1,21 @@
+@import url('[suspicious link removed]');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Merriweather', Georgia, serif;
+    background-color: #FAF8F5;
+    color: #2B2927;
+  }
+
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-serif {
+    font-family: 'Merriweather', Georgia, serif;
+  }
+}
