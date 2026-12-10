@@ -146,36 +146,11 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
-      {/* Safe Font Import */}
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&display=swap"
-      />
-
-      <style>{`
-        .font-lora {
-          font-family: 'Lora', Georgia, serif;
-        }
-        @keyframes softEntrance {
-          0% {
-            opacity: 0;
-            transform: translateY(6px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-soft-fade {
-          animation: softEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-      `}</style>
-
       {/* 1. Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
         {!activeRealm ? (
-          <div key="home-header" className="animate-soft-fade space-y-2">
-            <h1 className="font-lora text-3xl md:text-4xl font-normal text-[#545454]">
+          <div key="home-header" className="space-y-2">
+            <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
             <p className="font-sans text-base md:text-lg text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
@@ -183,7 +158,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-soft-fade">
+          <div key="realm-header">
             <h1 className="font-sans text-3xl md:text-4xl font-medium text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -196,10 +171,10 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Lora Categories */
+              /* Step 1: Categories */
               <div
                 key="home-categories"
-                className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-lora text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
+                className="flex flex-col items-center gap-5 md:gap-6 font-serif text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
               >
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
@@ -214,7 +189,7 @@ export default function PostboxPage() {
               </div>
             ) : (
               /* Step 2: Form View */
-              <div key={activeRealm} className="animate-soft-fade space-y-6">
+              <div key={activeRealm} className="space-y-6">
                 <div className="flex justify-center gap-2 font-sans text-xs">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -235,10 +210,10 @@ export default function PostboxPage() {
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-soft-fade text-center space-y-4 pt-2 pb-1"
+                    className="text-center space-y-4 pt-2 pb-1"
                   >
                     <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
-                      “{currentVignette.couplet}”
+                      &ldquo;{currentVignette.couplet}&rdquo;
                     </p>
                     <p className="font-sans text-xl md:text-2xl font-medium text-[#545454] leading-snug pt-1">
                       {currentVignette.question}
@@ -261,7 +236,7 @@ export default function PostboxPage() {
                       onClick={() => setActiveRealm(null)}
                       className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
                     >
-                      <span>←</span>
+                      <span>&larr;</span>
                       <span>Back to home</span>
                     </button>
 
@@ -283,7 +258,7 @@ export default function PostboxPage() {
           </div>
         ) : (
           /* Confirmation Screen + Collective Feed */
-          <div className="animate-soft-fade space-y-10 py-4">
+          <div className="space-y-10 py-4">
             <div className="text-center space-y-3">
               <h2 className="font-sans text-2xl font-medium text-[#545454]">
                 Received.
@@ -304,7 +279,7 @@ export default function PostboxPage() {
 
             <div className="border-t border-[#e8e6e1] pt-8 space-y-4">
               <div className="text-center space-y-1">
-                <p className="font-lora text-sm text-[#545454] font-medium">
+                <p className="font-serif text-sm text-[#545454] font-medium">
                   Mga Linya ng Kapwa
                 </p>
                 <p className="font-sans text-[11px] text-[#a39c93]">
@@ -323,7 +298,7 @@ export default function PostboxPage() {
                       <span className="capitalize">{item.threshold}</span>
                     </div>
                     <p className="font-sans text-sm text-[#545454] leading-relaxed">
-                      “{item.text}”
+                      &ldquo;{item.text}&rdquo;
                     </p>
                   </div>
                 ))}
