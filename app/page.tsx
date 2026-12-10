@@ -102,7 +102,7 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-16 md:py-24 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* Header Block */}
+      {/* 1. Header Block - Clean & Unhurried */}
       <header className="max-w-lg mx-auto w-full text-center space-y-3 pt-4">
         <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
           Hingang malalim.
@@ -112,28 +112,23 @@ export default function PostboxPage() {
         </p>
       </header>
 
-      {/* Main Container */}
+      {/* 2. Main Interaction Container */}
       <div className="max-w-lg mx-auto w-full my-auto py-10 space-y-8">
         {!isSubmitted ? (
           <div className="space-y-8">
-            {/* Step 1: Initial State - Clean Prompt */}
+            {/* Step 1: Perfectly Centered Realm Buttons with Brick Red Solid Hover */}
             {!activeRealm ? (
-              <div className="space-y-6 text-center py-4">
-                <p className="font-sans text-sm text-[#737373] italic">
-                  Sense where you are right now.
-                </p>
-                <div className="flex justify-center gap-3 font-sans text-sm">
-                  {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
-                    <button
-                      key={realm}
-                      type="button"
-                      onClick={() => setActiveRealm(realm)}
-                      className="px-5 py-2.5 rounded-full border border-[#e2dfd7] text-[#545454] hover:border-[#b0382b] hover:text-[#b0382b] transition-all cursor-pointer font-medium bg-white shadow-2xs"
-                    >
-                      {REALM_LABELS[realm]}
-                    </button>
-                  ))}
-                </div>
+              <div className="flex justify-center items-center gap-3 md:gap-4 font-sans text-sm py-4">
+                {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+                  <button
+                    key={realm}
+                    type="button"
+                    onClick={() => setActiveRealm(realm)}
+                    className="px-5 py-2.5 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs"
+                  >
+                    {REALM_LABELS[realm]}
+                  </button>
+                ))}
               </div>
             ) : (
               /* Step 2: Selected Realm State */
