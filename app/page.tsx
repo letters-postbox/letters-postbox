@@ -101,64 +101,60 @@ export default function PostboxPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-16 md:py-24 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header Block - Clean & Unhurried */}
-      <header className="max-w-lg mx-auto w-full text-center space-y-3 pt-4">
-        <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-5 py-10 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
+      {/* 1. Header */}
+      <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
+        <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
           Hingang malalim.
         </h1>
-        <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed">
+        <p className="font-sans text-xs md:text-sm text-[#737373] leading-relaxed">
           Pwede kang matulala, manahimik, at mag-iwan ng linya.
         </p>
       </header>
 
-      {/* 2. Main Interaction Container */}
-      <div className="max-w-lg mx-auto w-full my-auto py-10 space-y-8">
+      {/* 2. Main Area */}
+      <div className="max-w-md mx-auto w-full my-auto py-6">
         {!isSubmitted ? (
-          <div className="space-y-8">
-            {/* Step 1: Perfectly Centered Realm Buttons with Brick Red Solid Hover */}
+          <div>
             {!activeRealm ? (
-              <div className="flex justify-center items-center gap-3 md:gap-4 font-sans text-sm py-4">
+              /* Step 1: Initial Clean Realm Selection */
+              <div className="flex justify-center items-center gap-3 font-sans text-sm py-8">
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="px-5 py-2.5 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs"
+                    className="px-4 py-2 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs"
                   >
                     {REALM_LABELS[realm]}
                   </button>
                 ))}
               </div>
             ) : (
-              /* Step 2: Selected Realm State */
-              <div className="space-y-8 transition-all duration-300">
-                {/* Active Category Badge */}
-                <div className="flex justify-center items-center gap-2 font-sans text-xs">
-                  <span className="text-[#a39c93]">Context:</span>
-                  <span className="font-semibold text-[#545454] bg-[#f2f0ea] px-3.5 py-1 rounded-full">
-                    {REALM_LABELS[activeRealm]}
-                  </span>
+              /* Step 2: Streamlined Single-Line Controls + Form */
+              <div className="space-y-6 transition-all duration-300">
+                {/* Single Horizontal Strip (Realm Switcher + Thresholds) */}
+                <div className="flex flex-wrap justify-center items-center gap-2 font-sans text-xs">
                   <button
                     type="button"
                     onClick={() => setActiveRealm(null)}
-                    className="text-[#b0382b] hover:underline cursor-pointer ml-1 text-[11px]"
+                    className="font-semibold text-[#545454] bg-[#f2f0ea] px-3 py-1 rounded-full hover:bg-[#e8e5de] cursor-pointer flex items-center gap-1 transition-colors"
                   >
-                    (Switch)
+                    <span>{REALM_LABELS[activeRealm]}</span>
+                    <span className="text-[10px] text-[#b0382b]">✕</span>
                   </button>
-                </div>
 
-                {/* Threshold Pills */}
-                <div className="flex justify-center gap-2 font-sans text-xs">
+                  <span className="text-[#e2dfd7]">•</span>
+
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveThreshold(tab.id)}
-                      className={`px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                      className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
                         activeThreshold === tab.id
-                          ? "bg-[#b0382b] text-white"
-                          : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
+                          ? "bg-[#b0382b] text-white font-medium"
+                          : "text-[#737373] hover:text-[#545454]"
                       }`}
                     >
                       {tab.label}
@@ -166,35 +162,35 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Prompt Focus Area */}
+                {/* Compact Prompt Block */}
                 {currentVignette && (
-                  <div className="text-center space-y-3 pt-1">
-                    <span className="block font-sans text-sm italic text-[#737373]">
+                  <div className="text-center space-y-1.5 pt-1">
+                    <p className="font-sans text-xs italic text-[#737373]">
                       “{currentVignette.couplet}”
-                    </span>
-                    <p className="font-poppins text-xl md:text-2xl font-medium text-[#545454] leading-snug max-w-md mx-auto">
+                    </p>
+                    <p className="font-poppins text-lg md:text-xl font-medium text-[#545454] leading-snug">
                       {currentVignette.question}
                     </p>
                   </div>
                 )}
 
                 {/* Textarea Form */}
-                <form onSubmit={handleSubmit} className="space-y-6 pt-1">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Type here..."
-                    rows={5}
-                    className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-5 text-base text-[#545454] placeholder-[#a39c93] focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-xs"
+                    rows={4}
+                    className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
                   <div className="flex justify-end">
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-8 py-3 rounded-full font-sans text-xs tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-2 ${
+                      className={`px-7 py-2.5 rounded-full font-sans text-xs tracking-wider uppercase font-semibold transition-all duration-300 flex items-center gap-2 ${
                         note.trim()
-                          ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-xs"
+                          ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
@@ -207,9 +203,9 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Confirmation Screen */
-          <div className="text-center space-y-6 py-12">
-            <h2 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
+          /* Success Screen */
+          <div className="text-center space-y-5 py-8">
+            <h2 className="font-poppins text-2xl font-medium text-[#545454]">
               Received.
             </h2>
             <p className="font-sans text-sm text-[#737373] max-w-xs mx-auto leading-relaxed">
