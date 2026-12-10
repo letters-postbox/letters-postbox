@@ -101,45 +101,45 @@ export default function PostboxPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-5 py-10 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header Block - Clean & Uncluttered */}
-      <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
+      {/* 1. Header Block */}
+      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
         {!activeRealm ? (
           <>
-            <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
+            <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
               Hingang malalim.
             </h1>
-            <p className="font-sans text-xs md:text-sm text-[#737373] leading-relaxed">
+            <p className="font-sans text-base md:text-lg text-[#737373] leading-relaxed max-w-sm mx-auto">
               Pwede kang matulala, manahimik, at mag-iwan ng linya.
             </p>
           </>
         ) : (
-          <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
+          <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
             {REALM_LABELS[activeRealm]}
           </h1>
         )}
       </header>
 
-      {/* 2. Main Interaction Container */}
-      <div className="max-w-md mx-auto w-full my-auto py-6">
+      {/* 2. Main Interaction Area */}
+      <div className="max-w-md mx-auto w-full my-auto py-8">
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Initial 3 Category Choice */
-              <div className="flex justify-center items-center gap-3 font-sans text-sm py-8">
+              /* Step 1: Vertical Main Categories on Home with Abundant Space */
+              <div className="flex flex-col items-center gap-3.5 font-sans text-base py-6 w-full max-w-xs mx-auto">
                 {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                   <button
                     key={realm}
                     type="button"
                     onClick={() => setActiveRealm(realm)}
-                    className="px-5 py-2.5 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs"
+                    className="w-full py-3 px-6 rounded-full border border-[#e2dfd7] text-[#545454] bg-white hover:bg-[#b0382b] hover:text-white hover:border-[#b0382b] transition-all duration-200 cursor-pointer font-medium shadow-2xs text-center"
                   >
                     {REALM_LABELS[realm]}
                   </button>
                 ))}
               </div>
             ) : (
-              /* Step 2: Focused View - Thresholds + Prompt + Textarea */
+              /* Step 2: Focused View - Thresholds + Balanced Subtext + Form */
               <div className="space-y-6 transition-all duration-300">
                 {/* Threshold Pills */}
                 <div className="flex justify-center gap-2 font-sans text-xs">
@@ -159,30 +159,30 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Prompt Block */}
+                {/* Prompt Block: Balanced Subtext Size & Spacing */}
                 {currentVignette && (
-                  <div className="text-center space-y-1.5 pt-1">
-                    <p className="font-sans text-xs italic text-[#737373]">
+                  <div className="text-center space-y-4 pt-2 pb-1">
+                    <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
                       “{currentVignette.couplet}”
                     </p>
-                    <p className="font-poppins text-lg md:text-xl font-medium text-[#545454] leading-snug">
+                    <p className="font-poppins text-xl md:text-2xl font-medium text-[#545454] leading-snug pt-1">
                       {currentVignette.question}
                     </p>
                   </div>
                 )}
 
                 {/* Textarea Form */}
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4 pt-1">
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Type here..."
-                    rows={4}
+                    rows={5}
                     className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  {/* Balanced Bottom Action Row */}
-                  <div className="flex justify-between items-center pt-1">
+                  {/* Bottom Actions Row */}
+                  <div className="flex justify-between items-center pt-2">
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
