@@ -244,7 +244,7 @@ export default function PostboxPage() {
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Write here..."
                     rows={5}
-                    className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
+                    className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                   />
 
                   <div className="flex justify-between items-center w-full pt-2">
@@ -274,34 +274,31 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Confirmation Screen + Nuanced Collective Feed */
+          /* Confirmation Screen + Collective Feed */
           <div className="animate-soft-fade space-y-8 py-2">
             {/* Other Small Shifts Section */}
             <div className="space-y-5">
-              <div className="text-center space-y-1 pb-1">
+              <div className="text-center pb-1">
                 <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
                   Other Small Shifts
-                </p>
-                <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide">
-                  Mga tahimik na galaw ng kapwa
                 </p>
               </div>
 
               {entries.length === 0 ? (
-                <div className="bg-white/60 border border-dashed border-[#e8e6e1] rounded-xl p-6 text-center">
+                <div className="bg-white/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
                   <p className="font-sans text-xs text-[#a39c93] italic">
                     Tahimik pa ang espasyo. Ang iyong linya ang unang naitala.
                   </p>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {entries.slice(0, visibleCount).map((item) => (
                     <div
                       key={item.id}
-                      className="bg-white border border-[#e8e6e1] rounded-xl p-4.5 space-y-2 text-left shadow-sm transition-all relative"
+                      className="bg-white border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-left shadow-sm transition-all relative"
                     >
                       <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <span>{REALM_LABELS[item.realm]}</span>
                           <span>•</span>
                           <span className="capitalize">{item.threshold}</span>
@@ -320,7 +317,7 @@ export default function PostboxPage() {
                         )}
                       </div>
 
-                      <p className="font-sans text-sm text-[#545454] leading-relaxed">
+                      <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed pt-0.5">
                         &ldquo;{item.text}&rdquo;
                       </p>
                     </div>
