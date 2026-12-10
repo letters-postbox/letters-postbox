@@ -146,6 +146,10 @@ export default function PostboxPage() {
     setVisibleCount(3);
   };
 
+  const handleHideEntry = (id: string) => {
+    setEntries((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
       {/* 1. Header Block */}
@@ -282,12 +286,26 @@ export default function PostboxPage() {
                 {entries.slice(0, visibleCount).map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white border border-[#e8e6e1] rounded-xl p-4 space-y-2 text-left shadow-sm transition-all"
+                    className="bg-white border border-[#e8e6e1] rounded-xl p-4 space-y-2 text-left shadow-sm transition-all relative"
                   >
                     <div className="flex items-center justify-between text-[10px] font-sans tracking-wider uppercase text-[#a39c93]">
-                      <span>{REALM_LABELS[item.realm]}</span>
-                      <span className="capitalize">{item.threshold}</span>
+                      <div className="flex items-center gap-1.5">
+                        <span>{REALM_LABELS[item.realm]}</span>
+                        <span>•</span>
+                        <span className="capitalize">{item.threshold}</span>
+                      </div>
+                      
+                      {/* Quiet Hide Button for Moderation */}
+                      <button
+                        type="button"
+                        onClick={() => handleHideEntry(item.id)}
+                        className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
+                        title="Hide entry"
+                      >
+                        [hide]
+                      </button>
                     </div>
+
                     <p className="font-sans text-sm text-[#545454] leading-relaxed">
                       &ldquo;{item.text}&rdquo;
                     </p>
