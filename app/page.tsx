@@ -1,4 +1,4 @@
-  "use client";
+"use client";
 
 import React, { useState } from "react";
 
@@ -102,10 +102,9 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-5 py-10 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* Dynamic Header Block */}
+      {/* 1. Header Block - Clean & Uncluttered */}
       <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
         {!activeRealm ? (
-          /* Initial Header */
           <>
             <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
               Hingang malalim.
@@ -115,24 +114,13 @@ export default function PostboxPage() {
             </p>
           </>
         ) : (
-          /* Selected Realm Header */
-          <div className="space-y-1">
-            <button
-              type="button"
-              onClick={() => setActiveRealm(null)}
-              className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 mb-1 tracking-wide"
-            >
-              <span>←</span>
-              <span>Back to home</span>
-            </button>
-            <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
-              {REALM_LABELS[activeRealm]}
-            </h1>
-          </div>
+          <h1 className="font-poppins text-2xl md:text-3xl font-medium text-[#545454]">
+            {REALM_LABELS[activeRealm]}
+          </h1>
         )}
       </header>
 
-      {/* Main Interaction Container */}
+      {/* 2. Main Interaction Container */}
       <div className="max-w-md mx-auto w-full my-auto py-6">
         {!isSubmitted ? (
           <div>
@@ -190,10 +178,20 @@ export default function PostboxPage() {
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Type here..."
                     rows={4}
-                    className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
+                    className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  <div className="flex justify-end">
+                  {/* Balanced Bottom Action Row */}
+                  <div className="flex justify-between items-center pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setActiveRealm(null)}
+                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 tracking-wide"
+                    >
+                      <span>←</span>
+                      <span>Back to home</span>
+                    </button>
+
                     <button
                       type="submit"
                       disabled={!note.trim()}
