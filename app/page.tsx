@@ -102,19 +102,19 @@ export default function PostboxPage() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-12 md:py-20 selection:bg-[#b0382b]/15 selection:text-[#b0382b]">
-      {/* 1. Header Block with Smooth Fade */}
-      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2 transition-all duration-500 ease-out">
+      {/* 1. Header Block (Soft 700ms Transition) */}
+      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2 transition-all duration-700 ease-in-out">
         {!activeRealm ? (
-          <div className="animate-fade-in space-y-2">
+          <div key="home-header" className="animate-fade-in space-y-2">
             <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
               Hingang malalim.
             </h1>
-            <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto">
+            <p className="font-sans text-base md:text-lg text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
               Pwede kang matulala, manahimik, at mag-iwan ng linya.
             </p>
           </div>
         ) : (
-          <div className="animate-fade-in">
+          <div key="realm-header" className="animate-fade-in">
             <h1 className="font-poppins text-3xl md:text-4xl font-medium text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -127,37 +127,28 @@ export default function PostboxPage() {
         {!isSubmitted ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Conversational Comma-Separated Inline Categories */
-              <div className="animate-fade-in flex flex-wrap justify-center items-center gap-x-2 gap-y-1 font-poppins text-lg md:text-xl py-6 max-w-sm mx-auto text-center leading-relaxed transition-all duration-500">
-                <button
-                  type="button"
-                  onClick={() => setActiveRealm("corporate")}
-                  className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer font-normal lowercase"
-                >
-                  work
-                </button>
-                <span className="text-[#a39c93]">,</span>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveRealm("family")}
-                  className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer font-normal lowercase"
-                >
-                  family
-                </button>
-                <span className="text-[#a39c93]">, or</span>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveRealm("relationships")}
-                  className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer font-normal lowercase"
-                >
-                  relationships
-                </button>
+              /* Step 1: Vertical Plain Categories with Generous White Space */
+              <div
+                key="home-categories"
+                className="animate-fade-in flex flex-col items-center gap-5 md:gap-6 font-poppins text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center transition-all duration-700 ease-in-out"
+              >
+                {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+                  <button
+                    key={realm}
+                    type="button"
+                    onClick={() => setActiveRealm(realm)}
+                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-500 cursor-pointer font-normal lowercase tracking-wide"
+                  >
+                    {REALM_LABELS[realm]}
+                  </button>
+                ))}
               </div>
             ) : (
-              /* Step 2: Focused Form View with Smooth Entrance */
-              <div className="animate-fade-in space-y-6 transition-all duration-500 ease-out">
+              /* Step 2: Focused Form View (Ultra-Soft Entrance) */
+              <div
+                key={activeRealm}
+                className="animate-fade-in space-y-6 transition-all duration-700 ease-in-out"
+              >
                 {/* Threshold Pills */}
                 <div className="flex justify-center gap-2 font-sans text-xs">
                   {THRESHOLD_LABELS.map((tab) => (
@@ -165,7 +156,7 @@ export default function PostboxPage() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveThreshold(tab.id)}
-                      className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-full transition-all duration-500 cursor-pointer ${
                         activeThreshold === tab.id
                           ? "bg-[#b0382b] text-white font-medium"
                           : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
@@ -176,9 +167,12 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Prompt Block */}
+                {/* Dynamic Prompt Block */}
                 {currentVignette && (
-                  <div className="text-center space-y-4 pt-2 pb-1 transition-all duration-300">
+                  <div
+                    key={`${activeRealm}-${activeThreshold}`}
+                    className="animate-fade-in text-center space-y-4 pt-2 pb-1 transition-all duration-700"
+                  >
                     <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
                       “{currentVignette.couplet}”
                     </p>
@@ -198,12 +192,12 @@ export default function PostboxPage() {
                     className="w-full bg-white border border-[#e8e6e1] rounded-xl p-4 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-2xs"
                   />
 
-                  {/* Bottom Action Bar */}
+                  {/* Strictly Left-Aligned Back Button & Clean Submit Button */}
                   <div className="flex justify-between items-center w-full pt-2">
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
-                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors cursor-pointer inline-flex items-center gap-1 tracking-wide"
+                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide"
                     >
                       <span>←</span>
                       <span>Back to home</span>
@@ -212,7 +206,7 @@ export default function PostboxPage() {
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 ${
+                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-500 ${
                         note.trim()
                           ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-2xs"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
@@ -227,7 +221,7 @@ export default function PostboxPage() {
           </div>
         ) : (
           /* Confirmation Screen */
-          <div className="animate-fade-in text-center space-y-5 py-8 transition-all duration-500">
+          <div className="animate-fade-in text-center space-y-5 py-8 transition-all duration-700">
             <h2 className="font-poppins text-2xl font-medium text-[#545454]">
               Received.
             </h2>
@@ -238,7 +232,7 @@ export default function PostboxPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors font-medium tracking-wide uppercase"
+                className="text-xs font-sans text-[#737373] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide uppercase"
               >
                 Drop another line
               </button>
