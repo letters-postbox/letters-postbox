@@ -97,6 +97,8 @@ export default function PostboxPage() {
   const [entries, setEntries] = useState<PostboxEntry[]>(INITIAL_COLLECTIVE_ENTRIES);
   const [isAdmin, setIsAdmin] = useState(false);
 
+  const MAX_CHARS = 300;
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
@@ -185,7 +187,7 @@ export default function PostboxPage() {
           </div>
         ) : (
           <div key="realm-header" className="animate-soft-fade">
-            <h1 className="font-sans text-3xl md:text-4xl font-medium text-[#545454]">
+            <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
           </div>
@@ -215,7 +217,6 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Direct Link to Shared Shifts on Homepage */}
                 <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
@@ -229,15 +230,16 @@ export default function PostboxPage() {
             ) : (
               /* Step 2: Form View */
               <div key={activeRealm} className="animate-soft-fade space-y-6">
-                <div className="flex justify-center gap-2 font-sans text-xs">
+                {/* Balanced Threshold Tabs */}
+                <div className="flex justify-center gap-2 font-sans text-sm">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveThreshold(tab.id)}
-                      className={`px-4 py-1.5 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none ${
+                      className={`px-4 py-2 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none font-medium ${
                         activeThreshold === tab.id
-                          ? "bg-[#b0382b] text-white font-medium"
+                          ? "bg-[#b0382b] text-white"
                           : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
                       }`}
                     >
@@ -249,28 +251,35 @@ export default function PostboxPage() {
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-soft-fade text-center space-y-4 pt-2 pb-1"
+                    className="animate-soft-fade text-center space-y-3 pt-2 pb-1"
                   >
-                    <p className="font-sans text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
+                    <p className="font-serif text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
                       &ldquo;{currentVignette.couplet}&rdquo;
                     </p>
-                    <p className="font-sans text-xl md:text-2xl font-medium text-[#545454] leading-snug pt-1">
+                    <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-1">
                       {currentVignette.question}
                     </p>
                   </div>
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-4 pt-1">
-                  <textarea
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                    placeholder="Write here..."
-                    rows={5}
-                    maxLength={300}
-                    className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
-                  />
+                  <div className="space-y-1.5">
+                    <textarea
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      placeholder="Write here..."
+                      rows={5}
+                      maxLength={MAX_CHARS}
+                      className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
+                    />
 
-                  <div className="flex justify-between items-center w-full pt-2">
+                    {/* Character Counter */}
+                    <div className="text-right text-[11px] font-sans text-[#a39c93] tracking-wide pr-1">
+                      {MAX_CHARS - note.length} characters left
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between items-center w-full pt-1">
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
@@ -366,7 +375,7 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer Area (Centered & Balanced Vertical Stack) */}
+      {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-10 pb-4 space-y-4 max-w-md mx-auto w-full">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
