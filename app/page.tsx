@@ -283,7 +283,7 @@ export default function PostboxPage() {
                     <button
                       type="submit"
                       disabled={!note.trim()}
-                      className={`px-6 py-2.5 rounded-full font-sans text-[11px] tracking-wider uppercase font-semibold transition-all duration-300 touch-manipulation select-none ${
+                      className={`px-6 py-2.5 rounded-full font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none ${
                         note.trim()
                           ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm"
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
