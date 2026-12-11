@@ -366,10 +366,10 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer Area (Balanced & Left-aligned Home) */}
-      <footer className="max-w-md mx-auto w-full pt-8 pb-2 flex items-center justify-between">
-        <div>
-          {(isSubmitted || isViewingFeed) ? (
+      {/* 3. Micro-Footer Area (Centered & Balanced Vertical Stack) */}
+      <footer className="text-center pt-10 pb-4 space-y-4 max-w-md mx-auto w-full">
+        {(isSubmitted || isViewingFeed) && (
+          <div className="animate-soft-fade">
             <button
               type="button"
               onClick={handleReset}
@@ -378,10 +378,8 @@ export default function PostboxPage() {
               <span>&larr;</span>
               <span>Home</span>
             </button>
-          ) : (
-            <span />
-          )}
-        </div>
+          </div>
+        )}
 
         <div>
           <a
