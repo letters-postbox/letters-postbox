@@ -171,7 +171,7 @@ export default function PostboxPage() {
         ) : isViewingFeed ? (
           <div key="viewing-header" className="animate-soft-fade space-y-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-              Other Small Shifts
+              Our small shifts
             </h1>
           </div>
         ) : !activeRealm ? (
@@ -215,15 +215,14 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Subtle Direct Link to Shared Shifts from Homepage */}
+                {/* Direct Link to Shared Shifts on Homepage */}
                 <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
                     onClick={() => setIsViewingFeed(true)}
-                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-1"
+                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
-                    <span>other small shifts</span>
-                    <span>&rarr;</span>
+                    More small shifts..
                   </button>
                 </div>
               </div>
@@ -262,7 +261,6 @@ export default function PostboxPage() {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-4 pt-1">
-                  {/* Textarea with 300 character limit (~4-5 sentences max) */}
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
@@ -299,13 +297,13 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Shared Collective Feed View (via Submission or Direct Homepage Link) */
+          /* Shared Collective Feed View */
           <div className="animate-soft-fade space-y-8 py-2">
             <div className="space-y-5">
               {isSubmitted && (
                 <div className="text-center pb-1">
                   <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
-                    Other Small Shifts
+                    Our small shifts
                   </p>
                 </div>
               )}
@@ -368,10 +366,10 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer Area */}
-      <footer className="text-center pt-6 pb-2 space-y-3">
-        {(isSubmitted || isViewingFeed) && (
-          <div className="animate-soft-fade">
+      {/* 3. Micro-Footer Area (Balanced & Left-aligned Home) */}
+      <footer className="max-w-md mx-auto w-full pt-8 pb-2 flex items-center justify-between">
+        <div>
+          {(isSubmitted || isViewingFeed) ? (
             <button
               type="button"
               onClick={handleReset}
@@ -380,17 +378,19 @@ export default function PostboxPage() {
               <span>&larr;</span>
               <span>Home</span>
             </button>
-          </div>
-        )}
+          ) : (
+            <span />
+          )}
+        </div>
 
         <div>
           <a
             href="https://writeletterspostbox.substack.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-sans text-[11px] tracking-widest text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-block opacity-75 hover:opacity-100 touch-manipulation"
+            className="font-sans text-[11px] tracking-widest text-[#b0382b] hover:opacity-80 transition-opacity duration-300 uppercase font-medium inline-block touch-manipulation"
           >
-            letters.postbox ↗
+            letters.postbox
           </a>
         </div>
       </footer>
