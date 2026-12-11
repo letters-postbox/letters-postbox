@@ -18,7 +18,7 @@ interface PostboxEntry {
   text: string;
 }
 
-// Zero dummy entries: purong malinis at walang natitirang halimbawa!
+// Zero dummy entries: purong malinis
 const INITIAL_COLLECTIVE_ENTRIES: PostboxEntry[] = [];
 
 const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
@@ -92,6 +92,7 @@ export default function PostboxPage() {
   const [activeThreshold, setActiveThreshold] = useState<Threshold>("huminga");
   const [note, setNote] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isViewingFeed, setIsViewingFeed] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
   const [entries, setEntries] = useState<PostboxEntry[]>(INITIAL_COLLECTIVE_ENTRIES);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -122,11 +123,13 @@ export default function PostboxPage() {
 
     setEntries([newEntry, ...entries]);
     setIsSubmitted(true);
+    setIsViewingFeed(false);
   };
 
   const handleReset = () => {
     setNote("");
     setIsSubmitted(false);
+    setIsViewingFeed(false);
     setActiveRealm(null);
     setActiveThreshold("huminga");
     setVisibleCount(3);
@@ -165,6 +168,12 @@ export default function PostboxPage() {
               Close the tab and gently return to your day.
             </p>
           </div>
+        ) : isViewingFeed ? (
+          <div key="viewing-header" className="animate-soft-fade space-y-2">
+            <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
+              Other Small Shifts
+            </h1>
+          </div>
         ) : !activeRealm ? (
           <div key="home-header" className="animate-soft-fade space-y-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
@@ -185,24 +194,38 @@ export default function PostboxPage() {
 
       {/* 2. Main Interaction Area */}
       <div className="max-w-md mx-auto w-full my-auto py-6">
-        {!isSubmitted ? (
+        {!isSubmitted && !isViewingFeed ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Categories */
+              /* Step 1: Categories + Direct Feed Link */
               <div
                 key="home-categories"
-                className="animate-soft-fade flex flex-col items-center gap-5 md:gap-6 font-serif text-xl md:text-2xl py-8 w-full max-w-xs mx-auto text-center"
+                className="animate-soft-fade flex flex-col items-center gap-6 py-6 w-full max-w-xs mx-auto text-center"
               >
-                {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+                <div className="flex flex-col gap-5 md:gap-6 font-serif text-xl md:text-2xl">
+                  {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+                    <button
+                      key={realm}
+                      type="button"
+                      onClick={() => setActiveRealm(realm)}
+                      className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
+                    >
+                      {REALM_LABELS[realm]}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Subtle Direct Link to Shared Shifts from Homepage */}
+                <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
-                    key={realm}
                     type="button"
-                    onClick={() => setActiveRealm(realm)}
-                    className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
+                    onClick={() => setIsViewingFeed(true)}
+                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-1"
                   >
-                    {REALM_LABELS[realm]}
+                    <span>other small shifts</span>
+                    <span>&rarr;</span>
                   </button>
-                ))}
+                </div>
               </div>
             ) : (
               /* Step 2: Form View */
@@ -239,11 +262,13 @@ export default function PostboxPage() {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-4 pt-1">
+                  {/* Textarea with 300 character limit (~4-5 sentences max) */}
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Write here..."
                     rows={5}
+                    maxLength={300}
                     className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                   />
 
@@ -274,15 +299,16 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Confirmation Screen + Collective Feed */
+          /* Shared Collective Feed View (via Submission or Direct Homepage Link) */
           <div className="animate-soft-fade space-y-8 py-2">
-            {/* Other Small Shifts Section */}
             <div className="space-y-5">
-              <div className="text-center pb-1">
-                <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
-                  Other Small Shifts
-                </p>
-              </div>
+              {isSubmitted && (
+                <div className="text-center pb-1">
+                  <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
+                    Other Small Shifts
+                  </p>
+                </div>
+              )}
 
               {entries.length === 0 ? (
                 <div className="bg-white/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
@@ -344,7 +370,7 @@ export default function PostboxPage() {
 
       {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-6 pb-2 space-y-3">
-        {isSubmitted && (
+        {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
             <button
               type="button"
@@ -364,7 +390,7 @@ export default function PostboxPage() {
             rel="noopener noreferrer"
             className="font-sans text-[11px] tracking-widest text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 uppercase font-medium inline-block opacity-75 hover:opacity-100 touch-manipulation"
           >
-            letters.postbox
+            letters.postbox ↗
           </a>
         </div>
       </footer>
