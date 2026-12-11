@@ -18,7 +18,6 @@ interface PostboxEntry {
   text: string;
 }
 
-// Zero dummy entries: purong malinis
 const INITIAL_COLLECTIVE_ENTRIES: PostboxEntry[] = [];
 
 const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
@@ -96,17 +95,36 @@ export default function PostboxPage() {
   const [visibleCount, setVisibleCount] = useState(3);
   const [entries, setEntries] = useState<PostboxEntry[]>(INITIAL_COLLECTIVE_ENTRIES);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const MAX_CHARS = 300;
 
+  // Load saved entries from localStorage on initial load
   useEffect(() => {
     if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("postbox_entries");
+      if (saved) {
+        try {
+          setEntries(JSON.parse(saved));
+        } catch (e) {
+          console.error("Failed to parse saved entries:", e);
+        }
+      }
+      setIsLoaded(true);
+
       const params = new URLSearchParams(window.location.search);
       if (params.get("admin") === "true") {
         setIsAdmin(true);
       }
     }
   }, []);
+
+  // Save entries to localStorage whenever state changes
+  useEffect(() => {
+    if (isLoaded && typeof window !== "undefined") {
+      localStorage.setItem("postbox_entries", JSON.stringify(entries));
+    }
+  }, [entries, isLoaded]);
 
   const currentVignette = activeRealm
     ? VIGNETTE_MATRIX[activeRealm][activeThreshold]
@@ -123,6 +141,7 @@ export default function PostboxPage() {
       text: note.trim(),
     };
 
+    // Puts newest entry at the TOP
     setEntries([newEntry, ...entries]);
     setIsSubmitted(true);
     setIsViewingFeed(false);
@@ -306,7 +325,7 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Shared Collective Feed View */
+          /* Shared Collective Feed View (Newest First) */
           <div className="animate-soft-fade space-y-8 py-2">
             <div className="space-y-5">
               {isSubmitted && (
