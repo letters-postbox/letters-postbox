@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { createClient } from "@supabase/supabase-js";
 
 type Realm = "corporate" | "family" | "relationships";
 type Threshold = "huminga" | "dumaloy" | "tumindig";
@@ -18,10 +17,6 @@ interface PostboxEntry {
   threshold: Threshold;
   text: string;
 }
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const supabase = (supabaseUrl && supabaseAnonKey) ? createClient(supabaseUrl, supabaseAnonKey) : null;
 
 const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
   corporate: {
@@ -102,20 +97,53 @@ export default function PostboxPage() {
 
   const MAX_CHARS = 300;
 
+  // Dual Storage Fetch: Tries Supabase REST first, falls back to localStorage
   useEffect(() => {
-    async function fetchEntries() {
-      if (!supabase) return;
-      const { data, error } = await supabase
-        .from("postbox_entries")
-        .select("*")
-        .order("created_at", { ascending: false });
+    let isMounted = true;
 
-      if (data && !error) {
-        setEntries(data as PostboxEntry[]);
+    async function loadEntries() {
+      const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+      if (url && key) {
+        try {
+          const res = await fetch(
+            `${url}/rest/v1/postbox_entries?select=*&order=created_at.desc`,
+            {
+              headers: {
+                apikey: key,
+                Authorization: `Bearer ${key}`,
+              },
+            }
+          );
+          if (res.ok) {
+            const data = await res.json();
+            if (isMounted && Array.isArray(data)) {
+              setEntries(data as PostboxEntry[]);
+              return;
+            }
+          }
+        } catch (e) {
+          console.error("Supabase fetch error, using local fallback:", e);
+        }
+      }
+
+      if (typeof window !== "undefined") {
+        const saved = localStorage.getItem("postbox_entries");
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            if (isMounted && Array.isArray(parsed)) {
+              setEntries(parsed);
+            }
+          } catch (e) {
+            console.error("localStorage parse error:", e);
+          }
+        }
       }
     }
 
-    fetchEntries();
+    loadEntries();
 
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
@@ -123,6 +151,10 @@ export default function PostboxPage() {
         setIsAdmin(true);
       }
     }
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const currentVignette = activeRealm
@@ -146,12 +178,34 @@ export default function PostboxPage() {
       text: note.trim(),
     };
 
-    setEntries([newEntry, ...entries]);
+    const updated = [newEntry, ...entries];
+    setEntries(updated);
     setIsSubmitted(true);
     setIsViewingFeed(false);
 
-    if (supabase) {
-      await supabase.from("postbox_entries").insert([newEntry]);
+    // Save locally
+    if (typeof window !== "undefined") {
+      localStorage.setItem("postbox_entries", JSON.stringify(updated));
+    }
+
+    // Save to Supabase Cloud DB via REST
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (url && key) {
+      try {
+        await fetch(`${url}/rest/v1/postbox_entries`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(newEntry),
+        });
+      } catch (err) {
+        console.error("Cloud sync failed, entry saved locally:", err);
+      }
     }
   };
 
@@ -166,9 +220,27 @@ export default function PostboxPage() {
   };
 
   const handleHideEntry = async (id: string) => {
-    setEntries((prev) => prev.filter((item) => item.id !== id));
-    if (supabase) {
-      await supabase.from("postbox_entries").delete().eq("id", id);
+    const updated = entries.filter((item) => item.id !== id);
+    setEntries(updated);
+
+    if (typeof window !== "undefined") {
+      localStorage.setItem("postbox_entries", JSON.stringify(updated));
+    }
+
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (url && key) {
+      try {
+        await fetch(`${url}/rest/v1/postbox_entries?id=eq.${id}`, {
+          method: "DELETE",
+          headers: {
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+          },
+        });
+      } catch (err) {
+        console.error("Delete failed on cloud:", err);
+      }
     }
   };
 
@@ -259,7 +331,7 @@ export default function PostboxPage() {
                 </div>
               </div>
             ) : step === "reflect" ? (
-              /* Step 2: Choose Threshold & Feel the Tagalog Couplet */
+              /* Step 2: Choose Threshold & Tagalog Couplet */
               <div key="step-reflect" className="animate-soft-fade space-y-8 text-center py-2">
                 <div className="flex justify-center gap-2 font-sans text-sm">
                   {THRESHOLD_LABELS.map((tab) => (
@@ -284,7 +356,7 @@ export default function PostboxPage() {
                     className="animate-soft-fade space-y-4 py-4 min-h-[120px] flex flex-col justify-center items-center"
                   >
                     <p className="font-serif text-base md:text-lg italic text-[#545454] leading-relaxed max-w-sm mx-auto">
-                      &ldquo;{currentVignette.couplet}&rdquo;
+                      {"“"}{currentVignette.couplet}{"”"}
                     </p>
                   </div>
                 )}
@@ -295,7 +367,7 @@ export default function PostboxPage() {
                     onClick={() => setActiveRealm(null)}
                     className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
                   >
-                    <span>&larr;</span>
+                    <span>{"←"}</span>
                     <span>Back to home</span>
                   </button>
 
@@ -305,7 +377,7 @@ export default function PostboxPage() {
                     className="px-5 py-2.5 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Continue to prompt</span>
-                    <span>&rarr;</span>
+                    <span>{"→"}</span>
                   </button>
                 </div>
               </div>
@@ -345,7 +417,7 @@ export default function PostboxPage() {
                       onClick={() => setStep("reflect")}
                       className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
                     >
-                      <span>&larr;</span>
+                      <span>{"←"}</span>
                       <span>Back</span>
                     </button>
 
@@ -396,7 +468,7 @@ export default function PostboxPage() {
                           <span>•</span>
                           <span className="capitalize">{item.threshold}</span>
                         </div>
-                        
+
                         {isAdmin && (
                           <button
                             type="button"
@@ -410,7 +482,7 @@ export default function PostboxPage() {
                       </div>
 
                       <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed pt-0.5">
-                        &ldquo;{item.text}&rdquo;
+                        {"“"}{item.text}{"”"}
                       </p>
                     </div>
                   ))}
@@ -442,7 +514,7 @@ export default function PostboxPage() {
               onClick={handleReset}
               className="text-xs font-sans text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-1"
             >
-              <span>&larr;</span>
+              <span>{"←"}</span>
               <span>Home</span>
             </button>
           </div>
