@@ -304,6 +304,7 @@ export default function PostboxPage() {
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
               >
+                {/* 1. Top Divider Line */}
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
 
                 <div className="flex flex-col gap-5 md:gap-6 font-serif text-xl md:text-2xl py-1">
@@ -319,7 +320,8 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                <div className="pt-8 mt-2 border-t border-[#e8e6e1]/60 w-full">
+                {/* 2. Middle Divider Line */}
+                <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
                     onClick={() => setIsViewingFeed(true)}
@@ -328,11 +330,14 @@ export default function PostboxPage() {
                     More small shifts..
                   </button>
                 </div>
+
+                {/* 3. Bottom Divider Line before Substack Footer */}
+                <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
               /* Step 2: Choose Threshold & Tagalog Couplet */
-              <div key="step-reflect" className="animate-soft-fade space-y-8 text-center py-2">
-                <div className="flex justify-center gap-2 font-sans text-sm">
+              <div key="step-reflect" className="animate-soft-fade space-y-8 text-center py-2 flex flex-col items-center">
+                <div className="flex justify-center gap-2 font-sans text-sm w-full">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
                       key={tab.id}
@@ -340,7 +345,7 @@ export default function PostboxPage() {
                       onClick={() => setActiveThreshold(tab.id)}
                       className={`px-4 py-2 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none font-medium ${
                         activeThreshold === tab.id
-                          ? "bg-[#b0382b] text-white"
+                          ? "bg-[#545454] text-white"
                           : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
                       }`}
                     >
@@ -352,7 +357,7 @@ export default function PostboxPage() {
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-soft-fade space-y-4 py-4 min-h-[120px] flex flex-col justify-center items-center"
+                    className="animate-soft-fade space-y-4 py-4 min-h-[120px] flex flex-col justify-center items-center w-full"
                   >
                     <p className="font-serif text-base md:text-lg italic text-[#545454] leading-relaxed max-w-sm mx-auto">
                       {"“"}{currentVignette.couplet}{"”"}
@@ -360,23 +365,23 @@ export default function PostboxPage() {
                   </div>
                 )}
 
-                <div className="flex justify-between items-center w-full pt-4">
+                <div className="flex flex-col items-center gap-4 w-full pt-2">
                   <button
                     type="button"
-                    onClick={() => setActiveRealm(null)}
-                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
+                    onClick={() => setStep("write")}
+                    className="px-7 py-3 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-2 cursor-pointer"
                   >
-                    <span>{"←"}</span>
-                    <span>Back to home</span>
+                    <span>Dito tayo</span>
+                    <span>{"→"}</span>
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setStep("write")}
-                    className="px-5 py-2.5 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
+                    onClick={() => setActiveRealm(null)}
+                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none pt-1"
                   >
-                    <span>Upo ka muna</span>
-                    <span>{"→"}</span>
+                    <span>{"←"}</span>
+                    <span>Back to home</span>
                   </button>
                 </div>
               </div>
@@ -394,8 +399,8 @@ export default function PostboxPage() {
                   )}
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4 pt-2">
-                  <div className="space-y-1.5">
+                <form onSubmit={handleSubmit} className="space-y-5 pt-2 flex flex-col items-center">
+                  <div className="space-y-1.5 w-full">
                     <textarea
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
@@ -410,7 +415,19 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
-                  <div className="flex justify-between items-center w-full pt-1">
+                  <div className="flex flex-col items-center gap-4 w-full pt-1">
+                    <button
+                      type="submit"
+                      disabled={!note.trim()}
+                      className={`px-8 py-3 rounded-full font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none ${
+                        note.trim()
+                          ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm"
+                          : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
+                      }`}
+                    >
+                      Leave it here
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => setStep("reflect")}
@@ -418,18 +435,6 @@ export default function PostboxPage() {
                     >
                       <span>{"←"}</span>
                       <span>Back</span>
-                    </button>
-
-                    <button
-                      type="submit"
-                      disabled={!note.trim()}
-                      className={`px-6 py-2.5 rounded-full font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none ${
-                        note.trim()
-                          ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm"
-                          : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
-                      }`}
-                    >
-                      Leave it here
                     </button>
                   </div>
                 </form>
