@@ -19,9 +19,9 @@ interface PostboxEntry {
   text: string;
 }
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabase = (supabaseUrl && supabaseAnonKey) ? createClient(supabaseUrl, supabaseAnonKey) : null;
 
 const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
   corporate: {
@@ -104,7 +104,7 @@ export default function PostboxPage() {
 
   useEffect(() => {
     async function fetchEntries() {
-      if (!supabaseUrl || !supabaseAnonKey) return;
+      if (!supabase) return;
       const { data, error } = await supabase
         .from("postbox_entries")
         .select("*")
@@ -150,7 +150,7 @@ export default function PostboxPage() {
     setIsSubmitted(true);
     setIsViewingFeed(false);
 
-    if (supabaseUrl && supabaseAnonKey) {
+    if (supabase) {
       await supabase.from("postbox_entries").insert([newEntry]);
     }
   };
@@ -167,7 +167,7 @@ export default function PostboxPage() {
 
   const handleHideEntry = async (id: string) => {
     setEntries((prev) => prev.filter((item) => item.id !== id));
-    if (supabaseUrl && supabaseAnonKey) {
+    if (supabase) {
       await supabase.from("postbox_entries").delete().eq("id", id);
     }
   };
