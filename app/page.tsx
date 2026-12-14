@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createClient } from "@supabase/supabase-js";
 
 type Realm = "corporate" | "family" | "relationships";
 type Threshold = "huminga" | "dumaloy" | "tumindig";
@@ -18,7 +19,9 @@ interface PostboxEntry {
   text: string;
 }
 
-const INITIAL_COLLECTIVE_ENTRIES: PostboxEntry[] = [];
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
   corporate: {
@@ -89,29 +92,32 @@ const THRESHOLD_LABELS: { id: Threshold; label: string }[] = [
 export default function PostboxPage() {
   const [activeRealm, setActiveRealm] = useState<Realm | null>(null);
   const [activeThreshold, setActiveThreshold] = useState<Threshold>("huminga");
+  const [step, setStep] = useState<"reflect" | "write">("reflect");
   const [note, setNote] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isViewingFeed, setIsViewingFeed] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
-  const [entries, setEntries] = useState<PostboxEntry[]>(INITIAL_COLLECTIVE_ENTRIES);
+  const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   const MAX_CHARS = 300;
 
-  // Load saved entries from localStorage on initial load
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("postbox_entries");
-      if (saved) {
-        try {
-          setEntries(JSON.parse(saved));
-        } catch (e) {
-          console.error("Failed to parse saved entries:", e);
-        }
-      }
-      setIsLoaded(true);
+    async function fetchEntries() {
+      if (!supabaseUrl || !supabaseAnonKey) return;
+      const { data, error } = await supabase
+        .from("postbox_entries")
+        .select("*")
+        .order("created_at", { ascending: false });
 
+      if (data && !error) {
+        setEntries(data as PostboxEntry[]);
+      }
+    }
+
+    fetchEntries();
+
+    if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.get("admin") === "true") {
         setIsAdmin(true);
@@ -119,18 +125,17 @@ export default function PostboxPage() {
     }
   }, []);
 
-  // Save entries to localStorage whenever state changes
-  useEffect(() => {
-    if (isLoaded && typeof window !== "undefined") {
-      localStorage.setItem("postbox_entries", JSON.stringify(entries));
-    }
-  }, [entries, isLoaded]);
-
   const currentVignette = activeRealm
     ? VIGNETTE_MATRIX[activeRealm][activeThreshold]
     : null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSelectRealm = (realm: Realm) => {
+    setActiveRealm(realm);
+    setActiveThreshold("huminga");
+    setStep("reflect");
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!note.trim() || !activeRealm) return;
 
@@ -141,10 +146,13 @@ export default function PostboxPage() {
       text: note.trim(),
     };
 
-    // Puts newest entry at the TOP
     setEntries([newEntry, ...entries]);
     setIsSubmitted(true);
     setIsViewingFeed(false);
+
+    if (supabaseUrl && supabaseAnonKey) {
+      await supabase.from("postbox_entries").insert([newEntry]);
+    }
   };
 
   const handleReset = () => {
@@ -153,11 +161,15 @@ export default function PostboxPage() {
     setIsViewingFeed(false);
     setActiveRealm(null);
     setActiveThreshold("huminga");
+    setStep("reflect");
     setVisibleCount(3);
   };
 
-  const handleHideEntry = (id: string) => {
+  const handleHideEntry = async (id: string) => {
     setEntries((prev) => prev.filter((item) => item.id !== id));
+    if (supabaseUrl && supabaseAnonKey) {
+      await supabase.from("postbox_entries").delete().eq("id", id);
+    }
   };
 
   return (
@@ -205,7 +217,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-soft-fade">
+          <div key="realm-header" className="animate-soft-fade space-y-1">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -228,7 +240,7 @@ export default function PostboxPage() {
                     <button
                       key={realm}
                       type="button"
-                      onClick={() => setActiveRealm(realm)}
+                      onClick={() => handleSelectRealm(realm)}
                       className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
                     >
                       {REALM_LABELS[realm]}
@@ -246,10 +258,9 @@ export default function PostboxPage() {
                   </button>
                 </div>
               </div>
-            ) : (
-              /* Step 2: Form View */
-              <div key={activeRealm} className="animate-soft-fade space-y-6">
-                {/* Balanced Threshold Tabs */}
+            ) : step === "reflect" ? (
+              /* Step 2: Choose Threshold & Feel the Tagalog Couplet */
+              <div key="step-reflect" className="animate-soft-fade space-y-8 text-center py-2">
                 <div className="flex justify-center gap-2 font-sans text-sm">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -270,18 +281,49 @@ export default function PostboxPage() {
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-soft-fade text-center space-y-3 pt-2 pb-1"
+                    className="animate-soft-fade space-y-4 py-4 min-h-[120px] flex flex-col justify-center items-center"
                   >
-                    <p className="font-serif text-sm md:text-base italic text-[#737373] leading-relaxed max-w-sm mx-auto">
+                    <p className="font-serif text-base md:text-lg italic text-[#545454] leading-relaxed max-w-sm mx-auto">
                       &ldquo;{currentVignette.couplet}&rdquo;
-                    </p>
-                    <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-1">
-                      {currentVignette.question}
                     </p>
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-4 pt-1">
+                <div className="flex justify-between items-center w-full pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setActiveRealm(null)}
+                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
+                  >
+                    <span>&larr;</span>
+                    <span>Back to home</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setStep("write")}
+                    className="px-5 py-2.5 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Continue to prompt</span>
+                    <span>&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* Step 3: English Question & Writing Space */
+              <div key="step-write" className="animate-soft-fade space-y-6">
+                <div className="text-center space-y-2">
+                  <div className="inline-block px-3 py-1 bg-[#f2f0ea] rounded-full text-[11px] font-sans uppercase tracking-widest text-[#a39c93]">
+                    {activeThreshold}
+                  </div>
+                  {currentVignette && (
+                    <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2">
+                      {currentVignette.question}
+                    </p>
+                  )}
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4 pt-2">
                   <div className="space-y-1.5">
                     <textarea
                       value={note}
@@ -292,7 +334,6 @@ export default function PostboxPage() {
                       className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                     />
 
-                    {/* Character Counter */}
                     <div className="text-right text-[11px] font-sans text-[#a39c93] tracking-wide pr-1">
                       {MAX_CHARS - note.length} characters left
                     </div>
@@ -301,11 +342,11 @@ export default function PostboxPage() {
                   <div className="flex justify-between items-center w-full pt-1">
                     <button
                       type="button"
-                      onClick={() => setActiveRealm(null)}
+                      onClick={() => setStep("reflect")}
                       className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
                     >
                       <span>&larr;</span>
-                      <span>Back to home</span>
+                      <span>Back</span>
                     </button>
 
                     <button
@@ -325,7 +366,7 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Shared Collective Feed View (Newest First) */
+          /* Shared Collective Feed View */
           <div className="animate-soft-fade space-y-8 py-2">
             <div className="space-y-5">
               {isSubmitted && (
@@ -356,7 +397,6 @@ export default function PostboxPage() {
                           <span className="capitalize">{item.threshold}</span>
                         </div>
                         
-                        {/* Secret Admin Mode Hide Button */}
                         {isAdmin && (
                           <button
                             type="button"
@@ -377,7 +417,6 @@ export default function PostboxPage() {
                 </div>
               )}
 
-              {/* View More Option */}
               {visibleCount < entries.length && (
                 <div className="text-center pt-2">
                   <button
