@@ -323,8 +323,8 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Bottom Divider Line */}
-                <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
+                {/* Bottom Divider Line with Spacing */}
+                <div className="pt-8 mt-2 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
                     onClick={() => setIsViewingFeed(true)}
