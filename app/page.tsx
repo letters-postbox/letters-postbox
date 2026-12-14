@@ -97,7 +97,6 @@ export default function PostboxPage() {
 
   const MAX_CHARS = 300;
 
-  // Dual Storage Fetch: Tries Supabase REST first, falls back to localStorage
   useEffect(() => {
     let isMounted = true;
 
@@ -183,12 +182,10 @@ export default function PostboxPage() {
     setIsSubmitted(true);
     setIsViewingFeed(false);
 
-    // Save locally
     if (typeof window !== "undefined") {
       localStorage.setItem("postbox_entries", JSON.stringify(updated));
     }
 
-    // Save to Supabase Cloud DB via REST
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (url && key) {
@@ -307,7 +304,6 @@ export default function PostboxPage() {
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
               >
-                {/* Top Divider Line for Visual Hierarchy */}
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
 
                 <div className="flex flex-col gap-5 md:gap-6 font-serif text-xl md:text-2xl py-1">
@@ -323,7 +319,6 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Bottom Divider Line with Spacing */}
                 <div className="pt-8 mt-2 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
@@ -380,7 +375,7 @@ export default function PostboxPage() {
                     onClick={() => setStep("write")}
                     className="px-5 py-2.5 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <span>Continue to prompt</span>
+                    <span>Upo ka muna</span>
                     <span>{"→"}</span>
                   </button>
                 </div>
