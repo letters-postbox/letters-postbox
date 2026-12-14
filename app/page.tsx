@@ -305,9 +305,12 @@ export default function PostboxPage() {
               /* Step 1: Categories + Direct Feed Link */
               <div
                 key="home-categories"
-                className="animate-soft-fade flex flex-col items-center gap-6 py-6 w-full max-w-xs mx-auto text-center"
+                className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
               >
-                <div className="flex flex-col gap-5 md:gap-6 font-serif text-xl md:text-2xl">
+                {/* Top Divider Line for Visual Hierarchy */}
+                <div className="border-t border-[#e8e6e1]/60 w-full" />
+
+                <div className="flex flex-col gap-5 md:gap-6 font-serif text-xl md:text-2xl py-1">
                   {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                     <button
                       key={realm}
@@ -320,6 +323,7 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
+                {/* Bottom Divider Line */}
                 <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
