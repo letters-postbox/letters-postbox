@@ -343,9 +343,9 @@ export default function PostboxPage() {
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
-              /* Step 2: Refined Minimalist Threshold Tabs & Couplet */
-              <div key="step-reflect" className="animate-soft-fade space-y-8 text-center py-2 flex flex-col items-center">
-                {/* Clean Text-Only Tabs (No SaaS Pill Backgrounds) */}
+              /* Step 2: Refined Minimalist Threshold Tabs & Couplet Card */
+              <div key="step-reflect" className="animate-soft-fade space-y-6 text-center py-2 flex flex-col items-center">
+                {/* Clean Text-Only Tabs */}
                 <div className="flex justify-center gap-6 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-3">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -363,36 +363,39 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Hero Serif Couplet */}
+                {/* Hero Serif Couplet + Primary Action (Grouped together) */}
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-soft-fade space-y-4 py-4 min-h-[110px] flex flex-col justify-center items-center w-full"
+                    className="animate-soft-fade space-y-6 py-4 min-h-[140px] flex flex-col justify-center items-center w-full"
                   >
                     <p className="font-serif text-lg md:text-xl italic text-[#545454] leading-relaxed max-w-sm mx-auto">
                       {"“"}{currentVignette.couplet}{"”"}
                     </p>
+
+                    {/* Primary Card Action */}
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setStep("write")}
+                        className="px-7 py-3 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        <span>Dito tayo</span>
+                        <span>{"→"}</span>
+                      </button>
+                    </div>
                   </div>
                 )}
 
-                {/* Navigation Stack */}
-                <div className="flex flex-col items-center gap-4 w-full pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setStep("write")}
-                    className="px-7 py-3 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>Dito tayo</span>
-                    <span>{"→"}</span>
-                  </button>
-
+                {/* Secondary Exit Hatch: Separated at the bottom */}
+                <div className="pt-6 mt-2 border-t border-[#e8e6e1]/50 w-full flex justify-center">
                   <button
                     type="button"
                     onClick={() => setActiveRealm(null)}
-                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none pt-1"
+                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1.5 tracking-wide touch-manipulation select-none"
                   >
                     <span>{"←"}</span>
-                    <span>Back to home</span>
+                    <span>Home</span>
                   </button>
                 </div>
               </div>
@@ -426,6 +429,7 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
+                  {/* Form Action Stack */}
                   <div className="flex flex-col items-center gap-4 w-full pt-1">
                     <button
                       type="submit"
@@ -442,7 +446,7 @@ export default function PostboxPage() {
                     <button
                       type="button"
                       onClick={() => setStep("reflect")}
-                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1 tracking-wide touch-manipulation select-none"
+                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1.5 tracking-wide touch-manipulation select-none"
                     >
                       <span>{"←"}</span>
                       <span>Back</span>
@@ -527,7 +531,7 @@ export default function PostboxPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="text-xs font-sans text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-1"
+              className="text-xs font-sans text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-1.5"
             >
               <span>{"←"}</span>
               <span>Home</span>
