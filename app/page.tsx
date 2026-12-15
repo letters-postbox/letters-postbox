@@ -273,7 +273,7 @@ export default function PostboxPage() {
         </div>
 
         {isSubmitted ? (
-          <div key="submitted-header" className="animate-soft-fade space-y-2 pt-2">
+          <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Received.
             </h1>
@@ -282,13 +282,13 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : isViewingFeed ? (
-          <div key="viewing-header" className="animate-soft-fade space-y-2 pt-2">
+          <div key="viewing-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Our small shifts
             </h1>
           </div>
         ) : !activeRealm ? (
-          <div key="home-header" className="animate-soft-fade space-y-2 pt-2">
+          <div key="home-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
@@ -297,7 +297,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-soft-fade space-y-1 pt-2">
+          <div key="realm-header" className="animate-soft-fade space-y-1 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -343,9 +343,8 @@ export default function PostboxPage() {
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
-              /* Step 2: Refined Minimalist Threshold Tabs & Couplet Card */
+              /* Step 2: Minimalist Threshold Tabs & Couplet Card */
               <div key="step-reflect" className="animate-soft-fade space-y-6 text-center py-2 flex flex-col items-center">
-                {/* Clean Text-Only Tabs */}
                 <div className="flex justify-center gap-6 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-3">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -363,7 +362,6 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Hero Serif Couplet + Primary Action (Grouped together) */}
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
@@ -373,21 +371,21 @@ export default function PostboxPage() {
                       {"“"}{currentVignette.couplet}{"”"}
                     </p>
 
-                    {/* Primary Card Action */}
+                    {/* Step 2 Bridge Action: Magsulat → */}
                     <div className="pt-2">
                       <button
                         type="button"
                         onClick={() => setStep("write")}
                         className="px-7 py-3 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-2 cursor-pointer"
                       >
-                        <span>Dito tayo</span>
+                        <span>Magsulat</span>
                         <span>{"→"}</span>
                       </button>
                     </div>
                   </div>
                 )}
 
-                {/* Secondary Exit Hatch: Separated at the bottom */}
+                {/* Secondary Exit Hatch */}
                 <div className="pt-6 mt-2 border-t border-[#e8e6e1]/50 w-full flex justify-center">
                   <button
                     type="button"
@@ -429,7 +427,7 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
-                  {/* Form Action Stack */}
+                  {/* Step 3 Form Action: Paki-iwan dito */}
                   <div className="flex flex-col items-center gap-4 w-full pt-1">
                     <button
                       type="submit"
@@ -440,7 +438,7 @@ export default function PostboxPage() {
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
-                      Leave it here
+                      Paki-iwan dito
                     </button>
 
                     <button
