@@ -297,7 +297,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-soft-fade space-y-1 pt-3">
+          <div key="realm-header" className="animate-soft-fade space-y-1 pt-3 pb-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -343,9 +343,10 @@ export default function PostboxPage() {
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
-              /* Step 2: Minimalist Threshold Tabs & Couplet Card */
-              <div key="step-reflect" className="animate-soft-fade space-y-6 text-center py-2 flex flex-col items-center">
-                <div className="flex justify-center gap-6 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-3">
+              /* Step 2: Balanced Spacing for Threshold Tabs & Couplet */
+              <div key="step-reflect" className="animate-soft-fade space-y-8 text-center pt-4 pb-2 flex flex-col items-center">
+                {/* Clean Text-Only Tabs with Extra Top Padding for Separation from Main Category */}
+                <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
                       key={tab.id}
@@ -365,14 +366,14 @@ export default function PostboxPage() {
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-soft-fade space-y-6 py-4 min-h-[140px] flex flex-col justify-center items-center w-full"
+                    className="animate-soft-fade space-y-6 py-6 min-h-[160px] flex flex-col justify-center items-center w-full"
                   >
                     <p className="font-serif text-lg md:text-xl italic text-[#545454] leading-relaxed max-w-sm mx-auto">
                       {"“"}{currentVignette.couplet}{"”"}
                     </p>
 
                     {/* Step 2 Bridge Action: Write → */}
-                    <div className="pt-2">
+                    <div className="pt-3">
                       <button
                         type="button"
                         onClick={() => setStep("write")}
@@ -386,7 +387,7 @@ export default function PostboxPage() {
                 )}
 
                 {/* Secondary Exit Hatch */}
-                <div className="pt-6 mt-2 border-t border-[#e8e6e1]/50 w-full flex justify-center">
+                <div className="pt-6 mt-4 border-t border-[#e8e6e1]/50 w-full flex justify-center">
                   <button
                     type="button"
                     onClick={() => setActiveRealm(null)}
@@ -398,7 +399,7 @@ export default function PostboxPage() {
                 </div>
               </div>
             ) : (
-              /* Step 3: English Question & Writing Space (Aligned with Season 3 Postbox Call-to-Action) */
+              /* Step 3: English Question & Writing Space (Drop to Postbox) */
               <div key="step-write" className="animate-soft-fade space-y-6">
                 <div className="text-center space-y-2 pt-1">
                   <div className="text-[11px] font-sans uppercase tracking-widest text-[#a39c93] font-medium">
