@@ -415,17 +415,6 @@ export default function PostboxPage() {
                     </div>
                   </div>
                 )}
-
-                <div className="pt-6 mt-4 border-t border-[#e8e6e1]/50 w-full flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setActiveRealm(null)}
-                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1.5 tracking-wide touch-manipulation select-none"
-                  >
-                    <span>{"←"}</span>
-                    <span>Home</span>
-                  </button>
-                </div>
               </div>
             ) : (
               /* Step 3: Writing Space */
