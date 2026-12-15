@@ -259,10 +259,22 @@ export default function PostboxPage() {
         }
       `}</style>
 
-      {/* 1. Header Block */}
-      <header className="max-w-md mx-auto w-full text-center space-y-3 pt-2">
+      {/* 1. Permanent Top Masthead Header Block */}
+      <header className="max-w-md mx-auto w-full text-center space-y-4 pt-2">
+        {/* Permanent Top Brick Red Brand Seal */}
+        <div>
+          <a
+            href="https://writeletterspostbox.substack.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-[11px] tracking-widest text-[#b0382b] hover:opacity-80 transition-opacity duration-300 uppercase font-medium inline-block touch-manipulation"
+          >
+            letters.postbox
+          </a>
+        </div>
+
         {isSubmitted ? (
-          <div key="submitted-header" className="animate-soft-fade space-y-2">
+          <div key="submitted-header" className="animate-soft-fade space-y-2 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Received.
             </h1>
@@ -271,13 +283,13 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : isViewingFeed ? (
-          <div key="viewing-header" className="animate-soft-fade space-y-2">
+          <div key="viewing-header" className="animate-soft-fade space-y-2 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Our small shifts
             </h1>
           </div>
         ) : !activeRealm ? (
-          <div key="home-header" className="animate-soft-fade space-y-2">
+          <div key="home-header" className="animate-soft-fade space-y-2 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
@@ -286,7 +298,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-soft-fade space-y-1">
+          <div key="realm-header" className="animate-soft-fade space-y-1 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -331,7 +343,7 @@ export default function PostboxPage() {
                   </button>
                 </div>
 
-                {/* 3. Bottom Divider Line before Substack Footer */}
+                {/* 3. Bottom Divider Line */}
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
@@ -509,8 +521,8 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer Area */}
-      <footer className="text-center pt-10 pb-4 space-y-4 max-w-md mx-auto w-full">
+      {/* 3. Micro-Footer Area (Dedicated for Navigation Action only) */}
+      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
             <button
@@ -523,17 +535,6 @@ export default function PostboxPage() {
             </button>
           </div>
         )}
-
-        <div>
-          <a
-            href="https://writeletterspostbox.substack.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[11px] tracking-widest text-[#b0382b] hover:opacity-80 transition-opacity duration-300 uppercase font-medium inline-block touch-manipulation"
-          >
-            letters.postbox
-          </a>
-        </div>
       </footer>
     </main>
   );
