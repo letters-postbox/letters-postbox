@@ -259,9 +259,8 @@ export default function PostboxPage() {
         }
       `}</style>
 
-      {/* 1. Aligned Top Masthead & Header Block */}
+      {/* 1. Permanent Brand Header */}
       <header className="max-w-md mx-auto w-full text-center space-y-4 pt-2">
-        {/* Permanent Top Brick Red Brand Seal */}
         <div className="pb-1">
           <a
             href="https://writeletterspostbox.substack.com/"
@@ -274,7 +273,7 @@ export default function PostboxPage() {
         </div>
 
         {isSubmitted ? (
-          <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
+          <div key="submitted-header" className="animate-soft-fade space-y-2 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Received.
             </h1>
@@ -283,22 +282,22 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : isViewingFeed ? (
-          <div key="viewing-header" className="animate-soft-fade space-y-2 pt-3">
+          <div key="viewing-header" className="animate-soft-fade space-y-2 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Our small shifts
             </h1>
           </div>
         ) : !activeRealm ? (
-          <div key="home-header" className="animate-soft-fade space-y-2 pt-3">
+          <div key="home-header" className="animate-soft-fade space-y-2 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
-            <p className="font-sans text-base md:text-lg text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
+            <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
               Pwede kang matulala, manahimik, at mag-iwan ng linya.
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-soft-fade space-y-1 pt-3">
+          <div key="realm-header" className="animate-soft-fade space-y-1 pt-2">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -316,23 +315,21 @@ export default function PostboxPage() {
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
               >
-                {/* 1. Top Divider Line */}
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
 
-                <div className="flex flex-col gap-5 md:gap-6 font-serif text-xl md:text-2xl py-1">
+                <div className="flex flex-col gap-5 md:gap-6 font-sans text-lg md:text-xl py-1">
                   {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                     <button
                       key={realm}
                       type="button"
                       onClick={() => handleSelectRealm(realm)}
-                      className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-normal tracking-wide touch-manipulation select-none"
+                      className="text-[#737373] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-200 cursor-pointer font-medium tracking-wide touch-manipulation select-none"
                     >
                       {REALM_LABELS[realm]}
                     </button>
                   ))}
                 </div>
 
-                {/* 2. Middle Divider Line */}
                 <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
@@ -343,22 +340,22 @@ export default function PostboxPage() {
                   </button>
                 </div>
 
-                {/* 3. Bottom Divider Line */}
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
-              /* Step 2: Choose Threshold & Tagalog Couplet */
+              /* Step 2: Refined Minimalist Threshold Tabs & Couplet */
               <div key="step-reflect" className="animate-soft-fade space-y-8 text-center py-2 flex flex-col items-center">
-                <div className="flex justify-center gap-2 font-sans text-sm w-full pt-1">
+                {/* Clean Text-Only Tabs (No SaaS Pill Backgrounds) */}
+                <div className="flex justify-center gap-6 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-3">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveThreshold(tab.id)}
-                      className={`px-4 py-2 rounded-full transition-all duration-300 cursor-pointer touch-manipulation select-none font-medium ${
+                      className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none relative pb-1 ${
                         activeThreshold === tab.id
-                          ? "bg-[#545454] text-white"
-                          : "bg-[#f2f0ea] text-[#737373] hover:bg-[#e8e5de]"
+                          ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
+                          : "text-[#a39c93] hover:text-[#545454]"
                       }`}
                     >
                       {tab.label}
@@ -366,17 +363,19 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
+                {/* Hero Serif Couplet */}
                 {currentVignette && (
                   <div
                     key={`${activeRealm}-${activeThreshold}`}
-                    className="animate-soft-fade space-y-4 py-4 min-h-[120px] flex flex-col justify-center items-center w-full"
+                    className="animate-soft-fade space-y-4 py-4 min-h-[110px] flex flex-col justify-center items-center w-full"
                   >
-                    <p className="font-serif text-base md:text-lg italic text-[#545454] leading-relaxed max-w-sm mx-auto">
+                    <p className="font-serif text-lg md:text-xl italic text-[#545454] leading-relaxed max-w-sm mx-auto">
                       {"“"}{currentVignette.couplet}{"”"}
                     </p>
                   </div>
                 )}
 
+                {/* Navigation Stack */}
                 <div className="flex flex-col items-center gap-4 w-full pt-2">
                   <button
                     type="button"
@@ -401,8 +400,8 @@ export default function PostboxPage() {
               /* Step 3: English Question & Writing Space */
               <div key="step-write" className="animate-soft-fade space-y-6">
                 <div className="text-center space-y-2 pt-1">
-                  <div className="inline-block px-3 py-1 bg-[#f2f0ea] rounded-full text-[11px] font-sans uppercase tracking-widest text-[#a39c93]">
-                    {activeThreshold}
+                  <div className="text-[11px] font-sans uppercase tracking-widest text-[#a39c93] font-medium">
+                    {REALM_LABELS[activeRealm]} • {activeThreshold}
                   </div>
                   {currentVignette && (
                     <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2">
