@@ -16,6 +16,7 @@ interface PostboxEntry {
   realm: Realm;
   threshold: Threshold;
   text: string;
+  created_at?: string;
 }
 
 const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
@@ -122,6 +123,9 @@ export default function PostboxPage() {
               setEntries(data as PostboxEntry[]);
               return;
             }
+          } else {
+            const errText = await res.text();
+            console.error("Supabase GET error:", res.status, errText);
           }
         } catch (e) {
           console.error("Supabase fetch error, using local fallback:", e);
@@ -192,16 +196,28 @@ export default function PostboxPage() {
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
-        await fetch(`${cleanUrl}/rest/v1/postbox_entries`, {
+        const res = await fetch(`${cleanUrl}/rest/v1/postbox_entries`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             apikey: key,
             Authorization: `Bearer ${key}`,
-            Prefer: "return=minimal",
+            Prefer: "return=representation",
           },
-          body: JSON.stringify(newEntry),
+          body: JSON.stringify({
+            realm: activeRealm,
+            threshold: activeThreshold,
+            text: note.trim(),
+          }),
         });
+
+        if (!res.ok) {
+          const errorMsg = await res.text();
+          console.error("Supabase POST error:", res.status, errorMsg);
+          alert(`Supabase Error (${res.status}): ${errorMsg}`);
+        } else {
+          console.log("Successfully saved to Supabase!");
+        }
       } catch (err) {
         console.error("Cloud sync failed, entry saved locally:", err);
       }
