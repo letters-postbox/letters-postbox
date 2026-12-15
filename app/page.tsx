@@ -430,7 +430,7 @@ export default function PostboxPage() {
                   )}
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-5 pt-2 flex flex-col items-center">
+                <form onSubmit={handleSubmit} className="space-y-6 pt-1 flex flex-col items-center">
                   <div className="space-y-1.5 w-full">
                     <textarea
                       value={note}
@@ -446,12 +446,12 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
-                  {/* Somatic Grounding Micro-Footer */}
-                  <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-1">
+                  {/* Somatic Grounding Micro-Footer with relaxed breathing space */}
+                  <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-2 pb-1">
                     Dahan-dahan. At your own pace and time.
                   </p>
 
-                  <div className="flex flex-col items-center gap-4 w-full pt-1">
+                  <div className="flex flex-col items-center gap-4 w-full">
                     <button
                       type="submit"
                       disabled={!note.trim()}
