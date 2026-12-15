@@ -105,9 +105,10 @@ export default function PostboxPage() {
       const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
       if (url && key) {
+        const cleanUrl = url.replace(/\/$/, "");
         try {
           const res = await fetch(
-            `${url}/rest/v1/postbox_entries?select=*&order=created_at.desc`,
+            `${cleanUrl}/rest/v1/postbox_entries?select=*&order=created_at.desc`,
             {
               headers: {
                 apikey: key,
@@ -189,8 +190,9 @@ export default function PostboxPage() {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (url && key) {
+      const cleanUrl = url.replace(/\/$/, "");
       try {
-        await fetch(`${url}/rest/v1/postbox_entries`, {
+        await fetch(`${cleanUrl}/rest/v1/postbox_entries`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -227,8 +229,9 @@ export default function PostboxPage() {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (url && key) {
+      const cleanUrl = url.replace(/\/$/, "");
       try {
-        await fetch(`${url}/rest/v1/postbox_entries?id=eq.${id}`, {
+        await fetch(`${cleanUrl}/rest/v1/postbox_entries?id=eq.${id}`, {
           method: "DELETE",
           headers: {
             apikey: key,
@@ -345,7 +348,7 @@ export default function PostboxPage() {
             ) : step === "reflect" ? (
               /* Step 2: Balanced Spacing for Threshold Tabs & Couplet */
               <div key="step-reflect" className="animate-soft-fade space-y-8 text-center pt-4 pb-2 flex flex-col items-center">
-                {/* Clean Text-Only Tabs with Extra Top Padding */}
+                {/* Clean Text-Only Tabs */}
                 <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
