@@ -345,7 +345,7 @@ export default function PostboxPage() {
             ) : step === "reflect" ? (
               /* Step 2: Balanced Spacing for Threshold Tabs & Couplet */
               <div key="step-reflect" className="animate-soft-fade space-y-8 text-center pt-4 pb-2 flex flex-col items-center">
-                {/* Clean Text-Only Tabs with Extra Top Padding for Separation from Main Category */}
+                {/* Clean Text-Only Tabs with Extra Top Padding */}
                 <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
