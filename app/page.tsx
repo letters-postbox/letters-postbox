@@ -123,9 +123,6 @@ export default function PostboxPage() {
               setEntries(data as PostboxEntry[]);
               return;
             }
-          } else {
-            const errText = await res.text();
-            console.error("Supabase GET error:", res.status, errText);
           }
         } catch (e) {
           console.error("Supabase fetch error, using local fallback:", e);
@@ -196,7 +193,7 @@ export default function PostboxPage() {
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
-        const res = await fetch(`${cleanUrl}/rest/v1/postbox_entries`, {
+        await fetch(`${cleanUrl}/rest/v1/postbox_entries`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -210,16 +207,8 @@ export default function PostboxPage() {
             text: note.trim(),
           }),
         });
-
-        if (!res.ok) {
-          const errorMsg = await res.text();
-          console.error("Supabase POST error:", res.status, errorMsg);
-          alert(`Supabase Error (${res.status}): ${errorMsg}`);
-        } else {
-          console.log("Successfully saved to Supabase!");
-        }
       } catch (err) {
-        console.error("Cloud sync failed, entry saved locally:", err);
+        console.error("Cloud sync failed:", err);
       }
     }
   };
@@ -291,7 +280,7 @@ export default function PostboxPage() {
           </a>
         </div>
 
-        {isSubmitted ? (
+        {isSubmitted && !isViewingFeed ? (
           <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Received.
@@ -305,6 +294,9 @@ export default function PostboxPage() {
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Our small shifts
             </h1>
+            <p className="font-sans text-xs text-[#a39c93] tracking-wider uppercase font-medium pt-1">
+              {entries.length} {entries.length === 1 ? "small shift shared" : "small shifts shared"}
+            </p>
           </div>
         ) : !activeRealm ? (
           <div key="home-header" className="animate-soft-fade space-y-2 pt-3">
@@ -326,7 +318,28 @@ export default function PostboxPage() {
 
       {/* 2. Main Interaction Area */}
       <div className="max-w-md mx-auto w-full my-auto py-6">
-        {!isSubmitted && !isViewingFeed ? (
+        {isSubmitted && !isViewingFeed ? (
+          /* Progressive Confirmation Screen */
+          <div
+            key="submitted-action"
+            className="animate-soft-fade flex flex-col items-center gap-6 py-6 w-full max-w-xs mx-auto text-center"
+          >
+            <div className="border-t border-[#e8e6e1]/60 w-full" />
+
+            <div className="py-2">
+              <button
+                type="button"
+                onClick={() => setIsViewingFeed(true)}
+                className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-2"
+              >
+                <span>View our small shifts</span>
+                <span>{"→"}</span>
+              </button>
+            </div>
+
+            <div className="border-t border-[#e8e6e1]/60 w-full" />
+          </div>
+        ) : !isSubmitted && !isViewingFeed ? (
           <div>
             {!activeRealm ? (
               /* Step 1: Categories + Direct Feed Link */
@@ -355,16 +368,15 @@ export default function PostboxPage() {
                     onClick={() => setIsViewingFeed(true)}
                     className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
-                    More small shifts..
+                    More small shifts ({entries.length})..
                   </button>
                 </div>
 
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
-              /* Step 2: Balanced Spacing for Threshold Tabs & Couplet */
+              /* Step 2: Threshold Tabs & Couplet */
               <div key="step-reflect" className="animate-soft-fade space-y-8 text-center pt-4 pb-2 flex flex-col items-center">
-                {/* Clean Text-Only Tabs */}
                 <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -391,7 +403,6 @@ export default function PostboxPage() {
                       {"“"}{currentVignette.couplet}{"”"}
                     </p>
 
-                    {/* Step 2 Bridge Action: Write → */}
                     <div className="pt-3">
                       <button
                         type="button"
@@ -405,7 +416,6 @@ export default function PostboxPage() {
                   </div>
                 )}
 
-                {/* Secondary Exit Hatch */}
                 <div className="pt-6 mt-4 border-t border-[#e8e6e1]/50 w-full flex justify-center">
                   <button
                     type="button"
@@ -418,7 +428,7 @@ export default function PostboxPage() {
                 </div>
               </div>
             ) : (
-              /* Step 3: English Question & Writing Space (Drop to Postbox) */
+              /* Step 3: Writing Space */
               <div key="step-write" className="animate-soft-fade space-y-6">
                 <div className="text-center space-y-2 pt-1">
                   <div className="text-[11px] font-sans uppercase tracking-widest text-[#a39c93] font-medium">
@@ -447,7 +457,6 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
-                  {/* Step 3 Form Action: Drop to Postbox */}
                   <div className="flex flex-col items-center gap-4 w-full pt-1">
                     <button
                       type="submit"
@@ -475,17 +484,9 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Shared Collective Feed View */
+          /* Collective Feed View */
           <div className="animate-soft-fade space-y-8 py-2">
             <div className="space-y-5">
-              {isSubmitted && (
-                <div className="text-center pb-1">
-                  <p className="font-serif text-base text-[#545454] font-medium tracking-wide">
-                    Our small shifts
-                  </p>
-                </div>
-              )}
-
               {entries.length === 0 ? (
                 <div className="bg-white/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
                   <p className="font-sans text-xs text-[#a39c93] italic">
@@ -544,7 +545,7 @@ export default function PostboxPage() {
 
       {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
-        {(isSubmitted || isViewingFeed) && (
+        {(isSubmitted || isViewingFeed || activeRealm) && (
           <div className="animate-soft-fade">
             <button
               type="button"
