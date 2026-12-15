@@ -371,14 +371,14 @@ export default function PostboxPage() {
                       {"“"}{currentVignette.couplet}{"”"}
                     </p>
 
-                    {/* Step 2 Bridge Action: Magsulat → */}
+                    {/* Step 2 Bridge Action: Write → */}
                     <div className="pt-2">
                       <button
                         type="button"
                         onClick={() => setStep("write")}
                         className="px-7 py-3 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-2 cursor-pointer"
                       >
-                        <span>Magsulat</span>
+                        <span>Write</span>
                         <span>{"→"}</span>
                       </button>
                     </div>
@@ -398,11 +398,12 @@ export default function PostboxPage() {
                 </div>
               </div>
             ) : (
-              /* Step 3: English Question & Writing Space */
+              /* Step 3: English Question & Writing Space (Cleaned Sub-Label) */
               <div key="step-write" className="animate-soft-fade space-y-6">
                 <div className="text-center space-y-2 pt-1">
+                  {/* Clean Sub-Label: Showing threshold only (e.g. HUMINGA) without repeating Category name */}
                   <div className="text-[11px] font-sans uppercase tracking-widest text-[#a39c93] font-medium">
-                    {REALM_LABELS[activeRealm]} • {activeThreshold}
+                    {activeThreshold}
                   </div>
                   {currentVignette && (
                     <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2">
@@ -427,7 +428,7 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
-                  {/* Step 3 Form Action: Paki-iwan dito */}
+                  {/* Step 3 Form Action: Leave it here */}
                   <div className="flex flex-col items-center gap-4 w-full pt-1">
                     <button
                       type="submit"
@@ -438,7 +439,7 @@ export default function PostboxPage() {
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
-                      Paki-iwan dito
+                      Leave it here
                     </button>
 
                     <button
@@ -511,7 +512,7 @@ export default function PostboxPage() {
                   <button
                     type="button"
                     onClick={() => setVisibleCount((prev) => prev + 3)}
-                    className="text-xs font-sans text-[#a39c93] hover:text-[#b0382b] underline underline-offset-4 transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
+                    className="text-xs font-sans text-[#a39c93] underline underline-offset-4 hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
                     View more lines
                   </button>
