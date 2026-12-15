@@ -538,8 +538,8 @@ export default function PostboxPage() {
       </div>
 
       {/* 3. Micro-Footer Area */}
-      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
-        {(isSubmitted || isViewingFeed || activeRealm) && (
+      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full space-y-3">
+        {(isSubmitted || isViewingFeed || (activeRealm && step === "reflect")) && (
           <div className="animate-soft-fade">
             <button
               type="button"
@@ -550,6 +550,12 @@ export default function PostboxPage() {
               <span>Home</span>
             </button>
           </div>
+        )}
+
+        {!activeRealm && !isViewingFeed && !isSubmitted && (
+          <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide animate-soft-fade">
+            A quiet, anonymous, and shared postbox for our small shifts.
+          </p>
         )}
       </footer>
     </main>
