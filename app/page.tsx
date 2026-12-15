@@ -259,10 +259,10 @@ export default function PostboxPage() {
         }
       `}</style>
 
-      {/* 1. Permanent Top Masthead Header Block */}
+      {/* 1. Aligned Top Masthead & Header Block */}
       <header className="max-w-md mx-auto w-full text-center space-y-4 pt-2">
         {/* Permanent Top Brick Red Brand Seal */}
-        <div>
+        <div className="pb-1">
           <a
             href="https://writeletterspostbox.substack.com/"
             target="_blank"
@@ -274,7 +274,7 @@ export default function PostboxPage() {
         </div>
 
         {isSubmitted ? (
-          <div key="submitted-header" className="animate-soft-fade space-y-2 pt-2">
+          <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Received.
             </h1>
@@ -283,13 +283,13 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : isViewingFeed ? (
-          <div key="viewing-header" className="animate-soft-fade space-y-2 pt-2">
+          <div key="viewing-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Our small shifts
             </h1>
           </div>
         ) : !activeRealm ? (
-          <div key="home-header" className="animate-soft-fade space-y-2 pt-2">
+          <div key="home-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               Hingang malalim.
             </h1>
@@ -298,7 +298,7 @@ export default function PostboxPage() {
             </p>
           </div>
         ) : (
-          <div key="realm-header" className="animate-soft-fade space-y-1 pt-2">
+          <div key="realm-header" className="animate-soft-fade space-y-1 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {REALM_LABELS[activeRealm]}
             </h1>
@@ -349,7 +349,7 @@ export default function PostboxPage() {
             ) : step === "reflect" ? (
               /* Step 2: Choose Threshold & Tagalog Couplet */
               <div key="step-reflect" className="animate-soft-fade space-y-8 text-center py-2 flex flex-col items-center">
-                <div className="flex justify-center gap-2 font-sans text-sm w-full">
+                <div className="flex justify-center gap-2 font-sans text-sm w-full pt-1">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
                       key={tab.id}
@@ -400,7 +400,7 @@ export default function PostboxPage() {
             ) : (
               /* Step 3: English Question & Writing Space */
               <div key="step-write" className="animate-soft-fade space-y-6">
-                <div className="text-center space-y-2">
+                <div className="text-center space-y-2 pt-1">
                   <div className="inline-block px-3 py-1 bg-[#f2f0ea] rounded-full text-[11px] font-sans uppercase tracking-widest text-[#a39c93]">
                     {activeThreshold}
                   </div>
@@ -521,7 +521,7 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer Area (Dedicated for Navigation Action only) */}
+      {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
