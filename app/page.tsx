@@ -398,10 +398,9 @@ export default function PostboxPage() {
                 </div>
               </div>
             ) : (
-              /* Step 3: English Question & Writing Space (Cleaned Sub-Label) */
+              /* Step 3: English Question & Writing Space (Aligned with Season 3 Postbox Call-to-Action) */
               <div key="step-write" className="animate-soft-fade space-y-6">
                 <div className="text-center space-y-2 pt-1">
-                  {/* Clean Sub-Label: Showing threshold only (e.g. HUMINGA) without repeating Category name */}
                   <div className="text-[11px] font-sans uppercase tracking-widest text-[#a39c93] font-medium">
                     {activeThreshold}
                   </div>
@@ -428,7 +427,7 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
-                  {/* Step 3 Form Action: Leave it here */}
+                  {/* Step 3 Form Action: Drop to Postbox */}
                   <div className="flex flex-col items-center gap-4 w-full pt-1">
                     <button
                       type="submit"
@@ -439,7 +438,7 @@ export default function PostboxPage() {
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
-                      Leave it here
+                      Drop to Postbox
                     </button>
 
                     <button
