@@ -446,6 +446,11 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
+                  {/* Somatic Grounding Micro-Footer */}
+                  <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-1">
+                    Dahan-dahan. At your own pace and time.
+                  </p>
+
                   <div className="flex flex-col items-center gap-4 w-full pt-1">
                     <button
                       type="submit"
