@@ -109,14 +109,14 @@ export default function HumingaPage() {
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches[0].clientX);
+      setTouchStart(e.targetTouches.clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
     if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches[0].clientX;
+      const touchEnd = e.changedTouches.clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
@@ -141,17 +141,19 @@ export default function HumingaPage() {
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
+        className="w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#141414] text-[#2c2c2c]"
       >
-        {/* COVER PAGE (Slide 1) - Displays public/1.jpg */}
+        {/* COVER PAGE IMAGE (Slide 1) */}
         {currentSlide.type === "cover" && (
-          <div
-            className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url('${currentSlide.bgImage}')` }}
-          >
-            {/* Dark Overlay to make text legible over cover photo */}
-            <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px]" />
-          </div>
+          <>
+            <img
+              src="/1.jpg"
+              alt="Huminga Cover"
+              className="absolute inset-0 w-full h-full object-cover z-0"
+            />
+            {/* Dark Overlay for readability */}
+            <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px] z-0" />
+          </>
         )}
 
         {/* Top Header Microtext (Slides 3-11) */}
@@ -167,9 +169,9 @@ export default function HumingaPage() {
           </div>
         )}
 
-        {/* Content Placement Area */}
+        {/* Content Area */}
         <div className="flex-1 flex flex-col justify-center px-8 z-10 py-6 my-auto">
-          {/* SLIDE 1: COVER (33px Bold & 30px Regular Poppins) */}
+          {/* SLIDE 1: COVER */}
           {currentSlide.type === "cover" && (
             <div className="text-left space-y-8 relative z-10">
               <p className="font-['Poppins'] text-[33px] font-bold leading-tight text-white tracking-wide whitespace-pre-line">
@@ -257,7 +259,7 @@ export default function HumingaPage() {
           )}
         </div>
 
-        {/* Bottom Footer Microtext (Slides 3-11) - CENTER ALIGNED */}
+        {/* Bottom Footer Microtext (Slides 3-11) */}
         {currentSlide.type === "prompt" && (
           <div className="w-full pb-6 px-8 z-10 text-center font-['Inter'] text-[12px] text-[#8e8880] leading-snug space-y-3">
             {currentSlide.hasBottomDivider && (
@@ -277,7 +279,7 @@ export default function HumingaPage() {
           </div>
         )}
 
-        {/* Minimalist Swipe Controls Footer */}
+        {/* Minimalist Controls */}
         <div
           className={`w-full py-3.5 px-6 border-t flex justify-between items-center font-['Inter'] text-[12px] z-10 ${
             currentSlide.type === "cover"
