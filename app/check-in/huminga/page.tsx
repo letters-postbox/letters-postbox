@@ -5,10 +5,11 @@ import { useParams, useRouter } from "next/navigation";
 
 type Threshold = "huminga" | "dumaloy" | "tumindig";
 
+// Official Canva Embed URLs (nagsisimula sa [suspicious link removed])
 const CANVA_EMBED_URLS: Record<Threshold, string> = {
-  huminga: "https://letterspostbox.my.canva.site/huminga-30-mins",
-  dumaloy: "https://letterspostbox.my.canva.site/dumaloy-30-mins",
-  tumindig: "https://letterspostbox.my.canva.site/tumindig-30-mins",
+  huminga: "https://www.canva.com/design/DAHP2UJ4ViU/GOOKyvwErAPb-u8zm-f-EQ/view?embed",
+  dumaloy: "https://letterspostbox.my.canva.site/dumaloy-30-mins", // I-update kapag nakuha na ang embed link ng Dumaloy
+  tumindig: "https://letterspostbox.my.canva.site/tumindig-30-mins", // I-update kapag nakuha na ang embed link ng Tumindig
 };
 
 export default function CheckInPage() {
@@ -36,9 +37,10 @@ export default function CheckInPage() {
         </span>
       </header>
 
-      {/* 100% Native Canva Swipe Container */}
+      {/* 100% Native Canva Touch-Swipe Frame */}
       <div className="flex-1 w-full max-w-md mx-auto my-auto relative min-h-[580px] h-[calc(100vh-110px)] p-2">
         <iframe
+          loading="lazy"
           src={canvaUrl}
           title={`${activeThreshold} Check-in Deck`}
           className="w-full h-full rounded-2xl border border-[#e8e6e1] shadow-sm bg-white"
