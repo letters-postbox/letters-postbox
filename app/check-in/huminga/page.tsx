@@ -78,11 +78,11 @@ export default function HumingaPage() {
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
       `}</style>
 
-      {/* Main Card Container with Balanced Proportions */}
+      {/* Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[460px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
+        className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
         {/* SLIDE 1: COVER IMAGE ONLY */}
         {currentSlide.type === "cover" ? (
@@ -97,29 +97,29 @@ export default function HumingaPage() {
           <>
             {/* Top Header Microtext & Facade Line (Slides 3-11) */}
             {currentSlide.type === "prompt" && (
-              <div className="w-full pt-8 px-8 z-10 space-y-3">
+              <div className="w-full pt-7 px-7 z-10">
                 <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
                   <span>Huminga</span>
                   <span>{currentSlide.count}</span>
                 </div>
-                {/* Facade Divider (Top Line) */}
+                {/* Facade Divider (Top Line with comfortable inset) */}
                 {currentSlide.hasTopDivider && (
-                  <div className="w-full border-t border-[#dcd9d0] pt-1" />
+                  <div className="w-full border-t border-[#dcd9d0] mt-3" />
                 )}
               </div>
             )}
 
-            {/* Content Area with Generous Side Margins (px-8) */}
-            <div className="flex-1 flex flex-col justify-center px-8 z-10 py-3 my-auto">
+            {/* Content Area */}
+            <div className="flex-1 flex flex-col justify-center px-7 z-10 py-4 my-auto">
               {/* SLIDE 2: PACE SELECTION */}
               {currentSlide.type === "time" && (
-                <div className="text-center space-y-6 my-auto">
-                  <h2 className="font-['Poppins'] text-[26px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
+                <div className="text-center space-y-7 my-auto">
+                  <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
                     {currentSlide.title}
                   </h2>
-                  <div className="space-y-3 pt-1">
+                  <div className="space-y-5 pt-1">
                     {TIME_OPTIONS.map((opt) => (
-                      <div key={opt.time} className="space-y-0.5">
+                      <div key={opt.time} className="space-y-1">
                         <button
                           type="button"
                           onClick={() => setCurrentIndex(opt.targetIndex)}
@@ -143,7 +143,7 @@ export default function HumingaPage() {
                   <div
                     className={`${
                       currentSlide.hasVerticalLine
-                        ? "border-l border-[#dcd9d0] pl-5 py-0.5"
+                        ? "border-l border-[#dcd9d0] pl-5 py-1"
                         : ""
                     }`}
                   >
@@ -160,26 +160,26 @@ export default function HumingaPage() {
 
               {/* SLIDE 12: END SLIDE */}
               {currentSlide.type === "footer" && (
-                <div className="text-center space-y-6 my-auto">
+                <div className="text-center space-y-9 my-auto">
                   <div>
                     <a
                       href="https://writeletterspostbox.substack.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-['Poppins'] text-[19px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
+                      className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
                     >
                       GO DEEPER
                     </a>
                   </div>
-                  <div className="space-y-0.5">
-                    <p className="font-['Poppins'] text-[17px] font-normal text-[#545454]">
+                  <div className="space-y-1">
+                    <p className="font-['Poppins'] text-[18px] font-normal text-[#545454]">
                       Back to
                     </p>
                     <a
                       href="https://writeletterspostbox.substack.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-['Poppins'] text-[19px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
+                      className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
                     >
                       SEASON 1
                     </a>
@@ -190,8 +190,8 @@ export default function HumingaPage() {
 
             {/* Bottom Footer Microtext & Foundation Line (Slides 3-11) */}
             {currentSlide.type === "prompt" && (
-              <div className="w-full pb-6 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2">
-                {/* Foundation Divider (Bottom Line) */}
+              <div className="w-full pb-7 px-7 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
+                {/* Foundation Divider (Bottom Line with comfortable inset) */}
                 {currentSlide.hasBottomDivider && (
                   <div className="w-full border-t border-[#dcd9d0] mb-3" />
                 )}
@@ -201,7 +201,7 @@ export default function HumingaPage() {
                     href="https://writeletterspostbox.substack.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline hover:text-[#b0382b] transition-colors inline-block"
+                    className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
                   >
                     writeletterspostbox.substack.com
                   </a>
@@ -213,7 +213,7 @@ export default function HumingaPage() {
 
         {/* Minimalist Swipe Controls */}
         <div
-          className={`w-full py-2.5 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
+          className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
             currentSlide.type === "cover"
               ? "bg-black/60 border-white/20 text-white/80 absolute bottom-0 left-0 right-0"
               : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
