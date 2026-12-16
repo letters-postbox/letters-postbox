@@ -73,16 +73,16 @@ export default function HumingaPage() {
   const currentSlide = SLIDES[currentIndex];
 
   return (
-    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-3 select-none font-sans overflow-hidden">
+    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-4 select-none font-sans overflow-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
       `}</style>
 
-      {/* Main Card Container - Optimized height for iPhone 7 & small screens */}
+      {/* Main Card Container with Balanced Proportions */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="w-full max-w-[340px] h-[78vh] max-h-[560px] min-h-[440px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
+        className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[460px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
         {/* SLIDE 1: COVER IMAGE ONLY */}
         {currentSlide.type === "cover" ? (
@@ -97,20 +97,20 @@ export default function HumingaPage() {
           <>
             {/* Top Header Microtext & Facade Line (Slides 3-11) */}
             {currentSlide.type === "prompt" && (
-              <div className="w-full pt-4 px-6 z-10 space-y-2">
-                <div className="flex justify-between items-center font-['Inter'] text-[11px] text-[#8e8880] tracking-wide">
+              <div className="w-full pt-8 px-8 z-10 space-y-3">
+                <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
                   <span>Huminga</span>
                   <span>{currentSlide.count}</span>
                 </div>
-                {/* Facade Divider (Uniform 1px Top Line) */}
+                {/* Facade Divider (Top Line) */}
                 {currentSlide.hasTopDivider && (
                   <div className="w-full border-t border-[#dcd9d0] pt-1" />
                 )}
               </div>
             )}
 
-            {/* Content Area */}
-            <div className="flex-1 flex flex-col justify-center px-6 z-10 py-2 my-auto">
+            {/* Content Area with Generous Side Margins (px-8) */}
+            <div className="flex-1 flex flex-col justify-center px-8 z-10 py-3 my-auto">
               {/* SLIDE 2: PACE SELECTION */}
               {currentSlide.type === "time" && (
                 <div className="text-center space-y-6 my-auto">
@@ -139,16 +139,16 @@ export default function HumingaPage() {
               {/* SLIDES 3-11: PROMPTS */}
               {currentSlide.type === "prompt" && (
                 <div className="text-left space-y-3 my-auto">
-                  {/* Framework Divider (Uniform 1px Left Vertical Line) */}
+                  {/* Framework Divider (Left Vertical Line) */}
                   <div
                     className={`${
                       currentSlide.hasVerticalLine
-                        ? "border-l border-[#dcd9d0] pl-4 py-0.5"
+                        ? "border-l border-[#dcd9d0] pl-5 py-0.5"
                         : ""
                     }`}
                   >
                     <p
-                      className={`font-['Poppins'] text-[23px] sm:text-[25px] leading-[1.3] text-[#2c2c2c] whitespace-pre-line ${
+                      className={`font-['Poppins'] text-[24px] sm:text-[25px] leading-[1.4] text-[#2c2c2c] whitespace-pre-line ${
                         currentSlide.isBoldPrompt ? "font-bold" : "font-normal"
                       }`}
                     >
@@ -190,10 +190,10 @@ export default function HumingaPage() {
 
             {/* Bottom Footer Microtext & Foundation Line (Slides 3-11) */}
             {currentSlide.type === "prompt" && (
-              <div className="w-full pb-4 px-6 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2">
-                {/* Foundation Divider (Uniform 1px Bottom Line) */}
+              <div className="w-full pb-6 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2">
+                {/* Foundation Divider (Bottom Line) */}
                 {currentSlide.hasBottomDivider && (
-                  <div className="w-full border-t border-[#dcd9d0] mb-2" />
+                  <div className="w-full border-t border-[#dcd9d0] mb-3" />
                 )}
                 <div>
                   <p>© 2026 Light Works | Dom Sagaran</p>
@@ -213,7 +213,7 @@ export default function HumingaPage() {
 
         {/* Minimalist Swipe Controls */}
         <div
-          className={`w-full py-2.5 px-5 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
+          className={`w-full py-2.5 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
             currentSlide.type === "cover"
               ? "bg-black/60 border-white/20 text-white/80 absolute bottom-0 left-0 right-0"
               : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
