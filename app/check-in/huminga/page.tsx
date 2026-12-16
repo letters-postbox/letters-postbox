@@ -95,22 +95,18 @@ export default function HumingaPage() {
           </div>
         ) : (
           <>
-            {/* Top Header Microtext & Facade Line (Slides 3-11) */}
+            {/* Top Header Microtext */}
             {currentSlide.type === "prompt" && (
-              <div className="w-full pt-7 px-7 z-10">
+              <div className="w-full pt-7 px-8 z-10">
                 <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
                   <span>Huminga</span>
                   <span>{currentSlide.count}</span>
                 </div>
-                {/* Facade Divider (Top Line with comfortable inset) */}
-                {currentSlide.hasTopDivider && (
-                  <div className="w-full border-t border-[#dcd9d0] mt-3" />
-                )}
               </div>
             )}
 
-            {/* Content Area */}
-            <div className="flex-1 flex flex-col justify-center px-7 z-10 py-4 my-auto">
+            {/* Content Area - Centralized Information Design Lines */}
+            <div className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto">
               {/* SLIDE 2: PACE SELECTION */}
               {currentSlide.type === "time" && (
                 <div className="text-center space-y-7 my-auto">
@@ -136,14 +132,17 @@ export default function HumingaPage() {
                 </div>
               )}
 
-              {/* SLIDES 3-11: PROMPTS */}
+              {/* SLIDES 3-11: PROMPTS WITH CENTERED INFO-DESIGN LINES */}
               {currentSlide.type === "prompt" && (
                 <div className="text-left space-y-3 my-auto">
-                  {/* Framework Divider (Left Vertical Line) */}
                   <div
                     className={`${
-                      currentSlide.hasVerticalLine
+                      currentSlide.hasTopDivider
+                        ? "border-t border-[#dcd9d0] pt-4"
+                        : currentSlide.hasVerticalLine
                         ? "border-l border-[#dcd9d0] pl-5 py-1"
+                        : currentSlide.hasBottomDivider
+                        ? "border-b border-[#dcd9d0] pb-4"
                         : ""
                     }`}
                   >
@@ -188,13 +187,9 @@ export default function HumingaPage() {
               )}
             </div>
 
-            {/* Bottom Footer Microtext & Foundation Line (Slides 3-11) */}
+            {/* Bottom Footer Microtext */}
             {currentSlide.type === "prompt" && (
-              <div className="w-full pb-7 px-7 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
-                {/* Foundation Divider (Bottom Line with comfortable inset) */}
-                {currentSlide.hasBottomDivider && (
-                  <div className="w-full border-t border-[#dcd9d0] mb-3" />
-                )}
+              <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
                 <div>
                   <p>© 2026 Light Works | Dom Sagaran</p>
                   <a
