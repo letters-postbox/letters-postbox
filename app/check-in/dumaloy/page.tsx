@@ -50,14 +50,14 @@ export default function DumaloyPage() {
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches.clientX);
+      setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
     if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches.clientX;
+      const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
@@ -84,11 +84,11 @@ export default function DumaloyPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 1: COVER IMAGE ONLY */}
+        {/* SLIDE 1: COVER IMAGE ONLY (Uses public/2.jpg) */}
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
             <img
-              src="/dumaloy-cover.jpg"
+              src="/2.jpg"
               alt="Dumaloy Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
