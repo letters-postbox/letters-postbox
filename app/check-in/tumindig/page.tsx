@@ -87,11 +87,11 @@ export default function TumindigPage() {
         {/* SLIDE 1: COVER IMAGE ONLY (Uses public/3.jpg) */}
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
-            <img
-              src="/3.jpg"
-              alt="Tumindig Cover"
-              className="absolute inset-0 w-full h-full object-cover z-0"
-            />
+         <img
+  src="/tumindig-cover.jpg"
+  alt="Tumindig Cover"
+  className="absolute inset-0 w-full h-full object-cover z-0"
+/>
           </div>
         ) : (
           <>
