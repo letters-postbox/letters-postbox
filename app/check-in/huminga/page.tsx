@@ -21,6 +21,7 @@ interface SlideData {
   title?: string;
   text?: string;
   count?: string;
+  bgImage?: string;
   hasVerticalLine?: boolean;
   isBoldPrompt?: boolean;
   hasNextBtn?: boolean;
@@ -29,11 +30,12 @@ interface SlideData {
 }
 
 const SLIDES: SlideData[] = [
-  /* Slide 1: Cover */
+  /* Slide 1: Cover Page */
   {
     type: "cover",
     topText: "Bound by\nduty.",
     bottomText: "Gasping in\nnewfound\nfreedom.",
+    bgImage: "/huminga-cover.jpg", // Nakaturo sa public/huminga-cover.jpg
   },
   /* Slide 2: Pace Selection */
   {
@@ -137,17 +139,18 @@ export default function HumingaPage() {
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
       `}</style>
 
-      {/* Card Screen Container matching Canva Mobile Dimensions */}
+      {/* Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className={`w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all ${
-          currentSlide.type === "cover" ? "bg-[#1c1c1c] text-white" : "bg-[#fbf9f5] text-[#2c2c2c]"
-        }`}
+        className="w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* Cover Background Overlay (Slide 1) */}
+        {/* COVER PAGE (Slide 1) with Image Background */}
         {currentSlide.type === "cover" && (
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] z-0" />
+          <div className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${currentSlide.bgImage})` }}>
+            {/* Dark Overlay to make text pop */}
+            <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px]" />
+          </div>
         )}
 
         {/* Top Header Microtext (Slides 3-11) */}
@@ -163,12 +166,12 @@ export default function HumingaPage() {
           </div>
         )}
 
-        {/* Content Area */}
+        {/* Main Content Placement */}
         <div className="flex-1 flex flex-col justify-center px-8 z-10 py-6 my-auto">
-          {/* SLIDE 1: COVER */}
+          {/* SLIDE 1: COVER WITH EXACT FONT SIZES */}
           {currentSlide.type === "cover" && (
-            <div className="text-left space-y-12">
-              <p className="font-['Poppins'] text-[22px] font-bold leading-tight text-white">
+            <div className="text-left space-y-8">
+              <p className="font-['Poppins'] text-[33px] font-bold leading-tight text-white tracking-wide">
                 {currentSlide.topText}
               </p>
               <p className="font-['Poppins'] text-[30px] font-normal leading-tight text-white/95">
@@ -205,11 +208,7 @@ export default function HumingaPage() {
           {/* SLIDES 3-11: PROMPTS */}
           {currentSlide.type === "prompt" && (
             <div className="text-left space-y-4 my-auto">
-              <div
-                className={`${
-                  currentSlide.hasVerticalLine ? "border-l-2 border-[#dcd9d0] pl-5" : ""
-                }`}
-              >
+              <div className={currentSlide.hasVerticalLine ? "border-l-2 border-[#dcd9d0] pl-5" : ""}>
                 <p
                   className={`font-['Poppins'] text-[27px] leading-[1.3] text-[#2c2c2c] whitespace-pre-line ${
                     currentSlide.isBoldPrompt ? "font-bold" : "font-normal"
@@ -290,9 +289,7 @@ export default function HumingaPage() {
             disabled={currentIndex === 0}
             onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
             className={`transition-colors ${
-              currentIndex === 0
-                ? "opacity-20 cursor-not-allowed"
-                : "hover:text-[#2c2c2c] cursor-pointer"
+              currentIndex === 0 ? "opacity-20 cursor-not-allowed" : "hover:text-[#2c2c2c] cursor-pointer"
             }`}
           >
             ← Prev
@@ -314,9 +311,7 @@ export default function HumingaPage() {
             disabled={currentIndex === SLIDES.length - 1}
             onClick={() => setCurrentIndex((prev) => Math.min(SLIDES.length - 1, prev + 1))}
             className={`transition-colors ${
-              currentIndex === SLIDES.length - 1
-                ? "opacity-20 cursor-not-allowed"
-                : "hover:text-[#2c2c2c] cursor-pointer"
+              currentIndex === SLIDES.length - 1 ? "opacity-20 cursor-not-allowed" : "hover:text-[#2c2c2c] cursor-pointer"
             }`}
           >
             Next →
