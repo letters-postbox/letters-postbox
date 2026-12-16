@@ -21,21 +21,18 @@ interface SlideData {
   title?: string;
   text?: string;
   count?: string;
-  bgImage?: string;
   hasVerticalLine?: boolean;
   isBoldPrompt?: boolean;
-  hasNextBtn?: boolean;
   hasTopDivider?: boolean;
   hasBottomDivider?: boolean;
 }
 
 const SLIDES: SlideData[] = [
-  /* Slide 1: Cover Page */
+  /* Slide 1: Cover */
   {
     type: "cover",
     topText: "Bound by\nduty.",
     bottomText: "Gasping in\nnewfound\nfreedom.",
-    bgImage: "/huminga-cover.jpg", // Nakaturo sa public/huminga-cover.jpg
   },
   /* Slide 2: Pace Selection */
   {
@@ -96,7 +93,6 @@ const SLIDES: SlideData[] = [
     count: "9 / 9",
     text: "Kailan ka\nhuling\nhuminga\nnang\nmaluwag?",
     isBoldPrompt: true,
-    hasNextBtn: true,
     hasBottomDivider: true,
   },
   /* Slide 12: End Slide */
@@ -143,19 +139,15 @@ export default function HumingaPage() {
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
+        className={`w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border flex flex-col justify-between relative overflow-hidden transition-all ${
+          currentSlide.type === "cover"
+            ? "bg-[#141414] text-white border-[#2a2a2a]"
+            : "bg-[#fbf9f5] text-[#2c2c2c] border-[#e5e2d9]"
+        }`}
       >
-        {/* COVER PAGE (Slide 1) with Image Background */}
-        {currentSlide.type === "cover" && (
-          <div className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${currentSlide.bgImage})` }}>
-            {/* Dark Overlay to make text pop */}
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px]" />
-          </div>
-        )}
-
         {/* Top Header Microtext (Slides 3-11) */}
         {currentSlide.type === "prompt" && (
-          <div className="w-full pt-6 px-8 z-10">
+          <div className="w-full pt-8 px-8 z-10">
             {currentSlide.hasTopDivider && (
               <div className="w-full border-t border-[#e2dec9] mb-4" />
             )}
@@ -166,15 +158,15 @@ export default function HumingaPage() {
           </div>
         )}
 
-        {/* Main Content Placement */}
+        {/* Content Placement Area */}
         <div className="flex-1 flex flex-col justify-center px-8 z-10 py-6 my-auto">
-          {/* SLIDE 1: COVER WITH EXACT FONT SIZES */}
+          {/* SLIDE 1: COVER (SOLID BLACK) */}
           {currentSlide.type === "cover" && (
-            <div className="text-left space-y-8">
+            <div className="text-left space-y-10 my-auto">
               <p className="font-['Poppins'] text-[33px] font-bold leading-tight text-white tracking-wide">
                 {currentSlide.topText}
               </p>
-              <p className="font-['Poppins'] text-[30px] font-normal leading-tight text-white/95">
+              <p className="font-['Poppins'] text-[30px] font-normal leading-tight text-white/90">
                 {currentSlide.bottomText}
               </p>
             </div>
@@ -208,27 +200,21 @@ export default function HumingaPage() {
           {/* SLIDES 3-11: PROMPTS */}
           {currentSlide.type === "prompt" && (
             <div className="text-left space-y-4 my-auto">
-              <div className={currentSlide.hasVerticalLine ? "border-l-2 border-[#dcd9d0] pl-5" : ""}>
+              <div
+                className={`${
+                  currentSlide.hasVerticalLine
+                    ? "border-l-2 border-[#b0382b]/50 pl-5 my-2"
+                    : ""
+                }`}
+              >
                 <p
-                  className={`font-['Poppins'] text-[27px] leading-[1.3] text-[#2c2c2c] whitespace-pre-line ${
+                  className={`font-['Poppins'] text-[27px] leading-[1.35] text-[#2c2c2c] whitespace-pre-line ${
                     currentSlide.isBoldPrompt ? "font-bold" : "font-normal"
                   }`}
                 >
                   {currentSlide.text}
                 </p>
               </div>
-
-              {currentSlide.hasNextBtn && (
-                <div className="pt-6">
-                  <button
-                    type="button"
-                    onClick={() => setCurrentIndex(currentIndex + 1)}
-                    className="font-['Inter'] text-[14px] text-[#8e8880] hover:text-[#b0382b] transition-colors cursor-pointer"
-                  >
-                    Next &gt;
-                  </button>
-                </div>
-              )}
             </div>
           )}
 
@@ -262,34 +248,42 @@ export default function HumingaPage() {
           )}
         </div>
 
-        {/* Bottom Footer Microtext (Slides 3-11) */}
+        {/* Bottom Footer Microtext (Slides 3-11) - CENTER ALIGNED */}
         {currentSlide.type === "prompt" && (
-          <div className="w-full pb-6 px-8 z-10 text-left font-['Inter'] text-[12px] text-[#8e8880] leading-snug space-y-2">
+          <div className="w-full pb-6 px-8 z-10 text-center font-['Inter'] text-[12px] text-[#8e8880] leading-snug space-y-3">
+            {currentSlide.hasBottomDivider && (
+              <div className="w-full border-t border-[#e2dec9] mb-3" />
+            )}
             <div>
               <p>© 2026 Light Works | Dom Sagaran</p>
               <a
                 href="https://writeletterspostbox.substack.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-[#b0382b] transition-colors"
+                className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
               >
                 writeletterspostbox.substack.com
               </a>
             </div>
-            {currentSlide.hasBottomDivider && (
-              <div className="w-full border-t border-[#e2dec9] pt-2" />
-            )}
           </div>
         )}
 
         {/* Minimalist Swipe Controls Footer */}
-        <div className="w-full py-3 px-6 bg-[#f2efe9]/60 border-t border-[#e8e4db] flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] z-10">
+        <div
+          className={`w-full py-3.5 px-6 border-t flex justify-between items-center font-['Inter'] text-[12px] z-10 ${
+            currentSlide.type === "cover"
+              ? "bg-[#1c1c1c]/90 border-[#2a2a2a] text-[#8e8880]"
+              : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
+          }`}
+        >
           <button
             type="button"
             disabled={currentIndex === 0}
             onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
             className={`transition-colors ${
-              currentIndex === 0 ? "opacity-20 cursor-not-allowed" : "hover:text-[#2c2c2c] cursor-pointer"
+              currentIndex === 0
+                ? "opacity-20 cursor-not-allowed"
+                : "hover:text-[#2c2c2c] cursor-pointer"
             }`}
           >
             ← Prev
@@ -300,7 +294,11 @@ export default function HumingaPage() {
               <div
                 key={idx}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIndex ? "w-4 bg-[#b0382b]" : "w-1.5 bg-[#dcd9d0]"
+                  idx === currentIndex
+                    ? "w-4 bg-[#b0382b]"
+                    : currentSlide.type === "cover"
+                    ? "w-1.5 bg-[#3a3a3a]"
+                    : "w-1.5 bg-[#dcd9d0]"
                 }`}
               />
             ))}
@@ -311,7 +309,9 @@ export default function HumingaPage() {
             disabled={currentIndex === SLIDES.length - 1}
             onClick={() => setCurrentIndex((prev) => Math.min(SLIDES.length - 1, prev + 1))}
             className={`transition-colors ${
-              currentIndex === SLIDES.length - 1 ? "opacity-20 cursor-not-allowed" : "hover:text-[#2c2c2c] cursor-pointer"
+              currentIndex === SLIDES.length - 1
+                ? "opacity-20 cursor-not-allowed"
+                : "hover:text-[#2c2c2c] cursor-pointer"
             }`}
           >
             Next →
