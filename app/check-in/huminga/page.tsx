@@ -21,6 +21,7 @@ interface SlideData {
   title?: string;
   text?: string;
   count?: string;
+  bgImage?: string;
   hasVerticalLine?: boolean;
   isBoldPrompt?: boolean;
   hasTopDivider?: boolean;
@@ -28,11 +29,12 @@ interface SlideData {
 }
 
 const SLIDES: SlideData[] = [
-  /* Slide 1: Cover */
+  /* Slide 1: Cover Page */
   {
     type: "cover",
     topText: "Bound by\nduty.",
     bottomText: "Gasping in\nnewfound\nfreedom.",
+    bgImage: "/1.jpg", // Nakaturo sa public/1.jpg
   },
   /* Slide 2: Pace Selection */
   {
@@ -139,12 +141,19 @@ export default function HumingaPage() {
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className={`w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border flex flex-col justify-between relative overflow-hidden transition-all ${
-          currentSlide.type === "cover"
-            ? "bg-[#141414] text-white border-[#2a2a2a]"
-            : "bg-[#fbf9f5] text-[#2c2c2c] border-[#e5e2d9]"
-        }`}
+        className="w-full max-w-[360px] min-h-[640px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
+        {/* COVER PAGE (Slide 1) - Displays public/1.jpg */}
+        {currentSlide.type === "cover" && (
+          <div
+            className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url('${currentSlide.bgImage}')` }}
+          >
+            {/* Dark Overlay to make text legible over cover photo */}
+            <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px]" />
+          </div>
+        )}
+
         {/* Top Header Microtext (Slides 3-11) */}
         {currentSlide.type === "prompt" && (
           <div className="w-full pt-8 px-8 z-10">
@@ -160,13 +169,13 @@ export default function HumingaPage() {
 
         {/* Content Placement Area */}
         <div className="flex-1 flex flex-col justify-center px-8 z-10 py-6 my-auto">
-          {/* SLIDE 1: COVER (SOLID BLACK) */}
+          {/* SLIDE 1: COVER (33px Bold & 30px Regular Poppins) */}
           {currentSlide.type === "cover" && (
-            <div className="text-left space-y-10 my-auto">
-              <p className="font-['Poppins'] text-[33px] font-bold leading-tight text-white tracking-wide">
+            <div className="text-left space-y-8 relative z-10">
+              <p className="font-['Poppins'] text-[33px] font-bold leading-tight text-white tracking-wide whitespace-pre-line">
                 {currentSlide.topText}
               </p>
-              <p className="font-['Poppins'] text-[30px] font-normal leading-tight text-white/90">
+              <p className="font-['Poppins'] text-[30px] font-normal leading-tight text-white/95 whitespace-pre-line">
                 {currentSlide.bottomText}
               </p>
             </div>
@@ -272,7 +281,7 @@ export default function HumingaPage() {
         <div
           className={`w-full py-3.5 px-6 border-t flex justify-between items-center font-['Inter'] text-[12px] z-10 ${
             currentSlide.type === "cover"
-              ? "bg-[#1c1c1c]/90 border-[#2a2a2a] text-[#8e8880]"
+              ? "bg-black/60 border-white/20 text-white/80"
               : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
           }`}
         >
@@ -297,7 +306,7 @@ export default function HumingaPage() {
                   idx === currentIndex
                     ? "w-4 bg-[#b0382b]"
                     : currentSlide.type === "cover"
-                    ? "w-1.5 bg-[#3a3a3a]"
+                    ? "w-1.5 bg-white/40"
                     : "w-1.5 bg-[#dcd9d0]"
                 }`}
               />
