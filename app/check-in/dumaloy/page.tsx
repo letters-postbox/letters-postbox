@@ -32,15 +32,15 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Territory 1: The Facade */
+  /* Territory 1: The Facade (Verbatim Canva Note) */
   { type: "prompt", count: "1 / 9", text: "Stuck forcing.\nCan't force it anymore.", hasTopDivider: true },
   { type: "prompt", count: "2 / 9", text: "Dapat ganito, ganyan.\nPwersado bawat galaw.", hasTopDivider: true },
   { type: "prompt", count: "3 / 9", text: "Kanino mo pilit\npinapatunayan ang halaga?", hasTopDivider: true },
-  /* Territory 2: The Framework */
+  /* Territory 2: The Framework (Verbatim Canva Note) */
   { type: "prompt", count: "4 / 9", text: "Hindi pagsuko\nng kontrol ang pagluwag.", hasVerticalLine: true },
   { type: "prompt", count: "5 / 9", text: "Is there room\nto be messy?", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Saan nagmumula\nang buhol sa sikmura?", hasVerticalLine: true },
-  /* Territory 3: The Foundation */
+  /* Territory 3: The Foundation (Verbatim Canva Note) */
   { type: "prompt", count: "7 / 9", text: "What if you\nmake a mess?", hasBottomDivider: true },
   { type: "prompt", count: "8 / 9", text: "Kailan ka huling\ndumaloy nang kusa?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Ano ang gustong\ndumaloy sa'yo ngayon?", isBoldPrompt: true, hasBottomDivider: true },
@@ -98,7 +98,7 @@ export default function DumaloyPage() {
         {currentSlide.type === "cover" ? (
           <div key="cover" className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl animate-fade-in">
             <img
-              src="/dumaloy-cover photo.jpg"
+              src="/dumaloy-cover.jpg"
               alt="Dumaloy Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
@@ -216,7 +216,7 @@ export default function DumaloyPage() {
           </>
         )}
 
-        {/* Controls */}
+        {/* Minimalist Controls */}
         <div
           className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
             currentSlide.type === "cover"
