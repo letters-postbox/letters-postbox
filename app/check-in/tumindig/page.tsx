@@ -52,14 +52,14 @@ export default function TumindigPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0) {
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
       setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0) {
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
       const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
@@ -91,7 +91,7 @@ export default function TumindigPage() {
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
             <img
-              src="/tumindig-cover%20photo.jpg"
+              src="/tumindig-cover.jpg"
               alt="Tumindig Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
