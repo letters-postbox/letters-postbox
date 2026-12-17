@@ -56,15 +56,15 @@ export default function HumingaPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches) {
-      setTouchStart(e.targetTouches.clientX);
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
+      setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches) {
-      const touchEnd = e.changedTouches.clientX;
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
+      const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
