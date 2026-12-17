@@ -53,14 +53,14 @@ export default function DumaloyPage() {
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches.clientX);
+      setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
     if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches.clientX;
+      const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
