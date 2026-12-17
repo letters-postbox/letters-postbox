@@ -3,21 +3,23 @@
 
 import React, { useState } from "react";
 
-const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
+const SUBSTACK_DOMAIN = "[suspicious link removed]";
 const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
 
 interface SlideData {
   type: "cover" | "prompt" | "footer";
-  title?: string;
   count?: string;
+  title?: string;
   subtitle?: string;
-  body?: string | string[];
   italicText?: string;
+  bullets?: string[];
   footerText?: string;
+  hasTopDivider?: boolean;
+  hasVerticalLine?: boolean;
+  hasBottomDivider?: boolean;
 }
 
 const SLIDES: SlideData[] = [
-  /* COVER / INTRO SLIDE */
   {
     type: "cover",
     title: "Integration\nPrompts.",
@@ -31,6 +33,7 @@ const SLIDES: SlideData[] = [
     subtitle: "Who or what are you holding onto right now?",
     italicText: "(For some: a person. For some: an expectation. For some: the need to be seen.)",
     footerText: "Why are you holding it?",
+    hasTopDivider: true,
   },
   /* SCREEN 2: TENSION */
   {
@@ -39,17 +42,19 @@ const SLIDES: SlideData[] = [
     title: "Saan mo\nnararamda-\nman ito?",
     subtitle: "Where is the tightness living in your body?",
     italicText: "Your jaw? Shoulders? Chest? Belly? Feet?",
+    hasVerticalLine: true,
   },
   /* SCREEN 3: BUFFER */
   {
     type: "prompt",
     count: "3 / 5",
     title: "May oras\nka ba\nhuminga?",
-    body: [
+    bullets: [
       "Where is your day too rigid?",
       "Where do you grip the tightest?",
       "Find one small space to pause. What would that look like?",
     ],
+    hasVerticalLine: true,
   },
   /* SCREEN 4: PATTERNS */
   {
@@ -57,6 +62,7 @@ const SLIDES: SlideData[] = [
     count: "4 / 5",
     title: "Ang iyong\npag-ugat o\npag-kapit.",
     subtitle: "What is the work you are doing that no one else sees?",
+    hasBottomDivider: true,
   },
   /* SCREEN 5: PRESENCE */
   {
@@ -64,27 +70,28 @@ const SLIDES: SlideData[] = [
     count: "5 / 5",
     title: "Matatag na\npagkaka-\ntayo.",
     subtitle: "How do you show up when nothing is resolved?",
+    hasBottomDivider: true,
   },
-  /* FOOTER / END SLIDE */
+  /* FOOTER SLIDE */
   {
     type: "footer",
   },
 ];
 
-export default function GoDeeperPage() {
+export default function IntegrationPromptsPage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches) {
-      setTouchStart(e.targetTouches.clientX);
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
+      setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches) {
-      const touchEnd = e.changedTouches.clientX;
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
+      const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
@@ -151,48 +158,55 @@ export default function GoDeeperPage() {
 
           {/* PROMPT SLIDES (1 to 5) */}
           {currentSlide.type === "prompt" && (
-            <div className="text-left space-y-5 my-auto">
-              {/* Bold Headline */}
-              <h2 className="font-['Poppins'] text-[26px] sm:text-[27px] font-bold leading-snug text-[#2c2c2c] whitespace-pre-line">
-                {currentSlide.title}
-              </h2>
+            <div className="text-left space-y-4 my-auto">
+              <div
+                className={`${
+                  currentSlide.hasTopDivider
+                    ? "border-t border-[#dcd9d0] pt-4"
+                    : currentSlide.hasVerticalLine
+                    ? "border-l border-[#dcd9d0] pl-5 py-1"
+                    : currentSlide.hasBottomDivider
+                    ? "border-b border-[#dcd9d0] pb-4"
+                    : ""
+                }`}
+              >
+                <h2 className="font-['Poppins'] text-[25px] sm:text-[26px] font-bold leading-snug text-[#2c2c2c] whitespace-pre-line">
+                  {currentSlide.title}
+                </h2>
+              </div>
 
-              {/* Subtitle / Question */}
               {currentSlide.subtitle && (
-                <p className="font-['Inter'] text-[16px] text-[#4a4a4a] leading-relaxed">
+                <p className="font-['Inter'] text-[15px] text-[#4a4a4a] leading-relaxed">
                   {currentSlide.subtitle}
                 </p>
               )}
 
-              {/* Italic Context Note (e.g. Screen 1 & 2) */}
               {currentSlide.italicText && (
-                <p className="font-['Inter'] text-[14px] italic text-[#6e685f] leading-relaxed pt-1">
+                <p className="font-['Inter'] text-[13.5px] italic text-[#6e685f] leading-relaxed pt-0.5">
                   {currentSlide.italicText}
                 </p>
               )}
 
-              {/* Bullet Points (Screen 3 Buffer) */}
-              {Array.isArray(currentSlide.body) && (
-                <ul className="space-y-3 pt-1 font-['Inter'] text-[15px] text-[#4a4a4a] leading-relaxed">
-                  {currentSlide.body.map((item, idx) => (
+              {Array.isArray(currentSlide.bullets) && (
+                <ul className="space-y-2.5 pt-0.5 font-['Inter'] text-[14.5px] text-[#4a4a4a] leading-relaxed">
+                  {currentSlide.bullets.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="text-[#8e8880]">•</span>
+                      <span className="text-[#8e8880] select-none">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               )}
 
-              {/* Closing Question / Anchor (Screen 1) */}
               {currentSlide.footerText && (
-                <p className="font-['Inter'] text-[16px] text-[#4a4a4a] pt-2">
+                <p className="font-['Inter'] text-[15px] font-medium text-[#2c2c2c] pt-1">
                   {currentSlide.footerText}
                 </p>
               )}
             </div>
           )}
 
-          {/* FOOTER / END SLIDE */}
+          {/* FOOTER SLIDE */}
           {currentSlide.type === "footer" && (
             <div className="text-center space-y-9 my-auto">
               <div>
