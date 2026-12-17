@@ -13,9 +13,9 @@ interface TimeOption {
 }
 
 const TIME_OPTIONS: TimeOption[] = [
-  { time: "5 MINS", label: "May higpit.", targetIndex: 2 },
-  { time: "15 MINS", label: "Nangangawit na panga.", targetIndex: 5 },
-  { time: "30 MINS", label: "Ang pagbitaw.", targetIndex: 8 },
+  { time: "5 MINS", label: "Nakatukod na tuhod.", targetIndex: 2 },
+  { time: "15 MINS", label: "Pilit na tayo.", targetIndex: 7 },
+  { time: "30 MINS", label: "Ang pagtayo.", targetIndex: 2 },
 ];
 
 interface SlideData {
@@ -52,15 +52,15 @@ export default function TumindigPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches) {
-      setTouchStart(e.targetTouches.clientX);
+    if (e.targetTouches && e.targetTouches.length > 0) {
+      setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches) {
-      const touchEnd = e.changedTouches.clientX;
+    if (e.changedTouches && e.changedTouches.length > 0) {
+      const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
