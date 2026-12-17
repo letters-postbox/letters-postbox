@@ -32,15 +32,15 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Territory 1: The Facade (Verbatim Canva Note) */
+  /* Territory 1: The Facade */
   { type: "prompt", count: "1 / 9", text: "Stuck forcing.\nCan't force it anymore.", hasTopDivider: true },
   { type: "prompt", count: "2 / 9", text: "Dapat ganito, ganyan.\nPwersado bawat galaw.", hasTopDivider: true },
   { type: "prompt", count: "3 / 9", text: "Kanino mo pilit\npinapatunayan ang halaga?", hasTopDivider: true },
-  /* Territory 2: The Framework (Verbatim Canva Note) */
+  /* Territory 2: The Framework */
   { type: "prompt", count: "4 / 9", text: "Hindi pagsuko\nng kontrol ang pagluwag.", hasVerticalLine: true },
   { type: "prompt", count: "5 / 9", text: "Is there room\nto be messy?", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Saan nagmumula\nang buhol sa sikmura?", hasVerticalLine: true },
-  /* Territory 3: The Foundation (Verbatim Canva Note) */
+  /* Territory 3: The Foundation */
   { type: "prompt", count: "7 / 9", text: "What if you\nmake a mess?", hasBottomDivider: true },
   { type: "prompt", count: "8 / 9", text: "Kailan ka huling\ndumaloy nang kusa?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Ano ang gustong\ndumaloy sa'yo ngayon?", isBoldPrompt: true, hasBottomDivider: true },
@@ -52,14 +52,14 @@ export default function DumaloyPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
+    if (e.targetTouches && e.targetTouches.length > 0) {
       setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
+    if (e.changedTouches && e.changedTouches.length > 0) {
       const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
@@ -97,7 +97,6 @@ export default function DumaloyPage() {
         {/* SLIDE 1: COVER IMAGE */}
         {currentSlide.type === "cover" ? (
           <div key="cover" className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl animate-fade-in">
-            {/* Palitan ang src kung 'dumaloy-cover photo.jpg' o 'dumaloy-cover.jpg' ang nasa GitHub public/ folder */}
             <img
               src="/dumaloy-cover photo.jpg"
               alt="Dumaloy Cover"
