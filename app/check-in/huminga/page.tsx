@@ -3,9 +3,10 @@
 
 import React, { useState } from "react";
 
-const SUBSTACK_HOST = "writeletterspostbox";
-const SUBSTACK_DOMAIN = SUBSTACK_HOST + ".substack.com";
-const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
+// Palitan kung iba ang filename ng cover image mo sa public/ folder
+const COVER_IMAGE_PATH = "/1.jpg"; 
+const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 
 interface TimeOption {
   time: string;
@@ -98,11 +99,11 @@ export default function HumingaPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 1: COVER IMAGE PHOTO */}
+        {/* SLIDE 0: COVER IMAGE PHOTO */}
         {currentSlide.type === "cover" ? (
           <div key="cover" className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in">
             <img
-              src="/1.jpg"
+              src={COVER_IMAGE_PATH}
               alt="Huminga Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
@@ -119,7 +120,7 @@ export default function HumingaPage() {
               </div>
             )}
 
-            {/* Content Area with Soft Fade-In Animation */}
+            {/* Content Area */}
             <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
               {/* PACE SELECTION */}
               {currentSlide.type === "time" && (
@@ -187,7 +188,7 @@ export default function HumingaPage() {
                       Back to
                     </p>
                     <a
-                      href={SUBSTACK_URL}
+                      href={SEASON_1_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -205,7 +206,7 @@ export default function HumingaPage() {
                 <div>
                   <p>© 2026 Light Works | Dom Sagaran</p>
                   <a
-                    href={SUBSTACK_URL}
+                    href={SEASON_1_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
