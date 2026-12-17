@@ -23,7 +23,6 @@ interface SlideData {
   type: "cover" | "time" | "prompt" | "footer";
   count?: string;
   title?: string;
-  subtitle?: string;
   text?: string;
   hasVerticalLine?: boolean;
   isBoldPrompt?: boolean;
@@ -32,80 +31,24 @@ interface SlideData {
 }
 
 const SLIDES: SlideData[] = [
-  /* PAGE 0: COVER CARD (Pure React HTML - 100% Safe, No Image Dependency) */
-  {
-    type: "cover",
-    title: "Bound by duty.",
-    subtitle: "Gasping in newfound freedom.",
-  },
+  /* PAGE 0: COVER IMAGE SLIDE */
+  { type: "cover" },
   /* PAGE 1: PACE SELECTION */
-  {
-    type: "time",
-    title: "Choose\nyour own\npace.",
-  },
+  { type: "time", title: "Choose\nyour own\npace." },
   /* TERRITORY 1 (PROMPTS 1 to 3) */
-  {
-    type: "prompt",
-    count: "1 / 9",
-    text: "Carrying weight.\nThe panic of void.",
-    hasTopDivider: true,
-  },
-  {
-    type: "prompt",
-    count: "2 / 9",
-    text: "Sino o ano ang\niyong kinakapitan?",
-    hasTopDivider: true,
-  },
-  {
-    type: "prompt",
-    count: "3 / 9",
-    text: "Who needs to\nsee you strong?",
-    hasTopDivider: true,
-  },
+  { type: "prompt", count: "1 / 9", text: "Carrying weight.\nThe panic of void.", hasTopDivider: true },
+  { type: "prompt", count: "2 / 9", text: "Sino o ano ang\niyong kinakapitan?", hasTopDivider: true },
+  { type: "prompt", count: "3 / 9", text: "Who needs to\nsee you strong?", hasTopDivider: true },
   /* TERRITORY 2 (PROMPTS 4 to 6) */
-  {
-    type: "prompt",
-    count: "4 / 9",
-    text: "Bumigay lang ang\npilit mong kinakapitan.",
-    hasVerticalLine: true,
-  },
-  {
-    type: "prompt",
-    count: "5 / 9",
-    text: "Breathe now without\nguilt or permission.",
-    hasVerticalLine: true,
-  },
-  {
-    type: "prompt",
-    count: "6 / 9",
-    text: "Ngawit panga.\nSikip dibdib.\nBigat balikat.",
-    hasVerticalLine: true,
-  },
+  { type: "prompt", count: "4 / 9", text: "Bumigay lang ang\npilit mong kinakapitan.", hasVerticalLine: true },
+  { type: "prompt", count: "5 / 9", text: "Breathe now without\nguilt or permission.", hasVerticalLine: true },
+  { type: "prompt", count: "6 / 9", text: "Ngawit panga.\nSikip dibdib.\nBigat balikat.", hasVerticalLine: true },
   /* TERRITORY 3 (PROMPTS 7 to 9) */
-  {
-    type: "prompt",
-    count: "7 / 9",
-    text: "Your breath is\nyour first boundary.",
-    isBoldPrompt: true,
-    hasBottomDivider: true,
-  },
-  {
-    type: "prompt",
-    count: "8 / 9",
-    text: "Are boundaries safe\nonly when alone?",
-    hasBottomDivider: true,
-  },
-  {
-    type: "prompt",
-    count: "9 / 9",
-    text: "Kailan ka huling\nhuminga nang maluwag?",
-    isBoldPrompt: true,
-    hasBottomDivider: true,
-  },
+  { type: "prompt", count: "7 / 9", text: "Your breath is\nyour first boundary.", isBoldPrompt: true, hasBottomDivider: true },
+  { type: "prompt", count: "8 / 9", text: "Are boundaries safe\nonly when alone?", hasBottomDivider: true },
+  { type: "prompt", count: "9 / 9", text: "Kailan ka huling\nhuminga nang maluwag?", isBoldPrompt: true, hasBottomDivider: true },
   /* END / FOOTER SLIDE */
-  {
-    type: "footer",
-  },
+  { type: "footer" },
 ];
 
 export default function HumingaPage() {
@@ -155,127 +98,134 @@ export default function HumingaPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* Top Header Microtext */}
-        {currentSlide.type === "prompt" && (
-          <div className="w-full pt-7 px-8 z-10">
-            <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
-              <span>Huminga</span>
-              <span>{currentSlide.count}</span>
-            </div>
+        {/* SLIDE 1: COVER IMAGE PHOTO */}
+        {currentSlide.type === "cover" ? (
+          <div key="cover" className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in">
+            <img
+              src="/1.jpg"
+              alt="Huminga Cover"
+              className="absolute inset-0 w-full h-full object-cover z-0"
+            />
           </div>
-        )}
+        ) : (
+          <>
+            {/* Top Header Microtext */}
+            {currentSlide.type === "prompt" && (
+              <div className="w-full pt-7 px-8 z-10">
+                <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
+                  <span>Huminga</span>
+                  <span>{currentSlide.count}</span>
+                </div>
+              </div>
+            )}
 
-        {/* Content Area with Soft Fade-In Animation */}
-        <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
-          {/* COVER SLIDE */}
-          {currentSlide.type === "cover" && (
-            <div className="text-center space-y-4 my-auto">
-              <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
-                {currentSlide.title}
-              </h1>
-              <p className="font-['Inter'] text-[15px] text-[#545454] leading-relaxed max-w-[260px] mx-auto">
-                {currentSlide.subtitle}
-              </p>
-            </div>
-          )}
+            {/* Content Area with Soft Fade-In Animation */}
+            <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
+              {/* PACE SELECTION */}
+              {currentSlide.type === "time" && (
+                <div className="text-center space-y-7 my-auto">
+                  <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
+                    {currentSlide.title}
+                  </h2>
+                  <div className="space-y-5 pt-1">
+                    {TIME_OPTIONS.map((opt) => (
+                      <div key={opt.time} className="space-y-1">
+                        <button
+                          type="button"
+                          onClick={() => setCurrentIndex(opt.targetIndex)}
+                          className="font-['Poppins'] text-[19px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer"
+                        >
+                          {opt.time}
+                        </button>
+                        <p className="font-['Inter'] text-[16px] text-[#4a4a4a] whitespace-pre-line">
+                          {opt.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-          {/* SLIDE 2: PACE SELECTION */}
-          {currentSlide.type === "time" && (
-            <div className="text-center space-y-7 my-auto">
-              <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
-                {currentSlide.title}
-              </h2>
-              <div className="space-y-5 pt-1">
-                {TIME_OPTIONS.map((opt) => (
-                  <div key={opt.time} className="space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => setCurrentIndex(opt.targetIndex)}
-                      className="font-['Poppins'] text-[19px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer"
+              {/* PROMPT SLIDES (1 to 9) */}
+              {currentSlide.type === "prompt" && (
+                <div className="text-left space-y-3 my-auto">
+                  <div
+                    className={`${
+                      currentSlide.hasTopDivider
+                        ? "border-t border-[#dcd9d0] pt-4"
+                        : currentSlide.hasVerticalLine
+                        ? "border-l border-[#dcd9d0] pl-5 py-1"
+                        : currentSlide.hasBottomDivider
+                        ? "border-b border-[#dcd9d0] pb-4"
+                        : ""
+                    }`}
+                  >
+                    <p
+                      className={`font-['Poppins'] text-[24px] sm:text-[25px] leading-[1.4] text-[#2c2c2c] whitespace-pre-line ${
+                        currentSlide.isBoldPrompt ? "font-bold" : "font-normal"
+                      }`}
                     >
-                      {opt.time}
-                    </button>
-                    <p className="font-['Inter'] text-[16px] text-[#4a4a4a] whitespace-pre-line">
-                      {opt.label}
+                      {currentSlide.text}
                     </p>
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
+                </div>
+              )}
 
-          {/* PROMPT SLIDES (1 to 9) */}
-          {currentSlide.type === "prompt" && (
-            <div className="text-left space-y-3 my-auto">
-              <div
-                className={`${
-                  currentSlide.hasTopDivider
-                    ? "border-t border-[#dcd9d0] pt-4"
-                    : currentSlide.hasVerticalLine
-                    ? "border-l border-[#dcd9d0] pl-5 py-1"
-                    : currentSlide.hasBottomDivider
-                    ? "border-b border-[#dcd9d0] pb-4"
-                    : ""
-                }`}
-              >
-                <p
-                  className={`font-['Poppins'] text-[24px] sm:text-[25px] leading-[1.4] text-[#2c2c2c] whitespace-pre-line ${
-                    currentSlide.isBoldPrompt ? "font-bold" : "font-normal"
-                  }`}
-                >
-                  {currentSlide.text}
-                </p>
-              </div>
+              {/* END / FOOTER SLIDE */}
+              {currentSlide.type === "footer" && (
+                <div className="text-center space-y-9 my-auto">
+                  <div>
+                    <a
+                      href="/go-deeper"
+                      className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
+                    >
+                      GO DEEPER
+                    </a>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-['Poppins'] text-[18px] font-normal text-[#545454]">
+                      Back to
+                    </p>
+                    <a
+                      href={SUBSTACK_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
+                    >
+                      SEASON 1
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
 
-          {/* END / FOOTER SLIDE */}
-          {currentSlide.type === "footer" && (
-            <div className="text-center space-y-9 my-auto">
-              <div>
-                <a
-                  href="/go-deeper"
-                  className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
-                >
-                  GO DEEPER
-                </a>
+            {/* Bottom Microfooter Text */}
+            {currentSlide.type === "prompt" && (
+              <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
+                <div>
+                  <p>© 2026 Light Works | Dom Sagaran</p>
+                  <a
+                    href={SUBSTACK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
+                  >
+                    {SUBSTACK_DOMAIN}
+                  </a>
+                </div>
               </div>
-              <div className="space-y-1">
-                <p className="font-['Poppins'] text-[18px] font-normal text-[#545454]">
-                  Back to
-                </p>
-                <a
-                  href={SUBSTACK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
-                >
-                  SEASON 1
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Bottom Microfooter Text */}
-        {currentSlide.type === "prompt" && (
-          <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
-            <div>
-              <p>© 2026 Light Works | Dom Sagaran</p>
-              <a
-                href={SUBSTACK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
-              >
-                {SUBSTACK_DOMAIN}
-              </a>
-            </div>
-          </div>
+            )}
+          </>
         )}
 
         {/* Bottom Navigation Controls */}
-        <div className="w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]">
+        <div
+          className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
+            currentSlide.type === "cover"
+              ? "bg-black/60 border-white/20 text-white/80 absolute bottom-0 left-0 right-0"
+              : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
+          }`}
+        >
           <button
             type="button"
             disabled={currentIndex === 0}
@@ -294,7 +244,11 @@ export default function HumingaPage() {
               <div
                 key={idx}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIndex ? "w-4 bg-[#b0382b]" : "w-1.5 bg-[#dcd9d0]"
+                  idx === currentIndex
+                    ? "w-4 bg-[#b0382b]"
+                    : currentSlide.type === "cover"
+                    ? "w-1.5 bg-white/40"
+                    : "w-1.5 bg-[#dcd9d0]"
                 }`}
               />
             ))}
