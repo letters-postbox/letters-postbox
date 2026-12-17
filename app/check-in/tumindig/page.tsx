@@ -14,8 +14,8 @@ interface TimeOption {
 
 const TIME_OPTIONS: TimeOption[] = [
   { time: "5 MINS", label: "May lalim.", targetIndex: 2 },
-  { time: "15 MINS", label: "Matatag na\npagkaka-tayo.", targetIndex: 7 },
-  { time: "30 MINS", label: "Ang pag-ugat.", targetIndex: 2 },
+  { time: "15 MINS", label: "Matatag na\npagkaka-tayo.", targetIndex: 5 },
+  { time: "30 MINS", label: "Ang pag-ugat.", targetIndex: 8 },
 ];
 
 interface SlideData {
@@ -32,15 +32,15 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Territory 1: The Facade (Verbatim Canva Note) */
+  /* Territory 1: The Facade */
   { type: "prompt", count: "1 / 9", text: "Showing up, while\nbuilding yourself quietly.", hasTopDivider: true },
   { type: "prompt", count: "2 / 9", text: "Para sa iba?\nPara sa iyo?", hasTopDivider: true },
   { type: "prompt", count: "3 / 9", text: "For others or\nyour own peace?", hasTopDivider: true },
-  /* Territory 2: The Framework (Verbatim Canva Note) */
+  /* Territory 2: The Framework */
   { type: "prompt", count: "4 / 9", text: "Tahimik na pag-ugat,\ntunay na pundasyon.", hasVerticalLine: true },
   { type: "prompt", count: "5 / 9", text: "Are you grounded\nfor what comes?", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Tuwid na likod.\nMatatag ang pagkakatayo.", hasVerticalLine: true },
-  /* Territory 3: The Foundation (Verbatim Canva Note) */
+  /* Territory 3: The Foundation */
   { type: "prompt", count: "7 / 9", text: "Slowly anchoring\nyourself in your truth.", hasBottomDivider: true },
   { type: "prompt", count: "8 / 9", text: "What remains\nwhen no one watches?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Kailan ka huling\ntumindig para sa'yo?", isBoldPrompt: true, hasBottomDivider: true },
@@ -91,7 +91,7 @@ export default function TumindigPage() {
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
             <img
-              src="/tumindig-cover photo.jpg"
+              src="/tumindig-cover%20photo.jpg"
               alt="Tumindig Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
