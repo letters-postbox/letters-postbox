@@ -3,6 +3,9 @@
 
 import React, { useState } from "react";
 
+const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
+const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
+
 interface TimeOption {
   time: string;
   label: string;
@@ -11,8 +14,8 @@ interface TimeOption {
 
 const TIME_OPTIONS: TimeOption[] = [
   { time: "5 MINS", label: "May higpit.", targetIndex: 2 },
-  { time: "15 MINS", label: "Nangangawit na panga.", targetIndex: 7 },
-  { time: "30 MINS", label: "Ang pagbitaw.", targetIndex: 2 },
+  { time: "15 MINS", label: "Nangangawit na panga.", targetIndex: 5 },
+  { time: "30 MINS", label: "Ang pagbitaw.", targetIndex: 8 },
 ];
 
 interface SlideData {
@@ -29,18 +32,18 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Facade: Top Accent Line (Cards 1-3) */
-  { type: "prompt", count: "1 / 9", text: "Carrying\nweight.\n\nThe panic\nof void.", hasTopDivider: true },
-  { type: "prompt", count: "2 / 9", text: "Sino o ano\nang iyong\nkinakapitan?", hasTopDivider: true },
-  { type: "prompt", count: "3 / 9", text: "Who needs\nto see you\nstrong?", hasTopDivider: true },
-  /* Framework: Left Vertical Accent Line (Cards 4-6) */
-  { type: "prompt", count: "4 / 9", text: "Bumigay\nlang ang\npilit mong\nkinakapitan.", hasVerticalLine: true },
-  { type: "prompt", count: "5 / 9", text: "Breathe\nnow without\nguilt or\npermission.", hasVerticalLine: true },
-  { type: "prompt", count: "6 / 9", text: "Ngawit\npanga.\n\nSikip dibdib.\n\nBigat\nbalikat.", hasVerticalLine: true },
-  /* Foundation: Bottom Accent Line (Cards 7-9) */
-  { type: "prompt", count: "7 / 9", text: "Your breath\nis your first\nboundary.", hasBottomDivider: true },
-  { type: "prompt", count: "8 / 9", text: "Are\nboundaries\nsafe only\nwhen alone?", hasBottomDivider: true },
-  { type: "prompt", count: "9 / 9", text: "Kailan ka\nhuling\nhuminga\nnang\nmaluwag?", isBoldPrompt: true, hasBottomDivider: true },
+  /* Territory 1: The Facade */
+  { type: "prompt", count: "1 / 9", text: "Bound by duty.\nGasping for space.", hasTopDivider: true },
+  { type: "prompt", count: "2 / 9", text: "Sino o ano\nang iyong kinakapitan?", hasTopDivider: true },
+  { type: "prompt", count: "3 / 9", text: "Who needs to\nsee you strong?", hasTopDivider: true },
+  /* Territory 2: The Framework */
+  { type: "prompt", count: "4 / 9", text: "Bumigay lang\nang pilit mong kinakapitan.", hasVerticalLine: true },
+  { type: "prompt", count: "5 / 9", text: "Breathe now\nwithout guilt or permission.", hasVerticalLine: true },
+  { type: "prompt", count: "6 / 9", text: "Ngawit panga.\nSikip dibdib.\nBigat balikat.", hasVerticalLine: true },
+  /* Territory 3: The Foundation */
+  { type: "prompt", count: "7 / 9", text: "Your breath\nis your first boundary.", hasBottomDivider: true },
+  { type: "prompt", count: "8 / 9", text: "Are boundaries\nsafe only when alone?", hasBottomDivider: true },
+  { type: "prompt", count: "9 / 9", text: "Kailan ka huling\nhuminga nang maluwag?", isBoldPrompt: true, hasBottomDivider: true },
   { type: "footer" },
 ];
 
@@ -76,26 +79,30 @@ export default function HumingaPage() {
     <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-4 select-none font-sans overflow-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(4px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+          animation: fadeIn 0.35s ease-out forwards;
+        }
       `}</style>
 
-      {/* Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 1: COVER IMAGE ONLY */}
         {currentSlide.type === "cover" ? (
-          <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
+          <div key="cover" className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl animate-fade-in">
             <img
-              src="/1.jpg"
+              src="/huminga-cover.jpg"
               alt="Huminga Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
           </div>
         ) : (
           <>
-            {/* Top Header Microtext */}
             {currentSlide.type === "prompt" && (
               <div className="w-full pt-7 px-8 z-10">
                 <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
@@ -105,9 +112,7 @@ export default function HumingaPage() {
               </div>
             )}
 
-            {/* Content Area - Centralized Information Design Lines */}
-            <div className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto">
-              {/* SLIDE 2: PACE SELECTION */}
+            <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
               {currentSlide.type === "time" && (
                 <div className="text-center space-y-7 my-auto">
                   <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
@@ -123,7 +128,7 @@ export default function HumingaPage() {
                         >
                           {opt.time}
                         </button>
-                        <p className="font-['Inter'] text-[16px] text-[#4a4a4a]">
+                        <p className="font-['Inter'] text-[16px] text-[#4a4a4a] whitespace-pre-line">
                           {opt.label}
                         </p>
                       </div>
@@ -132,7 +137,6 @@ export default function HumingaPage() {
                 </div>
               )}
 
-              {/* SLIDES 3-11: PROMPTS WITH CENTERED INFO-DESIGN LINES */}
               {currentSlide.type === "prompt" && (
                 <div className="text-left space-y-3 my-auto">
                   <div
@@ -157,12 +161,11 @@ export default function HumingaPage() {
                 </div>
               )}
 
-              {/* SLIDE 12: END SLIDE */}
               {currentSlide.type === "footer" && (
                 <div className="text-center space-y-9 my-auto">
                   <div>
                     <a
-                      href="https://writeletterspostbox.substack.com/"
+                      href={SUBSTACK_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -175,7 +178,7 @@ export default function HumingaPage() {
                       Back to
                     </p>
                     <a
-                      href="https://writeletterspostbox.substack.com/"
+                      href={SUBSTACK_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -187,18 +190,17 @@ export default function HumingaPage() {
               )}
             </div>
 
-            {/* Bottom Footer Microtext */}
             {currentSlide.type === "prompt" && (
               <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
                 <div>
                   <p>© 2026 Light Works | Dom Sagaran</p>
                   <a
-                    href="https://writeletterspostbox.substack.com"
+                    href={SUBSTACK_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
                   >
-                    writeletterspostbox.substack.com
+                    {SUBSTACK_DOMAIN}
                   </a>
                 </div>
               </div>
@@ -206,7 +208,6 @@ export default function HumingaPage() {
           </>
         )}
 
-        {/* Minimalist Swipe Controls */}
         <div
           className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
             currentSlide.type === "cover"
