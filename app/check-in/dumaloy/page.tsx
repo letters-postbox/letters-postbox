@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 
-const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
+const SUBSTACK_DOMAIN = "[suspicious link removed]";
 const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
 
 interface TimeOption {
@@ -32,15 +32,15 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Territory 1: The Facade */
+  /* Territory 1: The Facade (Verbatim Canva Note) */
   { type: "prompt", count: "1 / 9", text: "Stuck forcing.\nCan't force it anymore.", hasTopDivider: true },
   { type: "prompt", count: "2 / 9", text: "Dapat ganito, ganyan.\nPwersado bawat galaw.", hasTopDivider: true },
   { type: "prompt", count: "3 / 9", text: "Kanino mo pilit\npinapatunayan ang halaga?", hasTopDivider: true },
-  /* Territory 2: The Framework */
+  /* Territory 2: The Framework (Verbatim Canva Note) */
   { type: "prompt", count: "4 / 9", text: "Hindi pagsuko\nng kontrol ang pagluwag.", hasVerticalLine: true },
   { type: "prompt", count: "5 / 9", text: "Is there room\nto be messy?", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Saan nagmumula\nang buhol sa sikmura?", hasVerticalLine: true },
-  /* Territory 3: The Foundation */
+  /* Territory 3: The Foundation (Verbatim Canva Note) */
   { type: "prompt", count: "7 / 9", text: "What if you\nmake a mess?", hasBottomDivider: true },
   { type: "prompt", count: "8 / 9", text: "Kailan ka huling\ndumaloy nang kusa?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Ano ang gustong\ndumaloy sa'yo ngayon?", isBoldPrompt: true, hasBottomDivider: true },
@@ -52,14 +52,14 @@ export default function DumaloyPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0) {
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
       setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0) {
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
       const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
@@ -88,21 +88,25 @@ export default function DumaloyPage() {
         }
       `}</style>
 
+      {/* Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
+        {/* SLIDE 1: COVER IMAGE */}
         {currentSlide.type === "cover" ? (
           <div key="cover" className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl animate-fade-in">
+            {/* Palitan ang src kung 'dumaloy-cover photo.jpg' o 'dumaloy-cover.jpg' ang nasa GitHub public/ folder */}
             <img
-              src="/dumaloy-cover.jpg"
+              src="/dumaloy-cover photo.jpg"
               alt="Dumaloy Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
           </div>
         ) : (
           <>
+            {/* Top Header Microtext */}
             {currentSlide.type === "prompt" && (
               <div className="w-full pt-7 px-8 z-10">
                 <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
@@ -112,7 +116,9 @@ export default function DumaloyPage() {
               </div>
             )}
 
+            {/* Content Area with Soft Fade-In Animation */}
             <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
+              {/* SLIDE 2: PACE SELECTION */}
               {currentSlide.type === "time" && (
                 <div className="text-center space-y-7 my-auto">
                   <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
@@ -137,6 +143,7 @@ export default function DumaloyPage() {
                 </div>
               )}
 
+              {/* SLIDES 3-11: PROMPTS */}
               {currentSlide.type === "prompt" && (
                 <div className="text-left space-y-3 my-auto">
                   <div
@@ -161,6 +168,7 @@ export default function DumaloyPage() {
                 </div>
               )}
 
+              {/* SLIDE 12: END SLIDE */}
               {currentSlide.type === "footer" && (
                 <div className="text-center space-y-9 my-auto">
                   <div>
@@ -190,6 +198,7 @@ export default function DumaloyPage() {
               )}
             </div>
 
+            {/* Bottom Footer Microtext */}
             {currentSlide.type === "prompt" && (
               <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
                 <div>
@@ -208,6 +217,7 @@ export default function DumaloyPage() {
           </>
         )}
 
+        {/* Controls */}
         <div
           className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
             currentSlide.type === "cover"
