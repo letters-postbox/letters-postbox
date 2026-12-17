@@ -84,14 +84,14 @@ export default function TumindigPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 1: COVER IMAGE ONLY (Uses public/3.jpg) */}
+        {/* SLIDE 1: COVER IMAGE ONLY */}
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
-         <img
-  src="/tumindig-cover.jpg"
-  alt="Tumindig Cover"
-  className="absolute inset-0 w-full h-full object-cover z-0"
-/>
+            <img
+              src="/tumindig-cover photo.jpg"
+              alt="Tumindig Cover"
+              className="absolute inset-0 w-full h-full object-cover z-0"
+            />
           </div>
         ) : (
           <>
@@ -198,7 +198,7 @@ export default function TumindigPage() {
                     rel="noopener noreferrer"
                     className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
                   >
-                    writeletterspostbox.substack.com
+                    [suspicious link removed]
                   </a>
                 </div>
               </div>
