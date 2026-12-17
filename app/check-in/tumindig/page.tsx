@@ -32,15 +32,15 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Territory 1: The Facade */
+  /* Territory 1: The Facade (Verbatim Canva Note) */
   { type: "prompt", count: "1 / 9", text: "Showing up, while\nbuilding yourself quietly.", hasTopDivider: true },
   { type: "prompt", count: "2 / 9", text: "Para sa iba?\nPara sa iyo?", hasTopDivider: true },
   { type: "prompt", count: "3 / 9", text: "For others or\nyour own peace?", hasTopDivider: true },
-  /* Territory 2: The Framework */
+  /* Territory 2: The Framework (Verbatim Canva Note) */
   { type: "prompt", count: "4 / 9", text: "Tahimik na pag-ugat,\ntunay na pundasyon.", hasVerticalLine: true },
   { type: "prompt", count: "5 / 9", text: "Are you grounded\nfor what comes?", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Tuwid na likod.\nMatatag ang pagkakatayo.", hasVerticalLine: true },
-  /* Territory 3: The Foundation */
+  /* Territory 3: The Foundation (Verbatim Canva Note) */
   { type: "prompt", count: "7 / 9", text: "Slowly anchoring\nyourself in your truth.", hasBottomDivider: true },
   { type: "prompt", count: "8 / 9", text: "What remains\nwhen no one watches?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Kailan ka huling\ntumindig para sa'yo?", isBoldPrompt: true, hasBottomDivider: true },
@@ -52,15 +52,15 @@ export default function TumindigPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches.clientX);
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
+      setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches.clientX;
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
+      const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
