@@ -3,8 +3,8 @@
 
 import React, { useState } from "react";
 
-const SUBSTACK_DOMAIN = "[suspicious link removed]";
-const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
+const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 
 interface TimeOption {
   time: string;
@@ -20,9 +20,9 @@ const TIME_OPTIONS: TimeOption[] = [
 
 interface SlideData {
   type: "cover" | "time" | "prompt" | "footer";
+  count?: string;
   title?: string;
   text?: string;
-  count?: string;
   hasVerticalLine?: boolean;
   isBoldPrompt?: boolean;
   hasTopDivider?: boolean;
@@ -30,20 +30,23 @@ interface SlideData {
 }
 
 const SLIDES: SlideData[] = [
+  /* PAGE 0: COVER SLIDE */
   { type: "cover" },
+  /* PAGE 1: PACE SELECTION */
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Territory 1: The Facade (Verbatim Canva Note) */
-  { type: "prompt", count: "1 / 9", text: "Stuck forcing.\nCan't force it anymore.", hasTopDivider: true },
-  { type: "prompt", count: "2 / 9", text: "Dapat ganito, ganyan.\nPwersado bawat galaw.", hasTopDivider: true },
-  { type: "prompt", count: "3 / 9", text: "Kanino mo pilit\npinapatunayan ang halaga?", hasTopDivider: true },
-  /* Territory 2: The Framework (Verbatim Canva Note) */
-  { type: "prompt", count: "4 / 9", text: "Hindi pagsuko\nng kontrol ang pagluwag.", hasVerticalLine: true },
-  { type: "prompt", count: "5 / 9", text: "Is there room\nto be messy?", hasVerticalLine: true },
-  { type: "prompt", count: "6 / 9", text: "Saan nagmumula\nang buhol sa sikmura?", hasVerticalLine: true },
-  /* Territory 3: The Foundation (Verbatim Canva Note) */
-  { type: "prompt", count: "7 / 9", text: "What if you\nmake a mess?", hasBottomDivider: true },
-  { type: "prompt", count: "8 / 9", text: "Kailan ka huling\ndumaloy nang kusa?", hasBottomDivider: true },
-  { type: "prompt", count: "9 / 9", text: "Ano ang gustong\ndumaloy sa'yo ngayon?", isBoldPrompt: true, hasBottomDivider: true },
+  /* TERRITORY 1 (PROMPTS 1 to 3) */
+  { type: "prompt", count: "1 / 9", text: "Stuck forcing.\nCan't force it\nanymore.", hasTopDivider: true },
+  { type: "prompt", count: "2 / 9", text: "Dapat ganito,\nganyan.\n\nPwersado\nbawat galaw.", hasTopDivider: true },
+  { type: "prompt", count: "3 / 9", text: "Kanino mo pilit\npinapatunayan\nang halaga?", hasTopDivider: true },
+  /* TERRITORY 2 (PROMPTS 4 to 6) */
+  { type: "prompt", count: "4 / 9", text: "Hindi\npagsuko ng\nkontrol ang\npagluwag.", hasVerticalLine: true },
+  { type: "prompt", count: "5 / 9", text: "Is there\nroom to be\nplayful?", hasVerticalLine: true },
+  { type: "prompt", count: "6 / 9", text: "Saan\nnagmumula\nang buhol\nsa sikmura?", hasVerticalLine: true },
+  /* TERRITORY 3 (PROMPTS 7 to 9) */
+  { type: "prompt", count: "7 / 9", text: "What if you\nmake a\nmess?", hasBottomDivider: true },
+  { type: "prompt", count: "8 / 9", text: "Kailan ka\nhuling\ndumaloy\nnang kusa?", isBoldPrompt: true, hasBottomDivider: true },
+  { type: "prompt", count: "9 / 9", text: "Ano ang\ngustong\ndumaloy\nsa'yo\nngayon?", isBoldPrompt: true, hasBottomDivider: true },
+  /* END / FOOTER SLIDE */
   { type: "footer" },
 ];
 
@@ -52,14 +55,14 @@ export default function DumaloyPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0) {
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
       setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0) {
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
       const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
@@ -94,14 +97,15 @@ export default function DumaloyPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 1: COVER IMAGE */}
+        {/* SLIDE 0: COVER SLIDE */}
         {currentSlide.type === "cover" ? (
-          <div key="cover" className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl animate-fade-in">
-            <img
-              src="/2.jpg"
-              alt="Dumaloy Cover"
-              className="absolute inset-0 w-full h-full object-cover z-0"
-            />
+          <div key="cover" className="relative w-full h-full flex flex-col justify-center text-center space-y-4 px-8 my-auto animate-fade-in">
+            <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c]">
+              Stuck forcing it.
+            </h1>
+            <p className="font-['Inter'] text-[15px] text-[#545454] leading-relaxed max-w-[260px] mx-auto">
+              Surrendering into what moves you.
+            </p>
           </div>
         ) : (
           <>
@@ -115,9 +119,9 @@ export default function DumaloyPage() {
               </div>
             )}
 
-            {/* Content Area with Soft Fade-In Animation */}
+            {/* Content Area */}
             <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
-              {/* SLIDE 2: PACE SELECTION */}
+              {/* SLIDE 1: PACE SELECTION */}
               {currentSlide.type === "time" && (
                 <div className="text-center space-y-7 my-auto">
                   <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
@@ -142,7 +146,7 @@ export default function DumaloyPage() {
                 </div>
               )}
 
-              {/* SLIDES 3-11: PROMPTS */}
+              {/* SLIDES 2-10: PROMPTS */}
               {currentSlide.type === "prompt" && (
                 <div className="text-left space-y-3 my-auto">
                   <div
@@ -167,14 +171,12 @@ export default function DumaloyPage() {
                 </div>
               )}
 
-              {/* SLIDE 12: END SLIDE */}
+              {/* SLIDE 11: END FOOTER */}
               {currentSlide.type === "footer" && (
                 <div className="text-center space-y-9 my-auto">
                   <div>
                     <a
-                      href={SUBSTACK_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="/go-deeper"
                       className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
                     >
                       GO DEEPER
@@ -185,7 +187,7 @@ export default function DumaloyPage() {
                       Back to
                     </p>
                     <a
-                      href={SUBSTACK_URL}
+                      href={SEASON_1_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -197,13 +199,13 @@ export default function DumaloyPage() {
               )}
             </div>
 
-            {/* Bottom Footer Microtext */}
+            {/* Bottom Microfooter Text */}
             {currentSlide.type === "prompt" && (
               <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
                 <div>
                   <p>© 2026 Light Works | Dom Sagaran</p>
                   <a
-                    href={SUBSTACK_URL}
+                    href={SEASON_1_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
@@ -216,14 +218,8 @@ export default function DumaloyPage() {
           </>
         )}
 
-        {/* Minimalist Controls */}
-        <div
-          className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
-            currentSlide.type === "cover"
-              ? "bg-black/60 border-white/20 text-white/80 absolute bottom-0 left-0 right-0"
-              : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
-          }`}
-        >
+        {/* Bottom Navigation Controls */}
+        <div className="w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]">
           <button
             type="button"
             disabled={currentIndex === 0}
@@ -242,11 +238,7 @@ export default function DumaloyPage() {
               <div
                 key={idx}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIndex
-                    ? "w-4 bg-[#b0382b]"
-                    : currentSlide.type === "cover"
-                    ? "w-1.5 bg-white/40"
-                    : "w-1.5 bg-[#dcd9d0]"
+                  idx === currentIndex ? "w-4 bg-[#b0382b]" : "w-1.5 bg-[#dcd9d0]"
                 }`}
               />
             ))}
