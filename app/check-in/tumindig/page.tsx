@@ -3,8 +3,8 @@
 
 import React, { useState } from "react";
 
-const SUBSTACK_URL = "https://" + "writeletterspostbox.substack.com";
-const SUBSTACK_DOMAIN = "writeletterspostbox" + ".substack.com";
+const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
+const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
 
 interface TimeOption {
   time: string;
@@ -14,7 +14,7 @@ interface TimeOption {
 
 const TIME_OPTIONS: TimeOption[] = [
   { time: "5 MINS", label: "Nakatukod na tuhod.", targetIndex: 2 },
-  { time: "15 MINS", label: "Pilit na tayo.", targetIndex: 8 },
+  { time: "15 MINS", label: "Pilit na tayo.", targetIndex: 7 },
   { time: "30 MINS", label: "Ang pagtayo.", targetIndex: 2 },
 ];
 
@@ -91,7 +91,7 @@ export default function TumindigPage() {
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
             <img
-              src="/tumindig-cover photo.jpg"
+              src="/3.jpg"
               alt="Tumindig Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
