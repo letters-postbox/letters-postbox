@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 
-const COVER_IMAGE_PATH = "/3.jpg";
+const COVER_IMAGE_PATH = "/tumindig-cover.jpg";
 const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
 const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 
@@ -93,7 +93,7 @@ export default function TumindigPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 0: COVER IMAGE WITH AUTOMATIC SAFE FALLBACK */}
+        {/* SLIDE 0: COVER IMAGE */}
         {currentSlide.type === "cover" ? (
           <div key="cover" className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in flex flex-col justify-center items-center text-center p-6 bg-[#fbf9f5]">
             {!imageError ? (
@@ -225,7 +225,7 @@ export default function TumindigPage() {
           </>
         )}
 
-        {/* Bottom Navigation Controls */}
+        {/* Bottom Navigation */}
         <div
           className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
             currentSlide.type === "cover" && !imageError
