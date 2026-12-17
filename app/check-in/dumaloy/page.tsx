@@ -3,7 +3,6 @@
 
 import React, { useState } from "react";
 
-// Path sa GitHub public/ folder para sa Dumaloy cover (hal. /2.jpg o /dumaloy.jpg)
 const COVER_IMAGE_PATH = "/2.jpg"; 
 const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
 const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
@@ -41,7 +40,7 @@ const SLIDES: SlideData[] = [
   { type: "prompt", count: "5 / 9", text: "Is there\nroom to be\nplayful?", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Saan\nnagmumula\nang buhol\nsa sikmura?", hasVerticalLine: true },
   { type: "prompt", count: "7 / 9", text: "What if you\nmake a\nmess?", hasBottomDivider: true },
-  { type: "prompt", count: "8 / 9", text: "Kailan ka\nhuling\ndumaloy\nnang kusa?", isBoldPrompt: true, hasBottomDivider: true },
+  { type: "prompt", count: "8 / 9", text: "Kailan ka\nhuling\ndumaloy\nnang kusa?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Ano ang\ngustong\ndumaloy\nsa'yo\nngayon?", isBoldPrompt: true, hasBottomDivider: true },
   { type: "footer" },
 ];
@@ -93,7 +92,6 @@ export default function DumaloyPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 0: COVER IMAGE WITH AUTOMATIC SAFE FALLBACK */}
         {currentSlide.type === "cover" ? (
           <div key="cover" className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in flex flex-col justify-center items-center text-center p-6 bg-[#fbf9f5]">
             {!imageError ? (
