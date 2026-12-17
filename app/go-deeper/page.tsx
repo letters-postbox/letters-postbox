@@ -3,9 +3,9 @@
 
 import React, { useState } from "react";
 
-const SUBSTACK_HOST = "writeletterspostbox";
-const SUBSTACK_DOMAIN = SUBSTACK_HOST + ".substack.com";
-const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
+const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+const SEASON_2_URL = "https://writeletterspostbox.substack.com/p/season-2-living-through-transition?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 
 interface CategoryOption {
   code: string;
@@ -96,15 +96,15 @@ export default function IntegrationPromptsPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
-      setTouchStart(e.targetTouches[0].clientX);
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches) {
+      setTouchStart(e.targetTouches.clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
-      const touchEnd = e.changedTouches[0].clientX;
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches) {
+      const touchEnd = e.changedTouches.clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
@@ -132,13 +132,11 @@ export default function IntegrationPromptsPage() {
         }
       `}</style>
 
-      {/* Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* Top Header Microtext */}
         {currentSlide.type === "prompt" && (
           <div className="w-full pt-6 px-7 z-10">
             <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
@@ -148,9 +146,7 @@ export default function IntegrationPromptsPage() {
           </div>
         )}
 
-        {/* Content Area with Soft Fade-In Animation */}
         <div key={currentIndex} className="flex-1 flex flex-col justify-center px-7 z-10 py-3 my-auto animate-fade-in">
-          {/* PAGE 0: COVER SLIDE */}
           {currentSlide.type === "cover" && (
             <div className="text-center space-y-4 my-auto">
               <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c]">
@@ -162,7 +158,6 @@ export default function IntegrationPromptsPage() {
             </div>
           )}
 
-          {/* PAGE 1: CATEGORY SELECTION SLIDE */}
           {currentSlide.type === "category" && (
             <div className="text-center space-y-6 my-auto">
               <h2 className="font-['Poppins'] text-[26px] font-bold leading-tight text-[#2c2c2c]">
@@ -186,7 +181,6 @@ export default function IntegrationPromptsPage() {
             </div>
           )}
 
-          {/* PAGES 2-6: PROMPT SLIDES (1 to 5) */}
           {currentSlide.type === "prompt" && (
             <div className="text-left space-y-3 my-auto">
               <h2 className="font-['Poppins'] text-[24px] sm:text-[25px] font-bold leading-[1.35] text-[#2c2c2c] whitespace-pre-line">
@@ -224,7 +218,6 @@ export default function IntegrationPromptsPage() {
             </div>
           )}
 
-          {/* PAGE 7: END / FOOTER SLIDE */}
           {currentSlide.type === "footer" && (
             <div className="text-center space-y-8 my-auto">
               <div className="space-y-1.5">
@@ -232,7 +225,7 @@ export default function IntegrationPromptsPage() {
                   Back to
                 </p>
                 <a
-                  href={SUBSTACK_URL}
+                  href={SEASON_1_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -246,7 +239,7 @@ export default function IntegrationPromptsPage() {
                   Next:
                 </p>
                 <a
-                  href={SUBSTACK_URL}
+                  href={SEASON_2_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -258,13 +251,12 @@ export default function IntegrationPromptsPage() {
           )}
         </div>
 
-        {/* Bottom Microfooter Text */}
         {currentSlide.type === "prompt" && (
           <div className="w-full pb-6 px-7 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2">
             <div>
               <p>© 2026 Light Works | Dom Sagaran</p>
               <a
-                href={SUBSTACK_URL}
+                href={SEASON_1_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
@@ -275,7 +267,6 @@ export default function IntegrationPromptsPage() {
           </div>
         )}
 
-        {/* Bottom Navigation Controls */}
         <div className="w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]">
           <button
             type="button"
