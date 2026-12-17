@@ -44,7 +44,7 @@ const SLIDES: SlideData[] = [
   { type: "prompt", count: "5 / 9", text: "Breathe now without\nguilt or permission.", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Ngawit panga.\nSikip dibdib.\nBigat balikat.", hasVerticalLine: true },
   /* TERRITORY 3 (PROMPTS 7 to 9) */
-  { type: "prompt", count: "7 / 9", text: "Your breath is\nyour first boundary.", isBoldPrompt: true, hasBottomDivider: true },
+  { type: "prompt", count: "7 / 9", text: "Your breath is\nyour first boundary.", hasBottomDivider: true },
   { type: "prompt", count: "8 / 9", text: "Are boundaries safe\nonly when alone?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Kailan ka huling\nhuminga nang maluwag?", isBoldPrompt: true, hasBottomDivider: true },
   /* END / FOOTER SLIDE */
