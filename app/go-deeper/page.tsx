@@ -38,7 +38,7 @@ const SLIDES: SlideData[] = [
     title: "Hingang malalim",
     subtitle: "A space to map your patterns.",
   },
-  /* PAGE 1: CATEGORY SELECTION */
+  /* PAGE 1: CATEGORY SELECTION SLIDE */
   {
     type: "category",
     title: "What’s Unfolding",
@@ -96,15 +96,15 @@ export default function IntegrationPromptsPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches.clientX);
+    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
+      setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches.clientX;
+    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
+      const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
