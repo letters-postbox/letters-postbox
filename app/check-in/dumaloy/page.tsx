@@ -13,7 +13,7 @@ interface TimeOption {
 }
 
 const TIME_OPTIONS: TimeOption[] = [
-  { time: "5 MINS", label: "Stuck forcing.", targetIndex: 2 },
+  { time: "5 MINS", label: "May pwersado.", targetIndex: 2 },
   { time: "15 MINS", label: "Buhol sa sikmura.", targetIndex: 5 },
   { time: "30 MINS", label: "Ang pagluwag.", targetIndex: 8 },
 ];
@@ -53,14 +53,14 @@ export default function DumaloyPage() {
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches[0].clientX);
+      setTouchStart(e.targetTouches.clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
     if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches[0].clientX;
+      const touchEnd = e.changedTouches.clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
@@ -98,7 +98,7 @@ export default function DumaloyPage() {
         {currentSlide.type === "cover" ? (
           <div key="cover" className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl animate-fade-in">
             <img
-              src="/dumaloy-cover.jpg"
+              src="/2.jpg"
               alt="Dumaloy Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
