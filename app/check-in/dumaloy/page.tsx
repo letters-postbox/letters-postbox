@@ -3,6 +3,8 @@
 
 import React, { useState } from "react";
 
+// Palitan kung iba ang filename ng Dumaloy cover image mo sa public/ folder (e.g. "/dumaloy.jpg" o "/1-dumaloy.jpg")
+const COVER_IMAGE_PATH = "/dumaloy.jpg";
 const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
 const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 
@@ -30,7 +32,7 @@ interface SlideData {
 }
 
 const SLIDES: SlideData[] = [
-  /* PAGE 0: COVER SLIDE */
+  /* PAGE 0: COVER IMAGE SLIDE */
   { type: "cover" },
   /* PAGE 1: PACE SELECTION */
   { type: "time", title: "Choose\nyour own\npace." },
@@ -97,15 +99,14 @@ export default function DumaloyPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 0: COVER SLIDE */}
+        {/* SLIDE 0: COVER IMAGE PHOTO */}
         {currentSlide.type === "cover" ? (
-          <div key="cover" className="relative w-full h-full flex flex-col justify-center text-center space-y-4 px-8 my-auto animate-fade-in">
-            <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c]">
-              Stuck forcing it.
-            </h1>
-            <p className="font-['Inter'] text-[15px] text-[#545454] leading-relaxed max-w-[260px] mx-auto">
-              Surrendering into what moves you.
-            </p>
+          <div key="cover" className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in">
+            <img
+              src={COVER_IMAGE_PATH}
+              alt="Dumaloy Cover"
+              className="absolute inset-0 w-full h-full object-cover z-0"
+            />
           </div>
         ) : (
           <>
@@ -121,7 +122,7 @@ export default function DumaloyPage() {
 
             {/* Content Area */}
             <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
-              {/* SLIDE 1: PACE SELECTION */}
+              {/* PACE SELECTION */}
               {currentSlide.type === "time" && (
                 <div className="text-center space-y-7 my-auto">
                   <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
@@ -146,7 +147,7 @@ export default function DumaloyPage() {
                 </div>
               )}
 
-              {/* SLIDES 2-10: PROMPTS */}
+              {/* PROMPT SLIDES (1 to 9) */}
               {currentSlide.type === "prompt" && (
                 <div className="text-left space-y-3 my-auto">
                   <div
@@ -171,7 +172,7 @@ export default function DumaloyPage() {
                 </div>
               )}
 
-              {/* SLIDE 11: END FOOTER */}
+              {/* END FOOTER */}
               {currentSlide.type === "footer" && (
                 <div className="text-center space-y-9 my-auto">
                   <div>
@@ -219,7 +220,13 @@ export default function DumaloyPage() {
         )}
 
         {/* Bottom Navigation Controls */}
-        <div className="w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]">
+        <div
+          className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
+            currentSlide.type === "cover"
+              ? "bg-black/60 border-white/20 text-white/80 absolute bottom-0 left-0 right-0"
+              : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
+          }`}
+        >
           <button
             type="button"
             disabled={currentIndex === 0}
@@ -238,7 +245,11 @@ export default function DumaloyPage() {
               <div
                 key={idx}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIndex ? "w-4 bg-[#b0382b]" : "w-1.5 bg-[#dcd9d0]"
+                  idx === currentIndex
+                    ? "w-4 bg-[#b0382b]"
+                    : currentSlide.type === "cover"
+                    ? "w-1.5 bg-white/40"
+                    : "w-1.5 bg-[#dcd9d0]"
                 }`}
               />
             ))}
