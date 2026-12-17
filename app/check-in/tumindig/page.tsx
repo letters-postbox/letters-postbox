@@ -30,17 +30,17 @@ const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
   /* Facade: Top Accent Line (Cards 1-3) */
-  { type: "prompt", count: "1 / 9", text: "Standing tall.\nCarrying the\nunseen weight.", hasTopDivider: true },
-  { type: "prompt", count: "2 / 9", text: "Hanggang kailan\nka magpapakamatatag\npara sa iba?", hasTopDivider: true },
-  { type: "prompt", count: "3 / 9", text: "Kaninong eksena\nang pilit mong\nbinubuhat?", hasTopDivider: true },
+  { type: "prompt", count: "1 / 9", text: "Showing up, while\nbuilding yourself quietly.", hasTopDivider: true },
+  { type: "prompt", count: "2 / 9", text: "Para sa iba?\nPara sa iyo?", hasTopDivider: true },
+  { type: "prompt", count: "3 / 9", text: "For others or\nyour own peace?", hasTopDivider: true },
   /* Framework: Left Vertical Accent Line (Cards 4-6) */
-  { type: "prompt", count: "4 / 9", text: "Ang tunay na tayo\nay nagmumula\nsa pagbaon ng paa.", hasVerticalLine: true },
-  { type: "prompt", count: "5 / 9", text: "You don't have to\nearn your right\nto take up space.", hasVerticalLine: true },
-  { type: "prompt", count: "6 / 9", text: "Bigat ng balikat.\n\nPangangatog ng tuhod.\n\nPilit na tayo.", hasVerticalLine: true },
+  { type: "prompt", count: "4 / 9", text: "Tahimik na pag-ugat,\ntunay na pundasyon.", hasVerticalLine: true },
+  { type: "prompt", count: "5 / 9", text: "Are you grounded\nfor what comes?", hasVerticalLine: true },
+  { type: "prompt", count: "6 / 9", text: "Tuwid na likod.\nMatatag ang pagkakatayo.", hasVerticalLine: true },
   /* Foundation: Bottom Accent Line (Cards 7-9) */
-  { type: "prompt", count: "7 / 9", text: "Standing firm is\nnot standing alone.", hasBottomDivider: true },
-  { type: "prompt", count: "8 / 9", text: "Saan nagmumula\nang lakas mo\nkapag walang nakatitingin?", hasBottomDivider: true },
-  { type: "prompt", count: "9 / 9", text: "Paano ka\ntatayo ngayon\nnang hindi\nnagmamadali?", isBoldPrompt: true, hasBottomDivider: true },
+  { type: "prompt", count: "7 / 9", text: "Slowly anchoring\nyourself in your truth.", hasBottomDivider: true },
+  { type: "prompt", count: "8 / 9", text: "What remains\nwhen no one watches?", hasBottomDivider: true },
+  { type: "prompt", count: "9 / 9", text: "Kailan ka huling\ntumindig para sa'yo?", isBoldPrompt: true, hasBottomDivider: true },
   { type: "footer" },
 ];
 
@@ -50,14 +50,14 @@ export default function TumindigPage() {
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches[0].clientX);
+      setTouchStart(e.targetTouches.clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
     if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches[0].clientX;
+      const touchEnd = e.changedTouches.clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
@@ -84,7 +84,7 @@ export default function TumindigPage() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 1: COVER IMAGE ONLY */}
+        {/* SLIDE 1: COVER IMAGE */}
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
             <img
@@ -105,7 +105,7 @@ export default function TumindigPage() {
               </div>
             )}
 
-            {/* Content Area - Centralized Information Design Lines */}
+            {/* Content Area */}
             <div className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto">
               {/* SLIDE 2: PACE SELECTION */}
               {currentSlide.type === "time" && (
@@ -198,7 +198,7 @@ export default function TumindigPage() {
                     rel="noopener noreferrer"
                     className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
                   >
-                    [suspicious link removed]
+                    writeletterspostbox.substack.com
                   </a>
                 </div>
               </div>
