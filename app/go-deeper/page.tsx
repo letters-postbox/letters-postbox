@@ -14,12 +14,10 @@ interface SlideData {
   italicText?: string;
   bullets?: string[];
   footerText?: string;
-  hasTopDivider?: boolean;
-  hasVerticalLine?: boolean;
-  hasBottomDivider?: boolean;
 }
 
 const SLIDES: SlideData[] = [
+  /* COVER SLIDE */
   {
     type: "cover",
     title: "Integration\nPrompts.",
@@ -33,7 +31,6 @@ const SLIDES: SlideData[] = [
     subtitle: "Who or what are you holding onto right now?",
     italicText: "(For some: a person. For some: an expectation. For some: the need to be seen.)",
     footerText: "Why are you holding it?",
-    hasTopDivider: true,
   },
   /* SCREEN 2: TENSION */
   {
@@ -42,7 +39,6 @@ const SLIDES: SlideData[] = [
     title: "Saan mo\nnararamda-\nman ito?",
     subtitle: "Where is the tightness living in your body?",
     italicText: "Your jaw? Shoulders? Chest? Belly? Feet?",
-    hasVerticalLine: true,
   },
   /* SCREEN 3: BUFFER */
   {
@@ -54,7 +50,6 @@ const SLIDES: SlideData[] = [
       "Where do you grip the tightest?",
       "Find one small space to pause. What would that look like?",
     ],
-    hasVerticalLine: true,
   },
   /* SCREEN 4: PATTERNS */
   {
@@ -62,7 +57,6 @@ const SLIDES: SlideData[] = [
     count: "4 / 5",
     title: "Ang iyong\npag-ugat o\npag-kapit.",
     subtitle: "What is the work you are doing that no one else sees?",
-    hasBottomDivider: true,
   },
   /* SCREEN 5: PRESENCE */
   {
@@ -70,7 +64,6 @@ const SLIDES: SlideData[] = [
     count: "5 / 5",
     title: "Matatag na\npagkaka-\ntayo.",
     subtitle: "How do you show up when nothing is resolved?",
-    hasBottomDivider: true,
   },
   /* FOOTER SLIDE */
   {
@@ -83,14 +76,14 @@ export default function IntegrationPromptsPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
+    if (e.targetTouches && e.targetTouches.length > 0) {
       setTouchStart(e.targetTouches[0].clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
+    if (e.changedTouches && e.changedTouches.length > 0) {
       const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
 
@@ -139,41 +132,22 @@ export default function IntegrationPromptsPage() {
         <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
           {/* COVER SLIDE */}
           {currentSlide.type === "cover" && (
-            <div className="text-center space-y-6 my-auto">
+            <div className="text-center space-y-5 my-auto">
               <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
                 {currentSlide.title}
               </h1>
               <p className="font-['Inter'] text-[15px] text-[#545454] leading-relaxed max-w-[260px] mx-auto">
                 {currentSlide.subtitle}
               </p>
-              <button
-                type="button"
-                onClick={() => setCurrentIndex(1)}
-                className="mt-4 font-['Poppins'] text-[18px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
-              >
-                BEGIN PAUSE →
-              </button>
             </div>
           )}
 
           {/* PROMPT SLIDES (1 to 5) */}
           {currentSlide.type === "prompt" && (
             <div className="text-left space-y-4 my-auto">
-              <div
-                className={`${
-                  currentSlide.hasTopDivider
-                    ? "border-t border-[#dcd9d0] pt-4"
-                    : currentSlide.hasVerticalLine
-                    ? "border-l border-[#dcd9d0] pl-5 py-1"
-                    : currentSlide.hasBottomDivider
-                    ? "border-b border-[#dcd9d0] pb-4"
-                    : ""
-                }`}
-              >
-                <h2 className="font-['Poppins'] text-[25px] sm:text-[26px] font-bold leading-snug text-[#2c2c2c] whitespace-pre-line">
-                  {currentSlide.title}
-                </h2>
-              </div>
+              <h2 className="font-['Poppins'] text-[25px] sm:text-[26px] font-bold leading-snug text-[#2c2c2c] whitespace-pre-line">
+                {currentSlide.title}
+              </h2>
 
               {currentSlide.subtitle && (
                 <p className="font-['Inter'] text-[15px] text-[#4a4a4a] leading-relaxed">
@@ -208,19 +182,9 @@ export default function IntegrationPromptsPage() {
 
           {/* FOOTER SLIDE */}
           {currentSlide.type === "footer" && (
-            <div className="text-center space-y-9 my-auto">
-              <div>
-                <a
-                  href={SUBSTACK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
-                >
-                  GO DEEPER
-                </a>
-              </div>
-              <div className="space-y-1">
-                <p className="font-['Poppins'] text-[18px] font-normal text-[#545454]">
+            <div className="text-center space-y-8 my-auto">
+              <div className="space-y-1.5">
+                <p className="font-['Poppins'] text-[16px] font-normal text-[#6e685f]">
                   Back to
                 </p>
                 <a
@@ -230,6 +194,20 @@ export default function IntegrationPromptsPage() {
                   className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
                 >
                   SEASON 1
+                </a>
+              </div>
+
+              <div className="space-y-1.5 pt-2">
+                <p className="font-['Poppins'] text-[16px] font-normal text-[#6e685f]">
+                  Next:
+                </p>
+                <a
+                  href={SUBSTACK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
+                >
+                  SEASON 2
                 </a>
               </div>
             </div>
