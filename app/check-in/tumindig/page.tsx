@@ -3,6 +3,9 @@
 
 import React, { useState } from "react";
 
+const SUBSTACK_URL = "https://" + "writeletterspostbox.substack.com";
+const SUBSTACK_DOMAIN = "writeletterspostbox" + ".substack.com";
+
 interface TimeOption {
   time: string;
   label: string;
@@ -11,7 +14,7 @@ interface TimeOption {
 
 const TIME_OPTIONS: TimeOption[] = [
   { time: "5 MINS", label: "Nakatukod na tuhod.", targetIndex: 2 },
-  { time: "15 MINS", label: "Pilit na tayo.", targetIndex: 7 },
+  { time: "15 MINS", label: "Pilit na tayo.", targetIndex: 8 },
   { time: "30 MINS", label: "Ang pagtayo.", targetIndex: 2 },
 ];
 
@@ -29,15 +32,15 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  /* Facade: Top Accent Line (Cards 1-3) */
+  /* Territory 1: The Facade */
   { type: "prompt", count: "1 / 9", text: "Showing up, while\nbuilding yourself quietly.", hasTopDivider: true },
   { type: "prompt", count: "2 / 9", text: "Para sa iba?\nPara sa iyo?", hasTopDivider: true },
   { type: "prompt", count: "3 / 9", text: "For others or\nyour own peace?", hasTopDivider: true },
-  /* Framework: Left Vertical Accent Line (Cards 4-6) */
+  /* Territory 2: The Framework */
   { type: "prompt", count: "4 / 9", text: "Tahimik na pag-ugat,\ntunay na pundasyon.", hasVerticalLine: true },
   { type: "prompt", count: "5 / 9", text: "Are you grounded\nfor what comes?", hasVerticalLine: true },
   { type: "prompt", count: "6 / 9", text: "Tuwid na likod.\nMatatag ang pagkakatayo.", hasVerticalLine: true },
-  /* Foundation: Bottom Accent Line (Cards 7-9) */
+  /* Territory 3: The Foundation */
   { type: "prompt", count: "7 / 9", text: "Slowly anchoring\nyourself in your truth.", hasBottomDivider: true },
   { type: "prompt", count: "8 / 9", text: "What remains\nwhen no one watches?", hasBottomDivider: true },
   { type: "prompt", count: "9 / 9", text: "Kailan ka huling\ntumindig para sa'yo?", isBoldPrompt: true, hasBottomDivider: true },
@@ -162,7 +165,7 @@ export default function TumindigPage() {
                 <div className="text-center space-y-9 my-auto">
                   <div>
                     <a
-                      href="https://writeletterspostbox.substack.com/"
+                      href={SUBSTACK_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -175,7 +178,7 @@ export default function TumindigPage() {
                       Back to
                     </p>
                     <a
-                      href="https://writeletterspostbox.substack.com/"
+                      href={SUBSTACK_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
@@ -193,12 +196,12 @@ export default function TumindigPage() {
                 <div>
                   <p>© 2026 Light Works | Dom Sagaran</p>
                   <a
-                    href="https://writeletterspostbox.substack.com"
+                    href={SUBSTACK_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
                   >
-                    writeletterspostbox.substack.com
+                    {SUBSTACK_DOMAIN}
                   </a>
                 </div>
               </div>
