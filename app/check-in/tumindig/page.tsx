@@ -13,9 +13,9 @@ interface TimeOption {
 }
 
 const TIME_OPTIONS: TimeOption[] = [
-  { time: "5 MINS", label: "Nakatukod na tuhod.", targetIndex: 2 },
-  { time: "15 MINS", label: "Pilit na tayo.", targetIndex: 7 },
-  { time: "30 MINS", label: "Ang pagtayo.", targetIndex: 2 },
+  { time: "5 MINS", label: "May lalim.", targetIndex: 2 },
+  { time: "15 MINS", label: "Matatag na\npagkaka-tayo.", targetIndex: 7 },
+  { time: "30 MINS", label: "Ang pag-ugat.", targetIndex: 2 },
 ];
 
 interface SlideData {
@@ -91,7 +91,7 @@ export default function TumindigPage() {
         {currentSlide.type === "cover" ? (
           <div className="relative w-full h-full flex flex-col justify-between overflow-hidden rounded-2xl">
             <img
-              src="/3.jpg"
+              src="/tumindig-cover photo.jpg"
               alt="Tumindig Cover"
               className="absolute inset-0 w-full h-full object-cover z-0"
             />
@@ -126,7 +126,7 @@ export default function TumindigPage() {
                         >
                           {opt.time}
                         </button>
-                        <p className="font-['Inter'] text-[16px] text-[#4a4a4a]">
+                        <p className="font-['Inter'] text-[16px] text-[#4a4a4a] whitespace-pre-line">
                           {opt.label}
                         </p>
                       </div>
