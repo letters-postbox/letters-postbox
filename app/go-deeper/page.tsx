@@ -7,8 +7,22 @@ const SUBSTACK_HOST = "writeletterspostbox";
 const SUBSTACK_DOMAIN = SUBSTACK_HOST + ".substack.com";
 const SUBSTACK_URL = "https://" + SUBSTACK_DOMAIN;
 
+interface CategoryOption {
+  code: string;
+  label: string;
+  targetIndex: number;
+}
+
+const CATEGORY_OPTIONS: CategoryOption[] = [
+  { code: "01", label: "Drain", targetIndex: 2 },
+  { code: "02", label: "Tension", targetIndex: 3 },
+  { code: "03", label: "Buffer", targetIndex: 4 },
+  { code: "04", label: "Patterns", targetIndex: 5 },
+  { code: "05", label: "Presence", targetIndex: 6 },
+];
+
 interface SlideData {
-  type: "prompt" | "footer";
+  type: "cover" | "category" | "prompt" | "footer";
   count?: string;
   title?: string;
   subtitle?: string;
@@ -18,7 +32,18 @@ interface SlideData {
 }
 
 const SLIDES: SlideData[] = [
-  /* SCREEN 1 / 5: DRAIN (Verbatim Canva Source) */
+  /* PAGE 0: COVER SLIDE */
+  {
+    type: "cover",
+    title: "Hingang malalim",
+    subtitle: "A space to map your patterns.",
+  },
+  /* PAGE 1: CATEGORY SELECTION */
+  {
+    type: "category",
+    title: "What’s Unfolding",
+  },
+  /* SCREEN 1 / 5: DRAIN */
   {
     type: "prompt",
     count: "1 / 5",
@@ -27,7 +52,7 @@ const SLIDES: SlideData[] = [
     italicText: "(For some: a person. For some: an expectation. For some: the need to be seen.)",
     footerText: "Why are you holding it?",
   },
-  /* SCREEN 2 / 5: TENSION (Verbatim Canva Source) */
+  /* SCREEN 2 / 5: TENSION */
   {
     type: "prompt",
     count: "2 / 5",
@@ -35,7 +60,7 @@ const SLIDES: SlideData[] = [
     subtitle: "Where is the tightness living in your body?",
     italicText: "Your jaw? Shoulders? Chest? Belly? Feet?",
   },
-  /* SCREEN 3 / 5: BUFFER (Verbatim Canva Source) */
+  /* SCREEN 3 / 5: BUFFER */
   {
     type: "prompt",
     count: "3 / 5",
@@ -46,21 +71,21 @@ const SLIDES: SlideData[] = [
       "Find one small space to pause. What would that look like?",
     ],
   },
-  /* SCREEN 4 / 5: PATTERNS (Verbatim Canva Source) */
+  /* SCREEN 4 / 5: PATTERNS */
   {
     type: "prompt",
     count: "4 / 5",
     title: "Ang iyong\npag-ugat o\npag-kapit.",
     subtitle: "What is the work you are doing that no one else sees?",
   },
-  /* SCREEN 5 / 5: PRESENCE (Verbatim Canva Source) */
+  /* SCREEN 5 / 5: PRESENCE */
   {
     type: "prompt",
     count: "5 / 5",
     title: "Matatag na\npagkaka-\ntayo.",
     subtitle: "How do you show up when nothing is resolved?",
   },
-  /* SCREEN 6: END / FOOTER SLIDE */
+  /* END / FOOTER SLIDE */
   {
     type: "footer",
   },
@@ -72,14 +97,14 @@ export default function IntegrationPromptsPage() {
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.targetTouches && e.targetTouches.length > 0) {
-      setTouchStart(e.targetTouches[0].clientX);
+      setTouchStart(e.targetTouches.clientX);
     }
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart === null) return;
     if (e.changedTouches && e.changedTouches.length > 0) {
-      const touchEnd = e.changedTouches[0].clientX;
+      const touchEnd = e.changedTouches.clientX;
       const diff = touchStart - touchEnd;
 
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
@@ -125,7 +150,43 @@ export default function IntegrationPromptsPage() {
 
         {/* Content Area with Soft Fade-In Animation */}
         <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
-          {/* PROMPT SLIDES (1 to 5) */}
+          {/* PAGE 0: COVER SLIDE */}
+          {currentSlide.type === "cover" && (
+            <div className="text-center space-y-4 my-auto">
+              <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c]">
+                {currentSlide.title}
+              </h1>
+              <p className="font-['Inter'] text-[15px] text-[#545454] leading-relaxed max-w-[260px] mx-auto">
+                {currentSlide.subtitle}
+              </p>
+            </div>
+          )}
+
+          {/* PAGE 1: CATEGORY SELECTION SLIDE (What's Unfolding) */}
+          {currentSlide.type === "category" && (
+            <div className="text-center space-y-6 my-auto">
+              <h2 className="font-['Poppins'] text-[26px] font-bold leading-tight text-[#2c2c2c]">
+                {currentSlide.title}
+              </h2>
+              <div className="space-y-3 pt-1 text-left max-w-[230px] mx-auto">
+                {CATEGORY_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => setCurrentIndex(opt.targetIndex)}
+                    className="w-full flex items-center gap-3 font-['Poppins'] text-[17px] font-medium text-[#2c2c2c] hover:text-[#b0382b] transition-colors cursor-pointer py-1"
+                  >
+                    <span className="font-['Inter'] text-[14px] text-[#8e8880]">{opt.code} |</span>
+                    <span className="font-bold underline decoration-[#b0382b] underline-offset-4 text-[#b0382b]">
+                      {opt.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* PAGES 2-6: PROMPT SLIDES (1 to 5) */}
           {currentSlide.type === "prompt" && (
             <div className="text-left space-y-4 my-auto">
               <h2 className="font-['Poppins'] text-[25px] sm:text-[26px] font-bold leading-snug text-[#2c2c2c] whitespace-pre-line">
@@ -156,14 +217,14 @@ export default function IntegrationPromptsPage() {
               )}
 
               {currentSlide.footerText && (
-                <p className="font-['Inter'] text-[15px] font-medium text-[#2c2c2c] pt-1">
+                <p className="font-['Inter'] text-[15px] font-normal text-[#4a4a4a] pt-1">
                   {currentSlide.footerText}
                 </p>
               )}
             </div>
           )}
 
-          {/* END / FOOTER SLIDE */}
+          {/* PAGE 7: END / FOOTER SLIDE */}
           {currentSlide.type === "footer" && (
             <div className="text-center space-y-8 my-auto">
               <div className="space-y-1.5">
