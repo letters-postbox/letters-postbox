@@ -140,7 +140,7 @@ export default function IntegrationPromptsPage() {
       >
         {/* Top Header Microtext */}
         {currentSlide.type === "prompt" && (
-          <div className="w-full pt-7 px-8 z-10">
+          <div className="w-full pt-6 px-7 z-10">
             <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
               <span>Go Deeper</span>
               <span>{currentSlide.count}</span>
@@ -149,7 +149,7 @@ export default function IntegrationPromptsPage() {
         )}
 
         {/* Content Area with Soft Fade-In Animation */}
-        <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
+        <div key={currentIndex} className="flex-1 flex flex-col justify-center px-7 z-10 py-3 my-auto animate-fade-in">
           {/* PAGE 0: COVER SLIDE */}
           {currentSlide.type === "cover" && (
             <div className="text-center space-y-4 my-auto">
@@ -162,7 +162,7 @@ export default function IntegrationPromptsPage() {
             </div>
           )}
 
-          {/* PAGE 1: CATEGORY SELECTION SLIDE (What's Unfolding) */}
+          {/* PAGE 1: CATEGORY SELECTION SLIDE */}
           {currentSlide.type === "category" && (
             <div className="text-center space-y-6 my-auto">
               <h2 className="font-['Poppins'] text-[26px] font-bold leading-tight text-[#2c2c2c]">
@@ -188,25 +188,25 @@ export default function IntegrationPromptsPage() {
 
           {/* PAGES 2-6: PROMPT SLIDES (1 to 5) */}
           {currentSlide.type === "prompt" && (
-            <div className="text-left space-y-4 my-auto">
-              <h2 className="font-['Poppins'] text-[25px] sm:text-[26px] font-bold leading-snug text-[#2c2c2c] whitespace-pre-line">
+            <div className="text-left space-y-3 my-auto">
+              <h2 className="font-['Poppins'] text-[24px] sm:text-[25px] font-bold leading-[1.35] text-[#2c2c2c] whitespace-pre-line">
                 {currentSlide.title}
               </h2>
 
               {currentSlide.subtitle && (
-                <p className="font-['Inter'] text-[15px] text-[#4a4a4a] leading-relaxed">
+                <p className="font-['Inter'] text-[14px] text-[#4a4a4a] leading-normal">
                   {currentSlide.subtitle}
                 </p>
               )}
 
               {currentSlide.italicText && (
-                <p className="font-['Inter'] text-[13.5px] italic text-[#6e685f] leading-relaxed pt-0.5">
+                <p className="font-['Inter'] text-[12.5px] italic text-[#6e685f] leading-normal pt-0.5">
                   {currentSlide.italicText}
                 </p>
               )}
 
               {Array.isArray(currentSlide.bullets) && (
-                <ul className="space-y-2.5 pt-0.5 font-['Inter'] text-[14.5px] text-[#4a4a4a] leading-relaxed">
+                <ul className="space-y-2 pt-0.5 font-['Inter'] text-[14px] text-[#4a4a4a] leading-normal">
                   {currentSlide.bullets.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-[#8e8880] select-none">•</span>
@@ -217,7 +217,7 @@ export default function IntegrationPromptsPage() {
               )}
 
               {currentSlide.footerText && (
-                <p className="font-['Inter'] text-[15px] font-normal text-[#4a4a4a] pt-1">
+                <p className="font-['Inter'] text-[14px] font-normal text-[#4a4a4a] pt-1">
                   {currentSlide.footerText}
                 </p>
               )}
@@ -260,7 +260,7 @@ export default function IntegrationPromptsPage() {
 
         {/* Bottom Microfooter Text */}
         {currentSlide.type === "prompt" && (
-          <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
+          <div className="w-full pb-6 px-7 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2">
             <div>
               <p>© 2026 Light Works | Dom Sagaran</p>
               <a
