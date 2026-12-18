@@ -66,7 +66,7 @@ export default function WritingSpacePage() {
           </p>
         </div>
 
-        {/* Text Area (Maximized Space & Air) */}
+        {/* Text Area */}
         <div className="flex-1 flex flex-col my-4 relative z-10">
           <textarea
             value={text}
@@ -76,14 +76,16 @@ export default function WritingSpacePage() {
           />
         </div>
 
-        {/* Action Bar */}
+        {/* Action Bar (Both buttons now hover to accent red) */}
         <div className="flex justify-between items-center py-2.5 border-t border-b border-[#e8e4db] font-['Inter'] text-[12px] mb-3 z-10">
           <button
             type="button"
             onClick={handleCopy}
             disabled={!text}
-            className={`font-medium transition-colors cursor-pointer ${
-              text ? "text-[#545454] hover:text-[#2c2c2c]" : "text-[#c5c1b6] cursor-not-allowed"
+            className={`font-medium transition-colors ${
+              text
+                ? "text-[#545454] hover:text-[#b0382b] cursor-pointer"
+                : "text-[#c5c1b6] cursor-not-allowed"
             }`}
           >
             {copied ? "Nakopya na!" : "Copy text"}
