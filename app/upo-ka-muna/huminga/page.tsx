@@ -10,7 +10,7 @@ export default function WritingSpacePage() {
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Auto-load mula sa device ng user
+  // Auto-load mula sa device ng reader
   useEffect(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("writing_space_text");
@@ -35,7 +35,7 @@ export default function WritingSpacePage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Clear text & return to Substack (Clear and Leave)
+  // Clear text & return to Substack
   const handleClearAndLeave = () => {
     setText("");
     if (typeof window !== "undefined") {
@@ -45,7 +45,7 @@ export default function WritingSpacePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-8 select-none font-sans overflow-x-hidden">
+    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-6 select-none font-sans overflow-x-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
         @keyframes fadeIn {
@@ -58,40 +58,40 @@ export default function WritingSpacePage() {
       `}</style>
 
       {/* Main Card Container */}
-      <div className="w-full max-w-[360px] sm:max-w-[380px] h-[82vh] max-h-[600px] min-h-[490px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden bg-[#fbf9f5] text-[#2c2c2c] p-6 sm:p-7 animate-fade-in">
+      <div className="w-full max-w-[360px] sm:max-w-[380px] h-[85vh] max-h-[620px] min-h-[500px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden bg-[#fbf9f5] text-[#2c2c2c] p-6 animate-fade-in">
         
         {/* Header Section (Exact PDF text) */}
-        <div className="text-center space-y-2 pt-2">
-          <h1 className="font-['Poppins'] text-[26px] font-bold tracking-tight text-[#2c2c2c]">
+        <div className="text-center space-y-1.5 pt-1">
+          <h1 className="font-['Poppins'] text-[24px] font-bold tracking-tight text-[#2c2c2c]">
             Hingang Malalim
           </h1>
-          <p className="font-['Inter'] text-[13.5px] italic text-[#545454] leading-relaxed">
+          <p className="font-['Inter'] text-[13px] italic text-[#545454] leading-relaxed">
             Pwede kang matulala, manahimik at mapag isa.
           </p>
         </div>
 
-        {/* Text Area (Exact "Type here..." placeholder, unli length) */}
-        <div className="flex-1 flex flex-col my-4 relative">
+        {/* Text Area (Unli length, maluwag na spacing) */}
+        <div className="flex-1 flex flex-col my-3 relative">
           <textarea
             value={text}
             onChange={handleTextChange}
             placeholder="Type here..."
-            className="w-full flex-1 p-4 rounded-xl border border-[#e5e2d9] bg-[#f7f5f0] text-[#2c2c2c] font-['Inter'] text-[14px] leading-relaxed resize-none focus:outline-none focus:border-[#b0382b] transition-colors placeholder:text-[#a39e93] italic placeholder:not-italic select-text"
+            className="w-full flex-1 p-3.5 rounded-xl border border-[#e5e2d9] bg-[#f7f5f0] text-[#2c2c2c] font-['Inter'] text-[13.5px] leading-relaxed resize-none focus:outline-none focus:border-[#b0382b] transition-colors placeholder:text-[#a39e93] italic placeholder:not-italic select-text"
           />
         </div>
 
-        {/* Mid-Footer Guidance (Exact PDF text) */}
+        {/* Mid-Footer Guidance (Spaced out for breathing room) */}
         <div className="text-center space-y-0.5 py-1">
-          <p className="font-['Poppins'] text-[15px] font-bold text-[#2c2c2c]">
+          <p className="font-['Poppins'] text-[14px] font-bold text-[#2c2c2c]">
             Dahan dahan.
           </p>
-          <p className="font-['Inter'] text-[12.5px] italic text-[#6e685f]">
+          <p className="font-['Inter'] text-[12px] italic text-[#6e685f]">
             At your own pace and time.
           </p>
         </div>
 
-        {/* Clear Actions: Copy Text & Clear and Leave */}
-        <div className="flex justify-between items-center py-3 border-t border-b border-[#e8e4db] font-['Inter'] text-[12.5px] my-2">
+        {/* Actions: Copy Text & Clear & Leave */}
+        <div className="flex justify-between items-center py-2.5 border-t border-b border-[#e8e4db] font-['Inter'] text-[12px] my-2">
           <button
             type="button"
             onClick={handleCopy}
@@ -112,8 +112,8 @@ export default function WritingSpacePage() {
           </button>
         </div>
 
-        {/* Microfooter (Exact PDF text) */}
-        <div className="pt-1 text-center space-y-0.5 font-['Inter'] text-[11px] text-[#8e8880]">
+        {/* Microfooter */}
+        <div className="pt-0.5 text-center space-y-0.5 font-['Inter'] text-[11px] text-[#8e8880]">
           <p>© 2026 Light Works | Dom Sagaran</p>
           <a
             href={SEASON_1_URL}
