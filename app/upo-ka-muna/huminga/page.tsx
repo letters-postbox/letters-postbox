@@ -76,14 +76,14 @@ export default function WritingSpacePage() {
           />
         </div>
 
-        {/* Action Bar (Identical colors, hover states, & clickability) */}
+        {/* Action Bar ("Copied" feedback state) */}
         <div className="flex justify-between items-center py-2.5 border-t border-b border-[#e8e4db] font-['Inter'] text-[12px] mb-3 z-10">
           <button
             type="button"
             onClick={handleCopy}
             className="font-medium text-[#545454] hover:text-[#b0382b] transition-colors cursor-pointer"
           >
-            {copied ? "Nakopya na!" : "Copy text"}
+            {copied ? "Copied" : "Copy text"}
           </button>
 
           <button
