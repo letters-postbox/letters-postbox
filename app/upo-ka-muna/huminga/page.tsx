@@ -3,8 +3,8 @@
 
 import React, { useState, useEffect } from "react";
 
-const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
-const SUBSTACK_DOMAIN = "[suspicious link removed]";
+const DOMAIN_NAME = "writeletterspostbox" + ".substack.com";
+const SEASON_1_URL = "https://" + DOMAIN_NAME + "/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
 
 export default function WritingSpacePage() {
   const [text, setText] = useState("");
@@ -35,7 +35,7 @@ export default function WritingSpacePage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Clear text & return to Substack
+  // Clear text & return to Substack (RAM Clearance ritual)
   const handleClearAndLeave = () => {
     setText("");
     if (typeof window !== "undefined") {
@@ -45,33 +45,33 @@ export default function WritingSpacePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-6 select-none font-sans overflow-x-hidden">
+    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-4 select-none font-sans overflow-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
         @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(6px); }
+          from { opacity: 0; transform: translateY(4px); }
           to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade-in {
-          animation: fadeIn 0.4s ease-out forwards;
+          animation: fadeIn 0.35s ease-out forwards;
         }
       `}</style>
 
-      {/* Main Card Container */}
-      <div className="w-full max-w-[360px] sm:max-w-[380px] h-[85vh] max-h-[620px] min-h-[500px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden bg-[#fbf9f5] text-[#2c2c2c] p-6 animate-fade-in">
+      {/* Main Card Container (Exact dimensions & proportions of Huminga / Dumaloy / Tumindig / Go Deeper) */}
+      <div className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c] p-6 animate-fade-in">
         
         {/* Header Section (Exact PDF text) */}
-        <div className="text-center space-y-1.5 pt-1">
+        <div className="text-center space-y-1 pt-1 z-10">
           <h1 className="font-['Poppins'] text-[24px] font-bold tracking-tight text-[#2c2c2c]">
             Hingang Malalim
           </h1>
-          <p className="font-['Inter'] text-[13px] italic text-[#545454] leading-relaxed">
+          <p className="font-['Inter'] text-[13px] italic text-[#545454] leading-snug">
             Pwede kang matulala, manahimik at mapag isa.
           </p>
         </div>
 
-        {/* Text Area (Unli length, maluwag na spacing) */}
-        <div className="flex-1 flex flex-col my-3 relative">
+        {/* Text Area Container (Unlimited length, soft paper borders) */}
+        <div className="flex-1 flex flex-col my-3 relative z-10">
           <textarea
             value={text}
             onChange={handleTextChange}
@@ -80,18 +80,18 @@ export default function WritingSpacePage() {
           />
         </div>
 
-        {/* Mid-Footer Guidance (Spaced out for breathing room) */}
-        <div className="text-center space-y-0.5 py-1">
+        {/* Mid-Footer Guidance (Exact PDF text, balanced font hierarchy) */}
+        <div className="text-center space-y-0.5 py-1 z-10">
           <p className="font-['Poppins'] text-[14px] font-bold text-[#2c2c2c]">
             Dahan dahan.
           </p>
-          <p className="font-['Inter'] text-[12px] italic text-[#6e685f]">
+          <p className="font-['Inter'] text-[12px] italic text-[#545454]">
             At your own pace and time.
           </p>
         </div>
 
-        {/* Actions: Copy Text & Clear & Leave */}
-        <div className="flex justify-between items-center py-2.5 border-t border-b border-[#e8e4db] font-['Inter'] text-[12px] my-2">
+        {/* Calm Action Bar: Balanced colors matching Check-in design */}
+        <div className="flex justify-between items-center py-2 border-t border-b border-[#e8e4db] font-['Inter'] text-[12px] my-1 z-10">
           <button
             type="button"
             onClick={handleCopy}
@@ -106,14 +106,14 @@ export default function WritingSpacePage() {
           <button
             type="button"
             onClick={handleClearAndLeave}
-            className="font-medium text-[#b0382b] hover:opacity-80 transition-opacity cursor-pointer"
+            className="font-medium text-[#545454] hover:text-[#b0382b] transition-colors cursor-pointer"
           >
             Clear & leave
           </button>
         </div>
 
-        {/* Microfooter */}
-        <div className="pt-0.5 text-center space-y-0.5 font-['Inter'] text-[11px] text-[#8e8880]">
+        {/* Microfooter (Matching Check-in and Go Deeper footer) */}
+        <div className="pt-1 text-center space-y-0.5 font-['Inter'] text-[11px] text-[#8e8880] z-10">
           <p>© 2026 Light Works | Dom Sagaran</p>
           <a
             href={SEASON_1_URL}
@@ -121,7 +121,7 @@ export default function WritingSpacePage() {
             rel="noopener noreferrer"
             className="underline hover:text-[#b0382b] transition-colors inline-block"
           >
-            {SUBSTACK_DOMAIN}
+            {DOMAIN_NAME}
           </a>
         </div>
 
