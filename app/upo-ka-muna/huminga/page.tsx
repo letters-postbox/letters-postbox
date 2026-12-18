@@ -76,17 +76,12 @@ export default function WritingSpacePage() {
           />
         </div>
 
-        {/* Action Bar (Both buttons now hover to accent red) */}
+        {/* Action Bar (Identical colors, hover states, & clickability) */}
         <div className="flex justify-between items-center py-2.5 border-t border-b border-[#e8e4db] font-['Inter'] text-[12px] mb-3 z-10">
           <button
             type="button"
             onClick={handleCopy}
-            disabled={!text}
-            className={`font-medium transition-colors ${
-              text
-                ? "text-[#545454] hover:text-[#b0382b] cursor-pointer"
-                : "text-[#c5c1b6] cursor-not-allowed"
-            }`}
+            className="font-medium text-[#545454] hover:text-[#b0382b] transition-colors cursor-pointer"
           >
             {copied ? "Nakopya na!" : "Copy text"}
           </button>
