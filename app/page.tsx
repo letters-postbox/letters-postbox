@@ -100,11 +100,9 @@ export default function PostboxPage() {
 
   useEffect(() => {
     let isMounted = true;
-
     async function loadEntries() {
       const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
       if (url && key) {
         const cleanUrl = url.replace(/\/$/, "");
         try {
@@ -286,7 +284,7 @@ export default function PostboxPage() {
               Received.
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              Close the tab and gently return to your day.
+              Close the tab and return to your day whenever you're ready.
             </p>
           </div>
         ) : isViewingFeed ? (
@@ -295,7 +293,7 @@ export default function PostboxPage() {
               Our small shifts
             </h1>
             <p className="font-sans text-xs text-[#a39c93] tracking-wider uppercase font-medium pt-1">
-              {entries.length} {entries.length === 1 ? "small shift shared" : "small shifts shared"}
+              Shared reflections
             </p>
           </div>
         ) : !activeRealm ? (
@@ -325,7 +323,6 @@ export default function PostboxPage() {
             className="animate-soft-fade flex flex-col items-center gap-6 py-6 w-full max-w-xs mx-auto text-center"
           >
             <div className="border-t border-[#e8e6e1]/60 w-full" />
-
             <div className="py-2">
               <button
                 type="button"
@@ -336,7 +333,6 @@ export default function PostboxPage() {
                 <span>{"→"}</span>
               </button>
             </div>
-
             <div className="border-t border-[#e8e6e1]/60 w-full" />
           </div>
         ) : !isSubmitted && !isViewingFeed ? (
@@ -348,7 +344,6 @@ export default function PostboxPage() {
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
               >
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
-
                 <div className="flex flex-col gap-5 md:gap-6 font-sans text-lg md:text-xl py-1">
                   {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                     <button
@@ -361,17 +356,15 @@ export default function PostboxPage() {
                     </button>
                   ))}
                 </div>
-
                 <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
                     onClick={() => setIsViewingFeed(true)}
                     className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
-                    More small shifts ({entries.length})..
+                    View our small shifts →
                   </button>
                 </div>
-
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : step === "reflect" ? (
@@ -396,13 +389,12 @@ export default function PostboxPage() {
 
                 {currentVignette && (
                   <div
-                    key={`${activeRealm}-${activeThreshold}`}
+                    key={`activeRealm-${activeThreshold}`}
                     className="animate-soft-fade space-y-6 py-6 min-h-[160px] flex flex-col justify-center items-center w-full"
                   >
                     <p className="font-serif text-lg md:text-xl italic text-[#545454] leading-relaxed max-w-sm mx-auto">
                       {"“"}{currentVignette.couplet}{"”"}
                     </p>
-
                     <div className="pt-3">
                       <button
                         type="button"
@@ -440,15 +432,14 @@ export default function PostboxPage() {
                       maxLength={MAX_CHARS}
                       className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                     />
-
                     <div className="text-right text-[11px] font-sans text-[#a39c93] tracking-wide pr-1">
                       {MAX_CHARS - note.length} characters left
                     </div>
                   </div>
 
-                  {/* Somatic Grounding Micro-Footer with relaxed breathing space */}
+                  {/* Somatic Grounding Micro-Footer */}
                   <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-2 pb-1">
-                    Dahan-dahan. At your own pace and time.
+                    Dahan-dahan, at your own pace and time.
                   </p>
 
                   <div className="flex flex-col items-center gap-4 w-full">
@@ -463,7 +454,6 @@ export default function PostboxPage() {
                     >
                       Drop to Postbox
                     </button>
-
                     <button
                       type="button"
                       onClick={() => setStep("reflect")}
@@ -500,7 +490,6 @@ export default function PostboxPage() {
                           <span>•</span>
                           <span className="capitalize">{item.threshold}</span>
                         </div>
-
                         {isAdmin && (
                           <button
                             type="button"
@@ -512,7 +501,6 @@ export default function PostboxPage() {
                           </button>
                         )}
                       </div>
-
                       <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed pt-0.5">
                         {"“"}{item.text}{"”"}
                       </p>
