@@ -338,7 +338,7 @@ export default function PostboxPage() {
         ) : !isSubmitted && !isViewingFeed ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Categories + Direct Feed Link */
+              /* Step 1: Categories + Direct Feed Link (No numbers/counters) */
               <div
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
