@@ -24,51 +24,51 @@ const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
     huminga: {
       vignetteTitle: "Resignation_FINAL.docx",
       couplet: "Kumakapit sa nakasanayan, takot sa sariling kalayaan.",
-      question: "What small weight did you set down today?",
+      question: "What small weight did you set down at work today?",
     },
     dumaloy: {
       vignetteTitle: "3 AM Jobstreet Panic",
       couplet: "’Di mapakali sa gitna ng gabi—pagod sa ’di pa naman nangyayari.",
-      question: "What small, imperfect step did you take today?",
+      question: "What small, imperfect step did you take at work today?",
     },
     tumindig: {
       vignetteTitle: "Tocino Patiently Waits",
       couplet: "Trabaho’y ayaw bitawan, sarili’y pinagkakaitan.",
-      question: "What quiet boundary did you hold today?",
+      question: "What quiet boundary did you hold at work today?",
     },
   },
   family: {
     huminga: {
       vignetteTitle: "Clean As You Go",
       couplet: "Sinasalo bawat gulo, ginhawa’y ’di mabuo.",
-      question: "What small weight did you set down today?",
+      question: "What small weight did you set down at home today?",
     },
     dumaloy: {
       vignetteTitle: "Barbara was here '06",
       couplet: "Pilit kinukuskos ang mantsa, hanap ay sariling halaga.",
-      question: "What small, imperfect step did you take today?",
+      question: "What small, imperfect step did you take at home today?",
     },
     tumindig: {
       vignetteTitle: "Check. Check. Check.",
       couplet: "Inaako ang kaayusan—sarili’y nakakalimutan.",
-      question: "What quiet boundary did you hold today?",
+      question: "What quiet boundary did you hold at home today?",
     },
   },
   relationships: {
     huminga: {
       vignetteTitle: "Polka Dots",
       couplet: "Sarili’y pinagkakasya—ayon sa hugis ng iba.",
-      question: "What small weight did you set down today?",
+      question: "What small weight did you set down in your relationships today?",
     },
     dumaloy: {
       vignetteTitle: "Extra Ordinary",
       couplet: "Nagpapakitang-tao, takot maging totoo.",
-      question: "What small, imperfect step did you take today?",
+      question: "What small, imperfect step did you take in your relationships today?",
     },
     tumindig: {
       vignetteTitle: "Stranger On My Shoulder",
       couplet: "Pinapasan ang bigat—’wag lang gumuho lahat.",
-      question: "What quiet boundary did you hold today?",
+      question: "What quiet boundary did you hold in your relationships today?",
     },
   },
 };
@@ -338,7 +338,7 @@ export default function PostboxPage() {
         ) : !isSubmitted && !isViewingFeed ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Categories + Direct Feed Link (No numbers/counters) */
+              /* Step 1: Categories + Direct Feed Link */
               <div
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
