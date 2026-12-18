@@ -4,13 +4,13 @@
 import React, { useState, useEffect } from "react";
 
 const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
-const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
+const SUBSTACK_DOMAIN = "[suspicious link removed]";
 
 export default function WritingSpacePage() {
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Auto-load private text mula sa device ng user
+  // Auto-load mula sa device ng user
   useEffect(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("writing_space_text");
@@ -27,18 +27,21 @@ export default function WritingSpacePage() {
     }
   };
 
-  const handleClear = () => {
-    setText("");
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("writing_space_text");
-    }
-  };
-
+  // Copy text to clipboard
   const handleCopy = () => {
     if (!text) return;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  // Clear text & return to Substack (Clear and Leave)
+  const handleClearAndLeave = () => {
+    setText("");
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("writing_space_text");
+    }
+    window.location.href = SEASON_1_URL;
   };
 
   return (
@@ -54,10 +57,10 @@ export default function WritingSpacePage() {
         }
       `}</style>
 
-      {/* Main Sanctuary Card Container */}
-      <div className="w-full max-w-[360px] sm:max-w-[380px] h-[82vh] max-h-[600px] min-h-[500px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden bg-[#fbf9f5] text-[#2c2c2c] p-6 sm:p-7 animate-fade-in">
+      {/* Main Card Container */}
+      <div className="w-full max-w-[360px] sm:max-w-[380px] h-[82vh] max-h-[600px] min-h-[490px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden bg-[#fbf9f5] text-[#2c2c2c] p-6 sm:p-7 animate-fade-in">
         
-        {/* Header Section (Exact text from PDF source) */}
+        {/* Header Section (Exact PDF text) */}
         <div className="text-center space-y-2 pt-2">
           <h1 className="font-['Poppins'] text-[26px] font-bold tracking-tight text-[#2c2c2c]">
             Hingang Malalim
@@ -67,7 +70,7 @@ export default function WritingSpacePage() {
           </p>
         </div>
 
-        {/* Text Area (Exact placeholder "Type here...", unli length) */}
+        {/* Text Area (Exact "Type here..." placeholder, unli length) */}
         <div className="flex-1 flex flex-col my-4 relative">
           <textarea
             value={text}
@@ -77,7 +80,7 @@ export default function WritingSpacePage() {
           />
         </div>
 
-        {/* Mid-Footer Guidance (Exact text from PDF source) */}
+        {/* Mid-Footer Guidance (Exact PDF text) */}
         <div className="text-center space-y-0.5 py-1">
           <p className="font-['Poppins'] text-[15px] font-bold text-[#2c2c2c]">
             Dahan dahan.
@@ -87,70 +90,39 @@ export default function WritingSpacePage() {
           </p>
         </div>
 
-        {/* Action Controls: Word count, Copy, Clear */}
-        <div className="flex justify-between items-center py-2.5 border-t border-b border-[#e8e4db] font-['Inter'] text-[12px] my-2">
-          <span className="text-[#8e8880]">
-            {text.trim().length > 0
-              ? `${text.trim().split(/\s+/).filter(Boolean).length} salita`
-              : "Tahimik na sulat"}
-          </span>
+        {/* Clear Actions: Copy Text & Clear and Leave */}
+        <div className="flex justify-between items-center py-3 border-t border-b border-[#e8e4db] font-['Inter'] text-[12.5px] my-2">
+          <button
+            type="button"
+            onClick={handleCopy}
+            disabled={!text}
+            className={`font-medium transition-colors cursor-pointer ${
+              text ? "text-[#545454] hover:text-[#2c2c2c]" : "text-[#c5c1b6] cursor-not-allowed"
+            }`}
+          >
+            {copied ? "Nakopya na!" : "Copy text"}
+          </button>
 
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={handleCopy}
-              disabled={!text}
-              className={`font-medium transition-colors cursor-pointer ${
-                text ? "text-[#545454] hover:text-[#2c2c2c]" : "text-[#c5c1b6] cursor-not-allowed"
-              }`}
-            >
-              {copied ? "Nakopya na!" : "Kopyahin"}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleClear}
-              disabled={!text}
-              className={`font-medium transition-colors cursor-pointer ${
-                text ? "text-[#b0382b] hover:opacity-80" : "text-[#c5c1b6] cursor-not-allowed"
-              }`}
-            >
-              Bura (Clear)
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleClearAndLeave}
+            className="font-medium text-[#b0382b] hover:opacity-80 transition-opacity cursor-pointer"
+          >
+            Clear & leave
+          </button>
         </div>
 
-        {/* Microfooter (Exact text from PDF source) */}
-        <div className="pt-1 text-center space-y-1.5 font-['Inter'] text-[11px] text-[#8e8880]">
-          <div className="flex justify-center items-center gap-3 font-['Poppins'] text-[12.5px] font-semibold">
-            <a
-              href="/go-deeper"
-              className="text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity"
-            >
-              GO DEEPER
-            </a>
-            <span className="text-[#dcd9d0]">•</span>
-            <a
-              href={SEASON_1_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity"
-            >
-              SEASON 1
-            </a>
-          </div>
-
-          <div className="space-y-0.5">
-            <p>© 2026 Light Works | Dom Sagaran</p>
-            <a
-              href={SEASON_1_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-[#b0382b] transition-colors"
-            >
-              {SUBSTACK_DOMAIN}
-            </a>
-          </div>
+        {/* Microfooter (Exact PDF text) */}
+        <div className="pt-1 text-center space-y-0.5 font-['Inter'] text-[11px] text-[#8e8880]">
+          <p>© 2026 Light Works | Dom Sagaran</p>
+          <a
+            href={SEASON_1_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-[#b0382b] transition-colors inline-block"
+          >
+            {SUBSTACK_DOMAIN}
+          </a>
         </div>
 
       </div>
