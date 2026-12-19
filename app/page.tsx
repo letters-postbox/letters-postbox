@@ -34,7 +34,7 @@ const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
 
 const REALM_LABELS: Record<Realm, string> = {
   corporate: "Work",
-  family: "Family",
+  family: "Home",
   relationships: "Relationships",
 };
 
