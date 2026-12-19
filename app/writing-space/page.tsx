@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 
-const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 const SUBSTACK_URL = "https://writeletterspostbox.substack.com/";
 
 export default function WritingSpacePage() {
@@ -49,7 +48,7 @@ export default function WritingSpacePage() {
         }
       `}</style>
 
-      {/* 1. Permanent Brand Header */}
+      {/* 1. Permanent Brand Header (Red Top Link Included) */}
       <header className="max-w-md mx-auto w-full text-center space-y-4 pt-2">
         <div className="pb-1">
           <a
@@ -135,21 +134,11 @@ export default function WritingSpacePage() {
         </div>
       </div>
 
-      {/* 3. Micro-Footer Area */}
-      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full space-y-2">
+      {/* 3. Micro-Footer Area (Pure Copyright) */}
+      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
         <p className="font-sans text-[10px] tracking-widest text-[#a39c93] uppercase font-medium">
           {"© 2026 Light Up"}
         </p>
-        <div>
-          <a
-            href={SUBSTACK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[11px] text-[#a39c93] hover:text-[#b0382b] underline transition-colors inline-block"
-          >
-            {SUBSTACK_DOMAIN}
-          </a>
-        </div>
       </footer>
     </main>
   );
