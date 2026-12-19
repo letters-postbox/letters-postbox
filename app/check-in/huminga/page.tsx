@@ -1,273 +1,245 @@
-/* eslint-disable */
 "use client";
 
 import React, { useState } from "react";
 
-// Path sa GitHub public/ folder para sa Huminga cover
-const COVER_IMAGE_PATH = "/1.jpg"; 
-const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+type Threshold = "huminga" | "dumaloy" | "tumindig";
+
+interface WritingSpacePrompt {
+  id: Threshold;
+  title: string;
+  subtitle: string;
+  couplet: string;
+  question: string;
+  canvaLink?: string;
+}
+
 const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
+const SUBSTACK_URL = "https://writeletterspostbox.substack.com/";
 
-interface TimeOption {
-  time: string;
-  label: string;
-  targetIndex: number;
-}
+const PROMPTS: Record<Threshold, WritingSpacePrompt> = {
+  huminga: {
+    id: "huminga",
+    title: "Huminga",
+    subtitle: "Setting down a weight",
+    couplet: "Pigil ba ang hininga mo sa gusto mong maitawid?",
+    question: "Ano ang tunay na kailangan mong ilapag o bitawan ngayong araw?",
+    canvaLink: "https://canva.link/narqziuwufaimzd",
+  },
+  dumaloy: {
+    id: "dumaloy",
+    title: "Dumaloy",
+    subtitle: "Taking an imperfect step",
+    couplet: "Malaya bang gumagalaw ang katawan mo sa pilit mong binubuo?",
+    question: "Anong maliit at hindi perpektong hakbang ang pwede mong gawin ngayon?",
+    canvaLink: "https://canva.link/ab2id8tdp0phpf3",
+  },
+  tumindig: {
+    id: "tumindig",
+    title: "Tumindig",
+    subtitle: "Holding a quiet boundary",
+    couplet: "Saan mas napupunta ang lakas mo: sa pagtayo mo, o sa pag-alalay sa iba?",
+    question: "Saan mo kailangang maglagay ng tahimik na hangganan para sa iyong sarili?",
+    canvaLink: "https://canva.link/z8ag9rwl7zg4rr3",
+  },
+};
 
-const TIME_OPTIONS: TimeOption[] = [
-  { time: "5 MINS", label: "May higpit.", targetIndex: 2 },
-  { time: "15 MINS", label: "Nangangawit na panga.", targetIndex: 5 },
-  { time: "30 MINS", label: "Ang pagbitaw.", targetIndex: 8 },
-];
+export default function HumingaCheckInPage() {
+  const [activeThreshold, setActiveThreshold] = useState<Threshold>("huminga");
+  const [entryText, setEntryText] = useState("");
+  const [isSavedLocally, setIsSavedLocally] = useState(false);
 
-interface SlideData {
-  type: "cover" | "time" | "prompt" | "footer";
-  count?: string;
-  title?: string;
-  text?: string;
-  hasVerticalLine?: boolean;
-  isBoldPrompt?: boolean;
-  hasTopDivider?: boolean;
-  hasBottomDivider?: boolean;
-}
+  const currentPrompt = PROMPTS[activeThreshold];
+  const MAX_CHARS = 1000;
 
-const SLIDES: SlideData[] = [
-  { type: "cover" },
-  { type: "time", title: "Choose\nyour own\npace." },
-  { type: "prompt", count: "1 / 9", text: "Carrying weight.\nThe panic of void.", hasTopDivider: true },
-  { type: "prompt", count: "2 / 9", text: "Sino o ano ang\niyong kinakapitan?", hasTopDivider: true },
-  { type: "prompt", count: "3 / 9", text: "Who needs to\nsee you strong?", hasTopDivider: true },
-  { type: "prompt", count: "4 / 9", text: "Bumigay lang ang\npilit mong kinakapitan.", hasVerticalLine: true },
-  { type: "prompt", count: "5 / 9", text: "Breathe now without\nguilt or permission.", hasVerticalLine: true },
-  { type: "prompt", count: "6 / 9", text: "Ngawit panga.\nSikip dibdib.\nBigat balikat.", hasVerticalLine: true },
-  { type: "prompt", count: "7 / 9", text: "Your breath is\nyour first boundary.", hasBottomDivider: true },
-  { type: "prompt", count: "8 / 9", text: "Are boundaries safe\nonly when alone?", hasBottomDivider: true },
-  { type: "prompt", count: "9 / 9", text: "Kailan ka huling\nhuminga nang maluwag?", isBoldPrompt: true, hasBottomDivider: true },
-  { type: "footer" },
-];
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!entryText.trim()) return;
 
-export default function HumingaPage() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [imageError, setImageError] = useState(false);
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.targetTouches && e.targetTouches.length > 0 && e.targetTouches[0]) {
-      setTouchStart(e.targetTouches[0].clientX);
+    if (typeof window !== "undefined") {
+      const savedEntries = JSON.parse(
+        localStorage.getItem("writing_space_entries") || "[]"
+      );
+      savedEntries.unshift({
+        id: Date.now().toString(),
+        threshold: activeThreshold,
+        text: entryText.trim(),
+        date: new Date().toISOString(),
+      });
+      localStorage.setItem("writing_space_entries", JSON.stringify(savedEntries));
     }
+
+    setIsSavedLocally(true);
   };
 
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStart === null) return;
-    if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
-      const touchEnd = e.changedTouches[0].clientX;
-      const diff = touchStart - touchEnd;
-
-      if (diff > 40 && currentIndex < SLIDES.length - 1) {
-        setCurrentIndex((prev) => prev + 1);
-      }
-      if (diff < -40 && currentIndex > 0) {
-        setCurrentIndex((prev) => prev - 1);
-      }
-    }
-    setTouchStart(null);
+  const handleReset = () => {
+    setEntryText("");
+    setIsSavedLocally(false);
   };
-
-  const currentSlide = SLIDES[currentIndex];
 
   return (
-    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-4 select-none font-sans overflow-hidden">
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(4px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes softEntrance {
+          0% {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
-        .animate-fade-in {
-          animation: fadeIn 0.35s ease-out forwards;
+        .animate-soft-fade {
+          animation: softEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
       `}</style>
 
-      <div
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
-      >
-        {/* SLIDE 0: COVER IMAGE WITH AUTOMATIC SAFE FALLBACK */}
-        {currentSlide.type === "cover" ? (
-          <div key="cover" className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in flex flex-col justify-center items-center text-center p-6 bg-[#fbf9f5]">
-            {!imageError ? (
-              <img
-                src={COVER_IMAGE_PATH}
-                alt="Huminga Cover"
-                onError={() => setImageError(true)}
-                className="absolute inset-0 w-full h-full object-cover z-0"
-              />
-            ) : (
-              <div className="z-10 space-y-4 my-auto">
-                <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c]">
-                  Bound by duty.
-                </h1>
-                <p className="font-['Inter'] text-[15px] text-[#545454] leading-relaxed max-w-[260px] mx-auto">
-                  Gasping in newfound freedom.
-                </p>
-              </div>
-            )}
+      {/* 1. Header (Clean - No red top link) */}
+      <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
+        <div className="animate-soft-fade space-y-2 pt-3">
+          <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
+            {"Upo ka muna."}
+          </h1>
+          <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
+            {"Isang tahimik na espasyo para sa iyong sariling pahina."}
+          </p>
+        </div>
+      </header>
+
+      {/* 2. Main Writing Space Area */}
+      <div className="max-w-md mx-auto w-full my-auto py-6">
+        <div className="animate-soft-fade space-y-6">
+          {/* Threshold Tabs */}
+          <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
+            {(Object.keys(PROMPTS) as Threshold[]).map((key) => {
+              const tab = PROMPTS[key];
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveThreshold(tab.id);
+                    setIsSavedLocally(false);
+                  }}
+                  className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none relative pb-1 ${
+                    activeThreshold === tab.id
+                      ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
+                      : "text-[#a39c93] hover:text-[#545454]"
+                  }`}
+                >
+                  {tab.title}
+                </button>
+              );
+            })}
           </div>
-        ) : (
-          <>
-            {currentSlide.type === "prompt" && (
-              <div className="w-full pt-7 px-8 z-10">
-                <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
-                  <span>Huminga</span>
-                  <span>{currentSlide.count}</span>
-                </div>
-              </div>
-            )}
 
-            <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
-              {currentSlide.type === "time" && (
-                <div className="text-center space-y-7 my-auto">
-                  <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
-                    {currentSlide.title}
-                  </h2>
-                  <div className="space-y-5 pt-1">
-                    {TIME_OPTIONS.map((opt) => (
-                      <div key={opt.time} className="space-y-1">
-                        <button
-                          type="button"
-                          onClick={() => setCurrentIndex(opt.targetIndex)}
-                          className="font-['Poppins'] text-[19px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer"
-                        >
-                          {opt.time}
-                        </button>
-                        <p className="font-['Inter'] text-[16px] text-[#4a4a4a] whitespace-pre-line">
-                          {opt.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+          {/* Prompt / Question */}
+          <div className="text-center space-y-2 pt-2">
+            <p className="font-serif text-lg md:text-xl italic text-[#545454] leading-relaxed max-w-sm mx-auto">
+              {"“"}{currentPrompt.couplet}{"”"}
+            </p>
+            <p className="font-sans text-xs md:text-sm text-[#737373] pt-1">
+              {currentPrompt.question}
+            </p>
+          </div>
 
-              {currentSlide.type === "prompt" && (
-                <div className="text-left space-y-3 my-auto">
-                  <div
-                    className={`${
-                      currentSlide.hasTopDivider
-                        ? "border-t border-[#dcd9d0] pt-4"
-                        : currentSlide.hasVerticalLine
-                        ? "border-l border-[#dcd9d0] pl-5 py-1"
-                        : currentSlide.hasBottomDivider
-                        ? "border-b border-[#dcd9d0] pb-4"
-                        : ""
-                    }`}
-                  >
-                    <p
-                      className={`font-['Poppins'] text-[24px] sm:text-[25px] leading-[1.4] text-[#2c2c2c] whitespace-pre-line ${
-                        currentSlide.isBoldPrompt ? "font-bold" : "font-normal"
-                      }`}
-                    >
-                      {currentSlide.text}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {currentSlide.type === "footer" && (
-                <div className="text-center space-y-9 my-auto">
-                  <div>
-                    <a
-                      href="/go-deeper"
-                      className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
-                    >
-                      GO DEEPER
-                    </a>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="font-['Poppins'] text-[18px] font-normal text-[#545454]">
-                      Back to
-                    </p>
-                    <a
-                      href={SEASON_1_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-['Poppins'] text-[21px] font-bold text-[#b0382b] underline decoration-[#b0382b] underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer inline-block"
-                    >
-                      SEASON 1
-                    </a>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {currentSlide.type === "prompt" && (
-              <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
-                <div>
-                  <p>© 2026 Light Works | Dom Sagaran</p>
+          {/* Form or Confirmation */}
+          {isSavedLocally ? (
+            <div className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-6 md:p-8 space-y-4 text-center shadow-sm animate-soft-fade">
+              <h2 className="font-serif text-xl text-[#545454]">
+                {"Naitabi na sa iyong pahina."}
+              </h2>
+              <p className="font-sans text-xs text-[#737373] leading-relaxed">
+                {
+                  "Naka-save ito nang ligtas sa iyong browser. Pwede kang magpatuloy o mag-hininga muna."
+                }
+              </p>
+              <div className="pt-2 flex flex-col items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="px-6 py-2.5 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 cursor-pointer shadow-sm"
+                >
+                  {"Mag-iwan pa ng linya"}
+                </button>
+                {currentPrompt.canvaLink && (
                   <a
-                    href={SEASON_1_URL}
+                    href={currentPrompt.canvaLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
+                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] underline underline-offset-4 transition-colors"
                   >
-                    {SUBSTACK_DOMAIN}
+                    {"Open Canva Writing Template →"}
                   </a>
+                )}
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSave} className="space-y-5 pt-1 flex flex-col items-center">
+              <div className="space-y-1.5 w-full">
+                <textarea
+                  value={entryText}
+                  onChange={(e) => setEntryText(e.target.value)}
+                  placeholder="Isulat dito ang iyong hininga..."
+                  rows={6}
+                  maxLength={MAX_CHARS}
+                  className="w-full bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
+                />
+                <div className="text-right text-[11px] font-sans text-[#a39c93] tracking-wide pr-1">
+                  {MAX_CHARS - entryText.length} {"characters left"}
                 </div>
               </div>
-            )}
-          </>
-        )}
 
-        <div
-          className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
-            currentSlide.type === "cover" && !imageError
-              ? "bg-black/60 border-white/20 text-white/80 absolute bottom-0 left-0 right-0"
-              : "bg-[#f2efe9]/60 border-[#e8e4db] text-[#8e8880]"
-          }`}
-        >
-          <button
-            type="button"
-            disabled={currentIndex === 0}
-            onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-            className={`transition-colors ${
-              currentIndex === 0
-                ? "opacity-20 cursor-not-allowed"
-                : "hover:text-[#2c2c2c] cursor-pointer"
-            }`}
-          >
-            ← Prev
-          </button>
+              {/* Somatic Grounding Micro-Footer */}
+              <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-1 pb-1">
+                {"Dahan-dahan. At your own pace and time."}
+              </p>
 
-          <div className="flex gap-1.5">
-            {SLIDES.map((_, idx) => (
-              <div
-                key={idx}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIndex
-                    ? "w-4 bg-[#b0382b]"
-                    : currentSlide.type === "cover" && !imageError
-                    ? "w-1.5 bg-white/40"
-                    : "w-1.5 bg-[#dcd9d0]"
-                }`}
-              />
-            ))}
-          </div>
+              <div className="flex flex-col items-center gap-3 w-full">
+                <button
+                  type="submit"
+                  disabled={!entryText.trim()}
+                  className={`px-8 py-3 rounded-full font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none ${
+                    entryText.trim()
+                      ? "bg-[#b0382b] text-white hover:bg-[#962e23] cursor-pointer shadow-sm"
+                      : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
+                  }`}
+                >
+                  {"Itabi sa aking pahina"}
+                </button>
 
-          <button
-            type="button"
-            disabled={currentIndex === SLIDES.length - 1}
-            onClick={() => setCurrentIndex((prev) => Math.min(SLIDES.length - 1, prev + 1))}
-            className={`transition-colors ${
-              currentIndex === SLIDES.length - 1
-                ? "opacity-20 cursor-not-allowed"
-                : "hover:text-[#2c2c2c] cursor-pointer"
-            }`}
-          >
-            Next →
-          </button>
+                {currentPrompt.canvaLink && (
+                  <a
+                    href={currentPrompt.canvaLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-sans text-[11px] text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 pt-1"
+                  >
+                    {"o buksan ang Canva template →"}
+                  </a>
+                )}
+              </div>
+            </form>
+          )}
         </div>
       </div>
+
+      {/* 3. Micro-Footer Area (Copyright + Substack Link) */}
+      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full space-y-2">
+        <p className="font-sans text-[10px] tracking-widest text-[#a39c93] uppercase font-medium">
+          {"© 2026 Light Up"}
+        </p>
+        <div>
+          <a
+            href={SUBSTACK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-[11px] text-[#a39c93] hover:text-[#b0382b] underline transition-colors inline-block"
+          >
+            {SUBSTACK_DOMAIN}
+          </a>
+        </div>
+      </footer>
     </main>
   );
 }
