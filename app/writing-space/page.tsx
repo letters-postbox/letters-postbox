@@ -89,8 +89,9 @@ export default function WritingSpacePage() {
             {"Dahan-dahan. At your own pace and time."}
           </p>
 
-          {/* Action Options Footer Bar (Copy on LEFT | Clear & Leave on RIGHT) */}
+          {/* Action Options Footer Bar (LEFT: Copy | RIGHT: Clear & Leave) */}
           <div className="flex items-center justify-between pt-2 font-sans text-xs px-1">
+            {/* Left Action: Copy */}
             <button
               type="button"
               onClick={handleCopy}
@@ -106,6 +107,7 @@ export default function WritingSpacePage() {
               {copied ? "Copied!" : "Copy"}
             </button>
 
+            {/* Right Action Group: Clear & Leave */}
             <div className="flex items-center gap-4">
               <button
                 type="button"
@@ -125,7 +127,7 @@ export default function WritingSpacePage() {
               <button
                 type="button"
                 onClick={handleLeave}
-                className="text-[#a39c93] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer touch-manipulation font-medium"
+                className="text-[#545454] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer touch-manipulation font-medium"
               >
                 {"Leave"}
               </button>
