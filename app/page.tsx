@@ -359,7 +359,7 @@ export default function PostboxPage() {
                       placeholder="Write here..."
                       rows={5}
                       maxLength={MAX_CHARS}
-                      className="w-full bg-white border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
+                      className="w-full bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                     />
                     <div className="text-right text-[11px] font-sans text-[#a39c93] tracking-wide pr-1">
                       {MAX_CHARS - note.length} characters left
@@ -401,7 +401,7 @@ export default function PostboxPage() {
           <div className="animate-soft-fade space-y-8 py-2">
             <div className="space-y-5">
               {entries.length === 0 ? (
-                <div className="bg-white/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
+                <div className="bg-[#ffffff]/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
                   <p className="font-sans text-xs text-[#a39c93] italic">
                     Tahimik pa ang espasyo. Ang iyong linya ang unang naitala.
                   </p>
@@ -411,7 +411,7 @@ export default function PostboxPage() {
                   {entries.slice(0, visibleCount).map((item) => (
                     <div
                       key={item.id}
-                      className="bg-white border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-left shadow-sm transition-all relative"
+                      className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-left shadow-sm transition-all relative"
                     >
                       <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
                         <div className="flex items-center gap-2">
