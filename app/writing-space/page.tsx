@@ -97,18 +97,18 @@ export default function WritingSpacePage() {
                 copied
                   ? "text-[#b0382b]"
                   : text.trim()
-                  ? "text-[#545454] hover:text-[#b0382b]"
+                  ? "text-[#a39c93] hover:text-[#b0382b]"
                   : "text-[#dcd9d0] cursor-not-allowed"
               }`}
             >
               {copied ? "Copied!" : "Copy"}
             </button>
 
-            {/* Right Action: Clear & Leave (As One) */}
+            {/* Right Action: Clear & Leave */}
             <button
               type="button"
               onClick={handleClearAndLeave}
-              className="text-[#545454] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer touch-manipulation font-medium"
+              className="text-[#a39c93] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer touch-manipulation font-medium"
             >
               {"Clear & Leave"}
             </button>
