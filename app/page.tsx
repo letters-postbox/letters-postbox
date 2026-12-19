@@ -16,19 +16,19 @@ interface PostboxEntry {
 
 const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
   corporate: {
-    huminga: "What small weight did you set down at work today?",
-    dumaloy: "What small, imperfect step did you take at work today?",
-    tumindig: "What quiet boundary did you hold at work today?",
+    huminga: "What work task or problem did you realize wasn't your job to fix today?",
+    dumaloy: "What did you finish at work today without overthinking it?",
+    tumindig: "Where did you say 'no' at work today to protect your time?",
   },
   family: {
-    huminga: "What small weight did you set down at home today?",
-    dumaloy: "What small, imperfect step did you take at home today?",
-    tumindig: "What quiet boundary did you hold at home today?",
+    huminga: "What household problem or family issue did you choose not to carry today?",
+    dumaloy: "What did you do at home today without worrying if it was done perfectly?",
+    tumindig: "How did you protect your personal time at home today?",
   },
   relationships: {
-    huminga: "What small weight did you set down in your relationships today?",
-    dumaloy: "What small, imperfect step did you take in your relationships today?",
-    tumindig: "What quiet boundary did you hold in your relationships today?",
+    huminga: "Whose mood or expectations did you stop worrying about today?",
+    dumaloy: "When were you able to just be yourself with someone today?",
+    tumindig: "Where did you set a clear limit with someone today?",
   },
 };
 
