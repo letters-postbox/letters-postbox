@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 
 type Realm = "corporate" | "family" | "relationships";
 type Threshold = "huminga" | "dumaloy" | "tumindig";
+type FeedFilter = "all" | Realm;
 
 interface PostboxEntry {
   id: string;
@@ -49,6 +50,7 @@ export default function PostboxPage() {
   const [note, setNote] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isViewingFeed, setIsViewingFeed] = useState(false);
+  const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [visibleCount, setVisibleCount] = useState(3);
   const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -169,6 +171,7 @@ export default function PostboxPage() {
     setIsViewingFeed(false);
     setActiveRealm(null);
     setActiveThreshold("huminga");
+    setFeedFilter("all");
     setVisibleCount(3);
   };
 
@@ -197,6 +200,11 @@ export default function PostboxPage() {
       }
     }
   };
+
+  const filteredEntries =
+    feedFilter === "all"
+      ? entries
+      : entries.filter((item) => item.realm === feedFilter);
 
   const currentQuestion = activeRealm
     ? PROMPT_MATRIX[activeRealm][activeThreshold]
@@ -247,9 +255,6 @@ export default function PostboxPage() {
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {"Our small shifts"}
             </h1>
-            <p className="font-sans text-xs text-[#a39c93] tracking-wider uppercase font-medium pt-1">
-              {"Shared reflections"}
-            </p>
           </div>
         ) : !activeRealm ? (
           <div key="home-header" className="animate-soft-fade space-y-2 pt-3">
@@ -281,7 +286,10 @@ export default function PostboxPage() {
             <div className="py-2">
               <button
                 type="button"
-                onClick={() => setIsViewingFeed(true)}
+                onClick={() => {
+                  setIsViewingFeed(true);
+                  setVisibleCount(3);
+                }}
                 className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-2"
               >
                 <span>{"View our small shifts"}</span>
@@ -314,7 +322,10 @@ export default function PostboxPage() {
                 <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
-                    onClick={() => setIsViewingFeed(true)}
+                    onClick={() => {
+                      setIsViewingFeed(true);
+                      setVisibleCount(3);
+                    }}
                     className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
                     {"View our small shifts →"}
@@ -398,9 +409,44 @@ export default function PostboxPage() {
           </div>
         ) : (
           /* Collective Feed View */
-          <div className="animate-soft-fade space-y-8 py-2">
+          <div className="animate-soft-fade space-y-6 py-2">
+            {/* Category Filter Tabs */}
+            <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase border-b border-[#e8e6e1]/50 pb-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setFeedFilter("all");
+                  setVisibleCount(3);
+                }}
+                className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
+                  feedFilter === "all"
+                    ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
+                    : "text-[#a39c93] hover:text-[#545454]"
+                }`}
+              >
+                {"All"}
+              </button>
+              {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+                <button
+                  key={realm}
+                  type="button"
+                  onClick={() => {
+                    setFeedFilter(realm);
+                    setVisibleCount(3);
+                  }}
+                  className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
+                    feedFilter === realm
+                      ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
+                      : "text-[#a39c93] hover:text-[#545454]"
+                  }`}
+                >
+                  {REALM_LABELS[realm]}
+                </button>
+              ))}
+            </div>
+
             <div className="space-y-5">
-              {entries.length === 0 ? (
+              {filteredEntries.length === 0 ? (
                 <div className="bg-[#ffffff]/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
                   <p className="font-sans text-xs text-[#a39c93] italic">
                     {"Tahimik pa ang espasyo. Ang iyong linya ang unang naitala."}
@@ -408,7 +454,7 @@ export default function PostboxPage() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {entries.slice(0, visibleCount).map((item) => (
+                  {filteredEntries.slice(0, visibleCount).map((item) => (
                     <div
                       key={item.id}
                       className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-left shadow-sm transition-all relative"
@@ -438,7 +484,7 @@ export default function PostboxPage() {
                 </div>
               )}
 
-              {visibleCount < entries.length && (
+              {visibleCount < filteredEntries.length && (
                 <div className="text-center pt-2">
                   <button
                     type="button"
@@ -456,7 +502,7 @@ export default function PostboxPage() {
 
       {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
-        {(isSubmitted || isViewingFeed || activeRealm) && (
+        {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
             <button
               type="button"
