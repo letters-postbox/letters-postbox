@@ -1,10 +1,15 @@
 /* eslint-disable */
+
 "use client";
 
 import React, { useState } from "react";
 
-const COVER_IMAGE_PATH = "/tumindig-cover.jpg";
-const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+// Path sa GitHub public/ folder para sa Tumindig cover
+const COVER_IMAGE_PATH = "/3.jpg";
+
+const SEASON_1_URL =
+  "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+
 const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 
 interface TimeOption {
@@ -14,8 +19,8 @@ interface TimeOption {
 }
 
 const TIME_OPTIONS: TimeOption[] = [
-  { time: "5 MINS", label: "May lalim.", targetIndex: 2 },
-  { time: "15 MINS", label: "Matatag na\npagkaka-tayo.", targetIndex: 5 },
+  { time: "5 MINS", label: "Para sa iba.", targetIndex: 2 },
+  { time: "15 MINS", label: "Tuwid na likod.", targetIndex: 5 },
   { time: "30 MINS", label: "Ang pag-ugat.", targetIndex: 8 },
 ];
 
@@ -33,15 +38,61 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   { type: "cover" },
   { type: "time", title: "Choose\nyour own\npace." },
-  { type: "prompt", count: "1 / 9", text: "Showing up,\nwhile building\nyourself\nquietly.", hasTopDivider: true },
-  { type: "prompt", count: "2 / 9", text: "Para sa iba?\nPara sa iyo?", hasTopDivider: true },
-  { type: "prompt", count: "3 / 9", text: "For others or\nyour own\npeace?", hasTopDivider: true },
-  { type: "prompt", count: "4 / 9", text: "Tahimik na\npag-ugat,\ntunay na\npundasyon.", hasVerticalLine: true },
-  { type: "prompt", count: "5 / 9", text: "Are you\ngrounded\nfor what\ncomes?", hasVerticalLine: true },
-  { type: "prompt", count: "6 / 9", text: "Tuwid na\nlikod.\n\nMatatag ang\npagkakatayo.", hasVerticalLine: true },
-  { type: "prompt", count: "7 / 9", text: "Slowly\nanchoring\nyourself in\nyour truth.", hasBottomDivider: true },
-  { type: "prompt", count: "8 / 9", text: "What\nremains\nwhen no one\nwatches?", hasBottomDivider: true },
-  { type: "prompt", count: "9 / 9", text: "Kailan ka\nhuling\ntumindig\npara sa'yo?", isBoldPrompt: true, hasBottomDivider: true },
+  {
+    type: "prompt",
+    count: "1 / 9",
+    text: "Showing up, while\nbuilding yourself\nquietly.",
+    hasTopDivider: true,
+  },
+  {
+    type: "prompt",
+    count: "2 / 9",
+    text: "Para sa iba?\nPara sa iyo?",
+    hasTopDivider: true,
+  },
+  {
+    type: "prompt",
+    count: "3 / 9",
+    text: "For others or\nyour own peace?",
+    hasTopDivider: true,
+  },
+  {
+    type: "prompt",
+    count: "4 / 9",
+    text: "Tahimik na\npag-ugat, tunay\nna pundasyon.",
+    hasVerticalLine: true,
+  },
+  {
+    type: "prompt",
+    count: "5 / 9",
+    text: "Are you\ngrounded for\nwhat comes?",
+    hasVerticalLine: true,
+  },
+  {
+    type: "prompt",
+    count: "6 / 9",
+    text: "Tuwid na likod.\nMatatag ang\npagkakatayo.",
+    hasVerticalLine: true,
+  },
+  {
+    type: "prompt",
+    count: "7 / 9",
+    text: "Slowly anchoring\nyourself in\nyour truth.",
+    hasBottomDivider: true,
+  },
+  {
+    type: "prompt",
+    count: "8 / 9",
+    text: "What remains\nwhen no one\nwatches?",
+    hasBottomDivider: true,
+  },
+  {
+    type: "prompt",
+    count: "9 / 9",
+    text: "Kailan ka huling\ntumindig para sa'yo?",
+    isBoldPrompt: true,
+    hasBottomDivider: true,
+  },
   { type: "footer" },
 ];
 
@@ -61,7 +112,6 @@ export default function TumindigPage() {
     if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
       const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
-
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
         setCurrentIndex((prev) => prev + 1);
       }
@@ -87,15 +137,17 @@ export default function TumindigPage() {
         }
       `}</style>
 
-      {/* Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-[350px] h-[80vh] max-h-[580px] min-h-[480px] rounded-2xl shadow-sm border border-[#e5e2d9] flex flex-col justify-between relative overflow-hidden transition-all bg-[#fbf9f5] text-[#2c2c2c]"
       >
-        {/* SLIDE 0: COVER IMAGE */}
+        {/* SLIDE 0: COVER IMAGE WITH AUTOMATIC SAFE FALLBACK */}
         {currentSlide.type === "cover" ? (
-          <div key="cover" className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in flex flex-col justify-center items-center text-center p-6 bg-[#fbf9f5]">
+          <div
+            key="cover"
+            className="relative w-full h-full flex-1 overflow-hidden rounded-2xl animate-fade-in flex flex-col justify-center items-center text-center p-6 bg-[#fbf9f5]"
+          >
             {!imageError ? (
               <img
                 src={COVER_IMAGE_PATH}
@@ -105,18 +157,17 @@ export default function TumindigPage() {
               />
             ) : (
               <div className="z-10 space-y-4 my-auto">
-                <h1 className="font-['Poppins'] text-[28px] font-bold leading-tight text-[#2c2c2c]">
-                  Showing up for everyone else.
+                <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c]">
+                  Showing up quietly.
                 </h1>
                 <p className="font-['Inter'] text-[15px] text-[#545454] leading-relaxed max-w-[260px] mx-auto">
-                  Building yourself quietly.
+                  Anchoring deep beneath the surface.
                 </p>
               </div>
             )}
           </div>
         ) : (
           <>
-            {/* Top Header Microtext */}
             {currentSlide.type === "prompt" && (
               <div className="w-full pt-7 px-8 z-10">
                 <div className="flex justify-between items-center font-['Inter'] text-[12px] text-[#8e8880] tracking-wide">
@@ -126,9 +177,10 @@ export default function TumindigPage() {
               </div>
             )}
 
-            {/* Content Area */}
-            <div key={currentIndex} className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in">
-              {/* PACE SELECTION */}
+            <div
+              key={currentIndex}
+              className="flex-1 flex flex-col justify-center px-8 z-10 py-4 my-auto animate-fade-in"
+            >
               {currentSlide.type === "time" && (
                 <div className="text-center space-y-7 my-auto">
                   <h2 className="font-['Poppins'] text-[27px] font-bold leading-tight text-[#2c2c2c] whitespace-pre-line">
@@ -153,7 +205,6 @@ export default function TumindigPage() {
                 </div>
               )}
 
-              {/* PROMPT SLIDES (1 to 9) */}
               {currentSlide.type === "prompt" && (
                 <div className="text-left space-y-3 my-auto">
                   <div
@@ -178,7 +229,6 @@ export default function TumindigPage() {
                 </div>
               )}
 
-              {/* END FOOTER */}
               {currentSlide.type === "footer" && (
                 <div className="text-center space-y-9 my-auto">
                   <div>
@@ -206,11 +256,11 @@ export default function TumindigPage() {
               )}
             </div>
 
-            {/* Bottom Microfooter Text */}
+            {/* Micro-Footer: © 2026 Light Up + Substack Link */}
             {currentSlide.type === "prompt" && (
               <div className="w-full pb-7 px-8 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2.5">
                 <div>
-                  <p>© 2026 Light Works | Dom Sagaran</p>
+                  <p>© 2026 Light Up</p>
                   <a
                     href={SEASON_1_URL}
                     target="_blank"
@@ -225,7 +275,7 @@ export default function TumindigPage() {
           </>
         )}
 
-        {/* Bottom Navigation */}
+        {/* Bottom Navigation Controls */}
         <div
           className={`w-full py-3 px-6 border-t flex justify-between items-center font-['Inter'] text-[11px] z-10 ${
             currentSlide.type === "cover" && !imageError
@@ -245,7 +295,6 @@ export default function TumindigPage() {
           >
             ← Prev
           </button>
-
           <div className="flex gap-1.5">
             {SLIDES.map((_, idx) => (
               <div
@@ -260,7 +309,6 @@ export default function TumindigPage() {
               />
             ))}
           </div>
-
           <button
             type="button"
             disabled={currentIndex === SLIDES.length - 1}
