@@ -89,8 +89,8 @@ export default function WritingSpacePage() {
             {"Dahan-dahan. At your own pace and time."}
           </p>
 
-          {/* Action Options Footer Bar (Copy, Clear, Leave) */}
-          <div className="flex items-center justify-center gap-6 pt-2 font-sans text-xs">
+          {/* Action Options Footer Bar (Copy on LEFT | Clear & Leave on RIGHT) */}
+          <div className="flex items-center justify-between pt-2 font-sans text-xs px-1">
             <button
               type="button"
               onClick={handleCopy}
@@ -106,30 +106,30 @@ export default function WritingSpacePage() {
               {copied ? "Copied!" : "Copy"}
             </button>
 
-            <span className="text-[#e8e6e1]">{"•"}</span>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={handleClear}
+                disabled={!text.trim()}
+                className={`transition-colors duration-200 cursor-pointer touch-manipulation font-medium ${
+                  text.trim()
+                    ? "text-[#545454] hover:text-[#b0382b]"
+                    : "text-[#dcd9d0] cursor-not-allowed"
+                }`}
+              >
+                {"Clear"}
+              </button>
 
-            <button
-              type="button"
-              onClick={handleClear}
-              disabled={!text.trim()}
-              className={`transition-colors duration-200 cursor-pointer touch-manipulation font-medium ${
-                text.trim()
-                  ? "text-[#545454] hover:text-[#b0382b]"
-                  : "text-[#dcd9d0] cursor-not-allowed"
-              }`}
-            >
-              {"Clear"}
-            </button>
+              <span className="text-[#e8e6e1]">{"•"}</span>
 
-            <span className="text-[#e8e6e1]">{"•"}</span>
-
-            <button
-              type="button"
-              onClick={handleLeave}
-              className="text-[#a39c93] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer touch-manipulation font-medium"
-            >
-              {"Leave"}
-            </button>
+              <button
+                type="button"
+                onClick={handleLeave}
+                className="text-[#a39c93] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer touch-manipulation font-medium"
+              >
+                {"Leave"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
