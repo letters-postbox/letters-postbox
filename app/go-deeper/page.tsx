@@ -1,11 +1,14 @@
 /* eslint-disable */
+
 "use client";
 
 import React, { useState } from "react";
 
 const SEASON_1_URL = "https://writeletterspostbox.substack.com/p/season-1-huminga-dumaloy-tumindig?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
+
 const SEASON_2_URL = "https://writeletterspostbox.substack.com/p/season-2-living-through-transition?r=8lcof0&utm_campaign=post-expanded-share&utm_medium=web";
-const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
+
+const SUBSTACK_URL = "https://writeletterspostbox.substack.com/";
 
 interface CategoryOption {
   code: string;
@@ -47,7 +50,7 @@ const SLIDES: SlideData[] = [
   {
     type: "prompt",
     count: "1 / 5",
-    title: "Anong bigat\nang iyong\nbitbit?",
+    title: "Anong bigat\nnang iyong\nbitbit?",
     subtitle: "Who or what are you holding onto right now?",
     italicText: "(For some: a person. For some: an expectation. For some: the need to be seen.)",
     footerText: "Why are you holding it?",
@@ -91,7 +94,7 @@ const SLIDES: SlideData[] = [
   },
 ];
 
-export default function IntegrationPromptsPage() {
+export default function GoDeeperPage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
@@ -106,7 +109,6 @@ export default function IntegrationPromptsPage() {
     if (e.changedTouches && e.changedTouches.length > 0 && e.changedTouches[0]) {
       const touchEnd = e.changedTouches[0].clientX;
       const diff = touchStart - touchEnd;
-
       if (diff > 40 && currentIndex < SLIDES.length - 1) {
         setCurrentIndex((prev) => prev + 1);
       }
@@ -120,7 +122,7 @@ export default function IntegrationPromptsPage() {
   const currentSlide = SLIDES[currentIndex];
 
   return (
-    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-4 select-none font-sans overflow-hidden">
+    <main className="min-h-screen bg-[#f7f5f0] text-[#2c2c2c] flex flex-col justify-center items-center px-4 py-6 select-none font-sans overflow-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap');
         @keyframes fadeIn {
@@ -132,7 +134,19 @@ export default function IntegrationPromptsPage() {
         }
       `}</style>
 
-      {/* Main Card Container */}
+      {/* 1. Permanent Brand Header */}
+      <header className="w-full max-w-[350px] text-center pb-3">
+        <a
+          href={SUBSTACK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-sans text-[11px] tracking-widest text-[#b0382b] hover:opacity-80 transition-opacity duration-300 uppercase font-medium inline-block touch-manipulation"
+        >
+          {"letters.postbox"}
+        </a>
+      </header>
+
+      {/* 2. Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -192,19 +206,16 @@ export default function IntegrationPromptsPage() {
               <h2 className="font-['Poppins'] text-[24px] sm:text-[25px] font-bold leading-[1.35] text-[#2c2c2c] whitespace-pre-line">
                 {currentSlide.title}
               </h2>
-
               {currentSlide.subtitle && (
                 <p className="font-['Inter'] text-[14px] text-[#4a4a4a] leading-normal">
                   {currentSlide.subtitle}
                 </p>
               )}
-
               {currentSlide.italicText && (
                 <p className="font-['Inter'] text-[12.5px] italic text-[#6e685f] leading-normal pt-0.5">
                   {currentSlide.italicText}
                 </p>
               )}
-
               {Array.isArray(currentSlide.bullets) && (
                 <ul className="space-y-2 pt-0.5 font-['Inter'] text-[14px] text-[#4a4a4a] leading-normal">
                   {currentSlide.bullets.map((item, idx) => (
@@ -215,7 +226,6 @@ export default function IntegrationPromptsPage() {
                   ))}
                 </ul>
               )}
-
               {currentSlide.footerText && (
                 <p className="font-['Inter'] text-[14px] font-normal text-[#4a4a4a] pt-1">
                   {currentSlide.footerText}
@@ -240,7 +250,6 @@ export default function IntegrationPromptsPage() {
                   SEASON 1
                 </a>
               </div>
-
               <div className="space-y-1.5 pt-2">
                 <p className="font-['Poppins'] text-[16px] font-normal text-[#6e685f]">
                   Next:
@@ -260,18 +269,8 @@ export default function IntegrationPromptsPage() {
 
         {/* Bottom Microfooter Text */}
         {currentSlide.type === "prompt" && (
-          <div className="w-full pb-6 px-7 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug space-y-2">
-            <div>
-              <p>© 2026 Light Works | Dom Sagaran</p>
-              <a
-                href={SEASON_1_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-[#b0382b] transition-colors inline-block mt-0.5"
-              >
-                {SUBSTACK_DOMAIN}
-              </a>
-            </div>
+          <div className="w-full pb-6 px-7 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug">
+            <p>© 2026 Light Up</p>
           </div>
         )}
 
@@ -289,7 +288,6 @@ export default function IntegrationPromptsPage() {
           >
             ← Prev
           </button>
-
           <div className="flex gap-1.5">
             {SLIDES.map((_, idx) => (
               <div
@@ -300,7 +298,6 @@ export default function IntegrationPromptsPage() {
               />
             ))}
           </div>
-
           <button
             type="button"
             disabled={currentIndex === SLIDES.length - 1}
