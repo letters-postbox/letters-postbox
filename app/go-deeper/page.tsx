@@ -134,19 +134,7 @@ export default function GoDeeperPage() {
         }
       `}</style>
 
-      {/* 1. Permanent Brand Header */}
-      <header className="w-full max-w-[350px] text-center pb-3">
-        <a
-          href={SUBSTACK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-sans text-[11px] tracking-widest text-[#b0382b] hover:opacity-80 transition-opacity duration-300 uppercase font-medium inline-block touch-manipulation"
-        >
-          {"letters.postbox"}
-        </a>
-      </header>
-
-      {/* 2. Main Card Container */}
+      {/* Main Card Container */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -164,9 +152,19 @@ export default function GoDeeperPage() {
 
         {/* Content Area with Soft Fade-In Animation */}
         <div key={currentIndex} className="flex-1 flex flex-col justify-center px-7 z-10 py-3 my-auto animate-fade-in">
-          {/* PAGE 0: COVER SLIDE */}
+          {/* PAGE 0: COVER SLIDE (letters.postbox is inside here) */}
           {currentSlide.type === "cover" && (
             <div className="text-center space-y-4 my-auto">
+              <div className="pb-1">
+                <a
+                  href={SUBSTACK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-[11px] tracking-widest text-[#b0382b] hover:opacity-80 transition-opacity duration-300 uppercase font-medium inline-block touch-manipulation"
+                >
+                  {"letters.postbox"}
+                </a>
+              </div>
               <h1 className="font-['Poppins'] text-[30px] font-bold leading-tight text-[#2c2c2c]">
                 {currentSlide.title}
               </h1>
@@ -267,7 +265,7 @@ export default function GoDeeperPage() {
           )}
         </div>
 
-        {/* Bottom Microfooter Text */}
+        {/* Bottom Microfooter Text (Pure Copyright) */}
         {currentSlide.type === "prompt" && (
           <div className="w-full pb-6 px-7 z-10 text-center font-['Inter'] text-[11px] text-[#8e8880] leading-snug">
             <p>© 2026 Light Up</p>
