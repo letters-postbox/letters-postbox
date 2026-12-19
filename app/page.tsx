@@ -5,7 +5,6 @@ import React, { useState, useEffect } from "react";
 type Realm = "corporate" | "family" | "relationships";
 type Threshold = "huminga" | "dumaloy" | "tumindig";
 type FeedFilter = "all" | Realm;
-type FeedThresholdFilter = "all" | Threshold;
 
 interface PostboxEntry {
   id: string;
@@ -39,17 +38,11 @@ const REALM_LABELS: Record<Realm, string> = {
   relationships: "Relationships",
 };
 
-const THRESHOLD_LABELS: { id: Threshold; label: string }[] = [
-  { id: "huminga", label: "Huminga" },
-  { id: "dumaloy", label: "Dumaloy" },
-  { id: "tumindig", label: "Tumindig" },
+const THRESHOLD_LABELS: { id: Threshold; title: string; subtitle: string }[] = [
+  { id: "huminga", title: "Huminga", subtitle: "Setting down a weight" },
+  { id: "dumaloy", title: "Dumaloy", subtitle: "Taking an imperfect step" },
+  { id: "tumindig", title: "Tumindig", subtitle: "Holding a quiet boundary" },
 ];
-
-const THRESHOLD_INTENTS: Record<Threshold, string> = {
-  huminga: "Setting down a weight",
-  dumaloy: "Taking an imperfect step",
-  tumindig: "Holding a quiet boundary",
-};
 
 export default function PostboxPage() {
   const [activeRealm, setActiveRealm] = useState<Realm | null>(null);
@@ -58,9 +51,6 @@ export default function PostboxPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isViewingFeed, setIsViewingFeed] = useState(false);
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
-  const [feedThresholdFilter, setFeedThresholdFilter] =
-    useState<FeedThresholdFilter>("all");
-  const [visibleCount, setVisibleCount] = useState(3);
   const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
@@ -181,8 +171,6 @@ export default function PostboxPage() {
     setActiveRealm(null);
     setActiveThreshold("huminga");
     setFeedFilter("all");
-    setFeedThresholdFilter("all");
-    setVisibleCount(3);
   };
 
   const handleHideEntry = async (id: string) => {
@@ -211,12 +199,10 @@ export default function PostboxPage() {
     }
   };
 
-  const filteredEntries = entries.filter((item) => {
-    const matchesRealm = feedFilter === "all" || item.realm === feedFilter;
-    const matchesThreshold =
-      feedThresholdFilter === "all" || item.threshold === feedThresholdFilter;
-    return matchesRealm && matchesThreshold;
-  });
+  const filteredEntries =
+    feedFilter === "all"
+      ? entries
+      : entries.filter((item) => item.realm === feedFilter);
 
   const currentQuestion = activeRealm
     ? PROMPT_MATRIX[activeRealm][activeThreshold]
@@ -298,10 +284,7 @@ export default function PostboxPage() {
             <div className="py-2">
               <button
                 type="button"
-                onClick={() => {
-                  setIsViewingFeed(true);
-                  setVisibleCount(3);
-                }}
+                onClick={() => setIsViewingFeed(true)}
                 className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-2"
               >
                 <span>{"View our small shifts"}</span>
@@ -334,10 +317,7 @@ export default function PostboxPage() {
                 <div className="pt-6 border-t border-[#e8e6e1]/60 w-full">
                   <button
                     type="button"
-                    onClick={() => {
-                      setIsViewingFeed(true);
-                      setVisibleCount(3);
-                    }}
+                    onClick={() => setIsViewingFeed(true)}
                     className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
                     {"View our small shifts →"}
@@ -354,14 +334,14 @@ export default function PostboxPage() {
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => setActiveThreshold(tab.id)}
+                      onClick={() => setActiveThreshold(tab.id as Threshold)}
                       className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none relative pb-1 ${
                         activeThreshold === tab.id
                           ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
                           : "text-[#a39c93] hover:text-[#545454]"
                       }`}
                     >
-                      {tab.label}
+                      {tab.title}
                     </button>
                   ))}
                 </div>
@@ -420,142 +400,99 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Collective Feed View */
-          <div className="animate-soft-fade space-y-6 py-2">
-            {/* Primary Category Filter Tabs */}
-            <div className="space-y-3 border-b border-[#e8e6e1]/50 pb-4">
-              <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase">
+          /* OPTION B: Guided Sections Feed View */
+          <div className="animate-soft-fade space-y-8 py-2">
+            {/* Single Clean Category Bar */}
+            <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase border-b border-[#e8e6e1]/50 pb-3">
+              <button
+                type="button"
+                onClick={() => setFeedFilter("all")}
+                className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
+                  feedFilter === "all"
+                    ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
+                    : "text-[#a39c93] hover:text-[#545454]"
+                }`}
+              >
+                {"All"}
+              </button>
+              {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
                 <button
+                  key={realm}
                   type="button"
-                  onClick={() => {
-                    setFeedFilter("all");
-                    setVisibleCount(3);
-                  }}
+                  onClick={() => setFeedFilter(realm)}
                   className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
-                    feedFilter === "all"
+                    feedFilter === realm
                       ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
                       : "text-[#a39c93] hover:text-[#545454]"
                   }`}
                 >
-                  {"All"}
+                  {REALM_LABELS[realm]}
                 </button>
-                {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
-                  <button
-                    key={realm}
-                    type="button"
-                    onClick={() => {
-                      setFeedFilter(realm);
-                      setVisibleCount(3);
-                    }}
-                    className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
-                      feedFilter === realm
-                        ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
-                        : "text-[#a39c93] hover:text-[#545454]"
-                    }`}
-                  >
-                    {REALM_LABELS[realm]}
-                  </button>
-                ))}
-              </div>
-
-              {/* Secondary Threshold Sub-Filter */}
-              <div className="flex justify-center gap-4 text-[11px] font-sans text-[#a39c93] tracking-wide pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFeedThresholdFilter("all");
-                    setVisibleCount(3);
-                  }}
-                  className={`transition-colors cursor-pointer touch-manipulation ${
-                    feedThresholdFilter === "all"
-                      ? "text-[#b0382b] font-medium underline underline-offset-2"
-                      : "hover:text-[#545454]"
-                  }`}
-                >
-                  {"All Intents"}
-                </button>
-                <span>{"•"}</span>
-                {THRESHOLD_LABELS.map((tab) => (
-                  <React.Fragment key={tab.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFeedThresholdFilter(tab.id);
-                        setVisibleCount(3);
-                      }}
-                      className={`transition-colors cursor-pointer touch-manipulation capitalize ${
-                        feedThresholdFilter === tab.id
-                          ? "text-[#b0382b] font-medium underline underline-offset-2"
-                          : "hover:text-[#545454]"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                    {tab.id !== "tumindig" && <span>{"•"}</span>}
-                  </React.Fragment>
-                ))}
-              </div>
+              ))}
             </div>
 
-            {/* Entries Display */}
-            <div className="space-y-5">
-              {filteredEntries.length === 0 ? (
-                <div className="bg-[#ffffff]/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
-                  <p className="font-sans text-xs text-[#a39c93] italic">
-                    {"Tahimik pa ang espasyo sa kategoryang ito."}
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {filteredEntries.slice(0, visibleCount).map((item) => (
-                    <div
-                      key={item.id}
-                      className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-left shadow-sm transition-all relative"
-                    >
-                      {/* Card Header with Somatic Intent Badge */}
-                      <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-semibold text-[#545454]">
-                            {REALM_LABELS[item.realm]}
-                          </span>
-                          <span>{"•"}</span>
-                          <span className="capitalize">{item.threshold}</span>
-                          <span className="text-[#a39c93] lowercase italic normal-case tracking-normal">
-                            {"("}{THRESHOLD_INTENTS[item.threshold]}{")"}
-                          </span>
-                        </div>
-                        {isAdmin && (
-                          <button
-                            type="button"
-                            onClick={() => handleHideEntry(item.id)}
-                            className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100 pl-2"
-                            title="Hide entry"
-                          >
-                            {"[hide]"}
-                          </button>
-                        )}
+            {/* Grouped by 3 Quiet Sections (Huminga / Dumaloy / Tumindig) */}
+            {filteredEntries.length === 0 ? (
+              <div className="bg-[#ffffff]/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
+                <p className="font-sans text-xs text-[#a39c93] italic">
+                  {"Tahimik pa ang espasyo sa kategoryang ito."}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-10">
+                {THRESHOLD_LABELS.map((thresholdGroup) => {
+                  const sectionEntries = filteredEntries.filter(
+                    (item) => item.threshold === thresholdGroup.id
+                  );
+
+                  if (sectionEntries.length === 0) return null;
+
+                  return (
+                    <div key={thresholdGroup.id} className="space-y-4">
+                      {/* Quiet Section Header */}
+                      <div className="border-b border-[#e8e6e1]/40 pb-2 text-left">
+                        <span className="font-sans text-xs tracking-widest uppercase font-semibold text-[#545454]">
+                          {thresholdGroup.title}
+                        </span>
+                        <span className="font-sans text-xs text-[#a39c93] italic ml-2">
+                          {"— "}
+                          {thresholdGroup.subtitle}
+                        </span>
                       </div>
 
-                      <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed pt-0.5">
-                        {"“"}{item.text}{"”"}
-                      </p>
+                      {/* Entries under this threshold */}
+                      <div className="space-y-4">
+                        {sectionEntries.map((item) => (
+                          <div
+                            key={item.id}
+                            className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-left shadow-sm transition-all relative"
+                          >
+                            <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
+                              <span className="font-semibold text-[#737373]">
+                                {REALM_LABELS[item.realm]}
+                              </span>
+                              {isAdmin && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleHideEntry(item.id)}
+                                  className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
+                                  title="Hide entry"
+                                >
+                                  {"[hide]"}
+                                </button>
+                              )}
+                            </div>
+                            <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed pt-0.5">
+                              {"“"}{item.text}{"”"}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
-                </div>
-              )}
-
-              {visibleCount < filteredEntries.length && (
-                <div className="text-center pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((prev) => prev + 3)}
-                    className="text-xs font-sans text-[#a39c93] underline underline-offset-4 hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
-                  >
-                    {"View more lines"}
-                  </button>
-                </div>
-              )}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </div>
