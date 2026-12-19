@@ -2,53 +2,14 @@
 
 import React, { useState } from "react";
 
-type Threshold = "huminga" | "dumaloy" | "tumindig";
-
-interface WritingSpacePrompt {
-  id: Threshold;
-  title: string;
-  subtitle: string;
-  couplet: string;
-  question: string;
-  canvaLink?: string;
-}
-
 const SUBSTACK_DOMAIN = "writeletterspostbox.substack.com";
 const SUBSTACK_URL = "https://writeletterspostbox.substack.com/";
-
-const PROMPTS: Record<Threshold, WritingSpacePrompt> = {
-  huminga: {
-    id: "huminga",
-    title: "Huminga",
-    subtitle: "Setting down a weight",
-    couplet: "Pigil ba ang hininga mo sa gusto mong maitawid?",
-    question: "Ano ang tunay na kailangan mong ilapag o bitawan ngayong araw?",
-    canvaLink: "https://canva.link/narqziuwufaimzd",
-  },
-  dumaloy: {
-    id: "dumaloy",
-    title: "Dumaloy",
-    subtitle: "Taking an imperfect step",
-    couplet: "Malaya bang gumagalaw ang katawan mo sa pilit mong binubuo?",
-    question: "Anong maliit at hindi perpektong hakbang ang pwede mong gawin ngayon?",
-    canvaLink: "https://canva.link/ab2id8tdp0phpf3",
-  },
-  tumindig: {
-    id: "tumindig",
-    title: "Tumindig",
-    subtitle: "Holding a quiet boundary",
-    couplet: "Saan mas napupunta ang lakas mo: sa pagtayo mo, o sa pag-alalay sa iba?",
-    question: "Saan mo kailangang maglagay ng tahimik na hangganan para sa iyong sarili?",
-    canvaLink: "https://canva.link/z8ag9rwl7zg4rr3",
-  },
-};
+const CANVA_LINK = "https://letterspostbox.my.canva.site/huminga-30-mins";
 
 export default function HumingaCheckInPage() {
-  const [activeThreshold, setActiveThreshold] = useState<Threshold>("huminga");
   const [entryText, setEntryText] = useState("");
   const [isSavedLocally, setIsSavedLocally] = useState(false);
 
-  const currentPrompt = PROMPTS[activeThreshold];
   const MAX_CHARS = 1000;
 
   const handleSave = (e: React.FormEvent) => {
@@ -57,15 +18,15 @@ export default function HumingaCheckInPage() {
 
     if (typeof window !== "undefined") {
       const savedEntries = JSON.parse(
-        localStorage.getItem("writing_space_entries") || "[]"
+        localStorage.getItem("huminga_checkin_entries") || "[]"
       );
       savedEntries.unshift({
         id: Date.now().toString(),
-        threshold: activeThreshold,
+        threshold: "huminga",
         text: entryText.trim(),
         date: new Date().toISOString(),
       });
-      localStorage.setItem("writing_space_entries", JSON.stringify(savedEntries));
+      localStorage.setItem("huminga_checkin_entries", JSON.stringify(savedEntries));
     }
 
     setIsSavedLocally(true);
@@ -77,7 +38,7 @@ export default function HumingaCheckInPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
+    <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b] font-sans">
       <style>{`
         @keyframes softEntrance {
           0% {
@@ -94,65 +55,39 @@ export default function HumingaCheckInPage() {
         }
       `}</style>
 
-      {/* 1. Header (Clean - No red top link) */}
+      {/* 1. Header (Clean - Title & Subtitle from Sources) */}
       <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
         <div className="animate-soft-fade space-y-2 pt-3">
           <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-            {"Upo ka muna."}
+            {"Huminga."}
           </h1>
-          <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-            {"Isang tahimik na espasyo para sa iyong sariling pahina."}
+          <p className="font-sans text-xs md:text-sm text-[#737373] tracking-wide uppercase font-medium pt-1">
+            {"Bound by duty. Standing at the edge."}
           </p>
         </div>
       </header>
 
-      {/* 2. Main Writing Space Area */}
+      {/* 2. Main Check-In Area */}
       <div className="max-w-md mx-auto w-full my-auto py-6">
         <div className="animate-soft-fade space-y-6">
-          {/* Threshold Tabs */}
-          <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
-            {(Object.keys(PROMPTS) as Threshold[]).map((key) => {
-              const tab = PROMPTS[key];
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveThreshold(tab.id);
-                    setIsSavedLocally(false);
-                  }}
-                  className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none relative pb-1 ${
-                    activeThreshold === tab.id
-                      ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
-                      : "text-[#a39c93] hover:text-[#545454]"
-                  }`}
-                >
-                  {tab.title}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Prompt / Question */}
-          <div className="text-center space-y-2 pt-2">
+          {/* Exact Couplet & Anchor Question from Sources */}
+          <div className="text-center space-y-3 pt-2">
             <p className="font-serif text-lg md:text-xl italic text-[#545454] leading-relaxed max-w-sm mx-auto">
-              {"“"}{currentPrompt.couplet}{"”"}
+              {"“Pigil ba ang hininga mo sa gusto mong maitawid?”"}
             </p>
             <p className="font-sans text-xs md:text-sm text-[#737373] pt-1">
-              {currentPrompt.question}
+              {"Ano ang tunay na kailangan mong ilapag o bitawan ngayong araw?"}
             </p>
           </div>
 
-          {/* Form or Confirmation */}
+          {/* Form or Saved Confirmation */}
           {isSavedLocally ? (
             <div className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-6 md:p-8 space-y-4 text-center shadow-sm animate-soft-fade">
               <h2 className="font-serif text-xl text-[#545454]">
                 {"Naitabi na sa iyong pahina."}
               </h2>
               <p className="font-sans text-xs text-[#737373] leading-relaxed">
-                {
-                  "Naka-save ito nang ligtas sa iyong browser. Pwede kang magpatuloy o mag-hininga muna."
-                }
+                {"Naka-save ito nang ligtas sa iyong browser. Pwede kang magpatuloy o mag-hininga muna."}
               </p>
               <div className="pt-2 flex flex-col items-center gap-3">
                 <button
@@ -162,16 +97,14 @@ export default function HumingaCheckInPage() {
                 >
                   {"Mag-iwan pa ng linya"}
                 </button>
-                {currentPrompt.canvaLink && (
-                  <a
-                    href={currentPrompt.canvaLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] underline underline-offset-4 transition-colors"
-                  >
-                    {"Open Canva Writing Template →"}
-                  </a>
-                )}
+                <a
+                  href={CANVA_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] underline underline-offset-4 transition-colors pt-1"
+                >
+                  {"Open Huminga Check-in Deck →"}
+                </a>
               </div>
             </div>
           ) : (
@@ -208,16 +141,14 @@ export default function HumingaCheckInPage() {
                   {"Itabi sa aking pahina"}
                 </button>
 
-                {currentPrompt.canvaLink && (
-                  <a
-                    href={currentPrompt.canvaLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-sans text-[11px] text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 pt-1"
-                  >
-                    {"o buksan ang Canva template →"}
-                  </a>
-                )}
+                <a
+                  href={CANVA_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-[11px] text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 pt-1"
+                >
+                  {"o buksan ang Huminga Check-in Deck →"}
+                </a>
               </div>
             </form>
           )}
