@@ -55,7 +55,7 @@ export default function HumingaCheckInPage() {
         }
       `}</style>
 
-      {/* 1. Header (Clean - Title & Subtitle from Sources) */}
+      {/* 1. Header (Clean - No red top link) */}
       <header className="max-w-md mx-auto w-full text-center space-y-2 pt-2">
         <div className="animate-soft-fade space-y-2 pt-3">
           <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
