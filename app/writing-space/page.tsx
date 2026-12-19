@@ -8,8 +8,10 @@ export default function WritingSpacePage() {
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
 
+  const hasText = text.trim().length > 0;
+
   const handleCopy = async () => {
-    if (!text.trim()) return;
+    if (!hasText) return;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -92,13 +94,13 @@ export default function WritingSpacePage() {
             <button
               type="button"
               onClick={handleCopy}
-              disabled={!text.trim()}
-              className={`transition-colors duration-200 cursor-pointer touch-manipulation font-medium ${
+              disabled={!hasText}
+              className={`transition-colors duration-200 font-medium touch-manipulation ${
                 copied
                   ? "text-[#b0382b]"
-                  : text.trim()
-                  ? "text-[#a39c93] hover:text-[#b0382b]"
-                  : "text-[#dcd9d0] cursor-not-allowed"
+                  : hasText
+                  ? "text-[#545454] hover:text-[#b0382b] cursor-pointer"
+                  : "text-[#a39c93] hover:text-[#b0382b] cursor-not-allowed"
               }`}
             >
               {copied ? "Copied!" : "Copy"}
@@ -108,7 +110,11 @@ export default function WritingSpacePage() {
             <button
               type="button"
               onClick={handleClearAndLeave}
-              className="text-[#a39c93] hover:text-[#b0382b] transition-colors duration-200 cursor-pointer touch-manipulation font-medium"
+              className={`transition-colors duration-200 font-medium cursor-pointer touch-manipulation ${
+                hasText
+                  ? "text-[#545454] hover:text-[#b0382b]"
+                  : "text-[#a39c93] hover:text-[#b0382b]"
+              }`}
             >
               {"Clear & Leave"}
             </button>
