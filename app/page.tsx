@@ -5,12 +5,6 @@ import React, { useState, useEffect } from "react";
 type Realm = "corporate" | "family" | "relationships";
 type Threshold = "huminga" | "dumaloy" | "tumindig";
 
-interface VignetteData {
-  vignetteTitle: string;
-  couplet: string;
-  question: string;
-}
-
 interface PostboxEntry {
   id: string;
   realm: Realm;
@@ -19,57 +13,21 @@ interface PostboxEntry {
   created_at?: string;
 }
 
-const VIGNETTE_MATRIX: Record<Realm, Record<Threshold, VignetteData>> = {
+const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
   corporate: {
-    huminga: {
-      vignetteTitle: "Resignation_FINAL.docx",
-      couplet: "Kumakapit sa nakasanayan, takot sa sariling kalayaan.",
-      question: "What small weight did you set down at work today?",
-    },
-    dumaloy: {
-      vignetteTitle: "3 AM Jobstreet Panic",
-      couplet: "’Di mapakali sa gitna ng gabi—pagod sa ’di pa naman nangyayari.",
-      question: "What small, imperfect step did you take at work today?",
-    },
-    tumindig: {
-      vignetteTitle: "Tocino Patiently Waits",
-      couplet: "Trabaho’y ayaw bitawan, sarili’y pinagkakaitan.",
-      question: "What quiet boundary did you hold at work today?",
-    },
+    huminga: "What small weight did you set down at work today?",
+    dumaloy: "What small, imperfect step did you take at work today?",
+    tumindig: "What quiet boundary did you hold at work today?",
   },
   family: {
-    huminga: {
-      vignetteTitle: "Clean As You Go",
-      couplet: "Sinasalo bawat gulo, ginhawa’y ’di mabuo.",
-      question: "What small weight did you set down at home today?",
-    },
-    dumaloy: {
-      vignetteTitle: "Barbara was here '06",
-      couplet: "Pilit kinukuskos ang mantsa, hanap ay sariling halaga.",
-      question: "What small, imperfect step did you take at home today?",
-    },
-    tumindig: {
-      vignetteTitle: "Check. Check. Check.",
-      couplet: "Inaako ang kaayusan—sarili’y nakakalimutan.",
-      question: "What quiet boundary did you hold at home today?",
-    },
+    huminga: "What small weight did you set down at home today?",
+    dumaloy: "What small, imperfect step did you take at home today?",
+    tumindig: "What quiet boundary did you hold at home today?",
   },
   relationships: {
-    huminga: {
-      vignetteTitle: "Polka Dots",
-      couplet: "Sarili’y pinagkakasya—ayon sa hugis ng iba.",
-      question: "What small weight did you set down in your relationships today?",
-    },
-    dumaloy: {
-      vignetteTitle: "Extra Ordinary",
-      couplet: "Nagpapakitang-tao, takot maging totoo.",
-      question: "What small, imperfect step did you take in your relationships today?",
-    },
-    tumindig: {
-      vignetteTitle: "Stranger On My Shoulder",
-      couplet: "Pinapasan ang bigat—’wag lang gumuho lahat.",
-      question: "What quiet boundary did you hold in your relationships today?",
-    },
+    huminga: "What small weight did you set down in your relationships today?",
+    dumaloy: "What small, imperfect step did you take in your relationships today?",
+    tumindig: "What quiet boundary did you hold in your relationships today?",
   },
 };
 
@@ -88,7 +46,6 @@ const THRESHOLD_LABELS: { id: Threshold; label: string }[] = [
 export default function PostboxPage() {
   const [activeRealm, setActiveRealm] = useState<Realm | null>(null);
   const [activeThreshold, setActiveThreshold] = useState<Threshold>("huminga");
-  const [step, setStep] = useState<"reflect" | "write">("reflect");
   const [note, setNote] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isViewingFeed, setIsViewingFeed] = useState(false);
@@ -156,14 +113,9 @@ export default function PostboxPage() {
     };
   }, []);
 
-  const currentVignette = activeRealm
-    ? VIGNETTE_MATRIX[activeRealm][activeThreshold]
-    : null;
-
   const handleSelectRealm = (realm: Realm) => {
     setActiveRealm(realm);
     setActiveThreshold("huminga");
-    setStep("reflect");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -217,7 +169,6 @@ export default function PostboxPage() {
     setIsViewingFeed(false);
     setActiveRealm(null);
     setActiveThreshold("huminga");
-    setStep("reflect");
     setVisibleCount(3);
   };
 
@@ -246,6 +197,10 @@ export default function PostboxPage() {
       }
     }
   };
+
+  const currentQuestion = activeRealm
+    ? PROMPT_MATRIX[activeRealm][activeThreshold]
+    : "";
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
@@ -338,7 +293,7 @@ export default function PostboxPage() {
         ) : !isSubmitted && !isViewingFeed ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Categories + Direct Feed Link */
+              /* Step 1: Category Selection + Direct Feed Link */
               <div
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
@@ -367,9 +322,10 @@ export default function PostboxPage() {
                 </div>
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
-            ) : step === "reflect" ? (
-              /* Step 2: Threshold Tabs & Couplet */
-              <div key="step-reflect" className="animate-soft-fade space-y-8 text-center pt-4 pb-2 flex flex-col items-center">
+            ) : (
+              /* Step 2: Direct Writing Space with Threshold Tabs */
+              <div key="writing-space" className="animate-soft-fade space-y-6">
+                {/* Threshold Tabs (Huminga / Dumaloy / Tumindig) */}
                 <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -387,41 +343,14 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {currentVignette && (
-                  <div
-                    key={`activeRealm-${activeThreshold}`}
-                    className="animate-soft-fade space-y-6 py-6 min-h-[160px] flex flex-col justify-center items-center w-full"
-                  >
-                    <p className="font-serif text-lg md:text-xl italic text-[#545454] leading-relaxed max-w-sm mx-auto">
-                      {"“"}{currentVignette.couplet}{"”"}
-                    </p>
-                    <div className="pt-3">
-                      <button
-                        type="button"
-                        onClick={() => setStep("write")}
-                        className="px-7 py-3 rounded-full bg-[#b0382b] text-white hover:bg-[#962e23] font-sans text-xs tracking-wide font-medium transition-all duration-300 touch-manipulation select-none shadow-sm inline-flex items-center gap-2 cursor-pointer"
-                      >
-                        <span>Write</span>
-                        <span>{"→"}</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              /* Step 3: Writing Space */
-              <div key="step-write" className="animate-soft-fade space-y-6">
+                {/* Specific Question Prompt */}
                 <div className="text-center space-y-2 pt-1">
-                  <div className="text-[11px] font-sans uppercase tracking-widest text-[#a39c93] font-medium">
-                    {activeThreshold}
-                  </div>
-                  {currentVignette && (
-                    <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2">
-                      {currentVignette.question}
-                    </p>
-                  )}
+                  <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2 max-w-sm mx-auto">
+                    {currentQuestion}
+                  </p>
                 </div>
 
+                {/* Form */}
                 <form onSubmit={handleSubmit} className="space-y-6 pt-1 flex flex-col items-center">
                   <div className="space-y-1.5 w-full">
                     <textarea
@@ -456,11 +385,11 @@ export default function PostboxPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setStep("reflect")}
+                      onClick={() => setActiveRealm(null)}
                       className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1.5 tracking-wide touch-manipulation select-none"
                     >
                       <span>{"←"}</span>
-                      <span>Back</span>
+                      <span>Change Category</span>
                     </button>
                   </div>
                 </form>
@@ -527,7 +456,7 @@ export default function PostboxPage() {
 
       {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
-        {(isSubmitted || isViewingFeed || (activeRealm && step === "reflect")) && (
+        {(isSubmitted || isViewingFeed || activeRealm) && (
           <div className="animate-soft-fade">
             <button
               type="button"
