@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 
 type Realm = "corporate" | "family" | "relationships";
 type Threshold = "huminga" | "dumaloy" | "tumindig";
-type FeedFilter = "all" | Realm;
+type FeedRealmFilter = "all" | Realm;
+type FeedThresholdFilter = "all" | Threshold;
 
 interface PostboxEntry {
   id: string;
@@ -56,7 +57,8 @@ export default function PostboxPage() {
   const [note, setNote] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isViewingFeed, setIsViewingFeed] = useState(false);
-  const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
+  const [feedRealmFilter, setFeedRealmFilter] = useState<FeedRealmFilter>("all");
+  const [feedThresholdFilter, setFeedThresholdFilter] = useState<FeedThresholdFilter>("all");
   const [cardIndex, setCardIndex] = useState(0);
   const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -183,7 +185,8 @@ export default function PostboxPage() {
     setIsViewingFeed(false);
     setActiveRealm(null);
     setActiveThreshold("huminga");
-    setFeedFilter("all");
+    setFeedRealmFilter("all");
+    setFeedThresholdFilter("all");
     setCardIndex(0);
   };
 
@@ -216,10 +219,11 @@ export default function PostboxPage() {
     }
   };
 
-  const filteredEntries =
-    feedFilter === "all"
-      ? entries
-      : entries.filter((item) => item.realm === feedFilter);
+  const filteredEntries = entries.filter((item) => {
+    const matchesRealm = feedRealmFilter === "all" || item.realm === feedRealmFilter;
+    const matchesThreshold = feedThresholdFilter === "all" || item.threshold === feedThresholdFilter;
+    return matchesRealm && matchesThreshold;
+  });
 
   const currentQuestion = activeRealm
     ? PROMPT_MATRIX[activeRealm][activeThreshold]
@@ -249,8 +253,14 @@ export default function PostboxPage() {
     }
   };
 
-  const handleFilterChange = (realm: FeedFilter) => {
-    setFeedFilter(realm);
+  const handleRealmFilterChange = (realm: FeedRealmFilter) => {
+    setFeedRealmFilter(realm);
+    setFeedThresholdFilter("all"); // reset sub-filter for progressive disclosure
+    setCardIndex(0);
+  };
+
+  const handleThresholdFilterChange = (threshold: FeedThresholdFilter) => {
+    setFeedThresholdFilter(threshold);
     setCardIndex(0);
   };
 
@@ -452,35 +462,73 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* ONE-CARD-AT-A-TIME SWIPE FEED VIEW */
-          <div className="animate-soft-fade space-y-6 py-2">
-            {/* Minimalist Category Filter Bar */}
-            <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase border-b border-[#e8e6e1]/50 pb-3">
-              <button
-                type="button"
-                onClick={() => handleFilterChange("all")}
-                className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
-                  feedFilter === "all"
-                    ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
-                    : "text-[#a39c93] hover:text-[#545454]"
-                }`}
-              >
-                {"All"}
-              </button>
-              {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+          /* PROGRESSIVE DISCLOSURE SWIPE FEED VIEW (CLEAN & UNCLUTTERED) */
+          <div className="animate-soft-fade space-y-5 py-2">
+            {/* Step 1: Clean Primary Realm Header */}
+            <div className="space-y-3 border-b border-[#e8e6e1]/50 pb-3">
+              <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase">
                 <button
-                  key={realm}
                   type="button"
-                  onClick={() => handleFilterChange(realm)}
+                  onClick={() => handleRealmFilterChange("all")}
                   className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
-                    feedFilter === realm
+                    feedRealmFilter === "all"
                       ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
                       : "text-[#a39c93] hover:text-[#545454]"
                   }`}
                 >
-                  {REALM_LABELS[realm]}
+                  {"All"}
                 </button>
-              ))}
+                {(Object.keys(REALM_LABELS) as Realm[]).map((realm) => (
+                  <button
+                    key={realm}
+                    type="button"
+                    onClick={() => handleRealmFilterChange(realm)}
+                    className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
+                      feedRealmFilter === realm
+                        ? "text-[#545454] font-semibold border-b-2 border-[#b0382b]"
+                        : "text-[#a39c93] hover:text-[#545454]"
+                    }`}
+                  >
+                    {REALM_LABELS[realm]}
+                  </button>
+                ))}
+              </div>
+
+              {/* Step 2: Progressive Sub-Filter (Gently appears only when a specific Category is chosen) */}
+              {feedRealmFilter !== "all" && (
+                <div className="flex justify-center gap-3 font-sans text-[11px] tracking-wide animate-soft-fade pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => handleThresholdFilterChange("all")}
+                    className={`transition-colors cursor-pointer touch-manipulation ${
+                      feedThresholdFilter === "all"
+                        ? "text-[#b0382b] font-medium underline underline-offset-2"
+                        : "text-[#a39c93] hover:text-[#545454]"
+                    }`}
+                  >
+                    {`All ${REALM_LABELS[feedRealmFilter]}`}
+                  </button>
+                  <span className="text-[#e8e6e1]">{"•"}</span>
+                  {THRESHOLD_LABELS.map((tab, idx) => (
+                    <React.Fragment key={tab.id}>
+                      <button
+                        type="button"
+                        onClick={() => handleThresholdFilterChange(tab.id as FeedThresholdFilter)}
+                        className={`transition-colors cursor-pointer touch-manipulation capitalize ${
+                          feedThresholdFilter === tab.id
+                            ? "text-[#b0382b] font-medium underline underline-offset-2"
+                            : "text-[#a39c93] hover:text-[#545454]"
+                        }`}
+                      >
+                        {tab.title}
+                      </button>
+                      {idx < THRESHOLD_LABELS.length - 1 && (
+                        <span className="text-[#e8e6e1]">{"•"}</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Single Card Container with Touch Swipe Gesture */}
@@ -491,7 +539,7 @@ export default function PostboxPage() {
                 </p>
               </div>
             ) : (
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {/* Active Card */}
                 {filteredEntries[cardIndex] && (
                   <div
