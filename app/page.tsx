@@ -247,7 +247,7 @@ export default function PostboxPage() {
               {"Received."}
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              {"Close the tab and return to your day whenever you're ready."}
+              {"Close the tab and return to your day."}
             </p>
           </div>
         ) : isViewingFeed ? (
