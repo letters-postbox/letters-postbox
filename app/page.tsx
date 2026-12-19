@@ -583,7 +583,7 @@ export default function PostboxPage() {
         )}
       </div>
 
-      {/* 3. Micro-Footer Area */}
+     {/* 3. Micro-Footer Area */}
       <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full space-y-3">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
@@ -599,7 +599,7 @@ export default function PostboxPage() {
         )}
         <div className="pt-2">
           <p className="font-sans text-[10px] tracking-widest text-[#a39c93] uppercase font-medium">
-            {"© Light Up"}
+            {"© 2026 Light Up"}
           </p>
         </div>
       </footer>
