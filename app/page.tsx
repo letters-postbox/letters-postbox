@@ -229,35 +229,35 @@ export default function PostboxPage() {
             rel="noopener noreferrer"
             className="font-sans text-[11px] tracking-widest text-[#b0382b] hover:opacity-80 transition-opacity duration-300 uppercase font-medium inline-block touch-manipulation"
           >
-            letters.postbox
+            {"letters.postbox"}
           </a>
         </div>
 
         {isSubmitted && !isViewingFeed ? (
           <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-              Received.
+              {"Received."}
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              Close the tab and return to your day whenever you&apos;re ready.
+              {"Close the tab and return to your day whenever you're ready."}
             </p>
           </div>
         ) : isViewingFeed ? (
           <div key="viewing-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-              Our small shifts
+              {"Our small shifts"}
             </h1>
             <p className="font-sans text-xs text-[#a39c93] tracking-wider uppercase font-medium pt-1">
-              Shared reflections
+              {"Shared reflections"}
             </p>
           </div>
         ) : !activeRealm ? (
           <div key="home-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-              Hingang malalim.
+              {"Hingang malalim."}
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              Pwede kang matulala, manahimik, at mag-iwan ng linya.
+              {"Pwede kang matulala, manahimik, at mag-iwan ng linya."}
             </p>
           </div>
         ) : (
@@ -284,7 +284,7 @@ export default function PostboxPage() {
                 onClick={() => setIsViewingFeed(true)}
                 className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-2"
               >
-                <span>View our small shifts</span>
+                <span>{"View our small shifts"}</span>
                 <span>{"→"}</span>
               </button>
             </div>
@@ -317,7 +317,7 @@ export default function PostboxPage() {
                     onClick={() => setIsViewingFeed(true)}
                     className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
-                    View our small shifts →
+                    {"View our small shifts →"}
                   </button>
                 </div>
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
@@ -362,13 +362,13 @@ export default function PostboxPage() {
                       className="w-full bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                     />
                     <div className="text-right text-[11px] font-sans text-[#a39c93] tracking-wide pr-1">
-                      {MAX_CHARS - note.length} characters left
+                      {MAX_CHARS - note.length} {"characters left"}
                     </div>
                   </div>
 
                   {/* Somatic Grounding Micro-Footer */}
                   <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-2 pb-1">
-                    Dahan-dahan, at your own pace and time.
+                    {"Dahan-dahan, at your own pace and time."}
                   </p>
 
                   <div className="flex flex-col items-center gap-4 w-full">
@@ -381,7 +381,7 @@ export default function PostboxPage() {
                           : "bg-[#e8e5de] text-[#a8a197] cursor-not-allowed"
                       }`}
                     >
-                      Drop to Postbox
+                      {"Drop to Postbox"}
                     </button>
                     <button
                       type="button"
@@ -389,7 +389,7 @@ export default function PostboxPage() {
                       className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1.5 tracking-wide touch-manipulation select-none"
                     >
                       <span>{"←"}</span>
-                      <span>Change Category</span>
+                      <span>{"Change Category"}</span>
                     </button>
                   </div>
                 </form>
@@ -403,7 +403,7 @@ export default function PostboxPage() {
               {entries.length === 0 ? (
                 <div className="bg-[#ffffff]/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
                   <p className="font-sans text-xs text-[#a39c93] italic">
-                    Tahimik pa ang espasyo. Ang iyong linya ang unang naitala.
+                    {"Tahimik pa ang espasyo. Ang iyong linya ang unang naitala."}
                   </p>
                 </div>
               ) : (
@@ -416,7 +416,7 @@ export default function PostboxPage() {
                       <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
                         <div className="flex items-center gap-2">
                           <span>{REALM_LABELS[item.realm]}</span>
-                          <span>•</span>
+                          <span>{"•"}</span>
                           <span className="capitalize">{item.threshold}</span>
                         </div>
                         {isAdmin && (
@@ -426,12 +426,12 @@ export default function PostboxPage() {
                             className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
                             title="Hide entry"
                           >
-                            [hide]
+                            {"[hide]"}
                           </button>
                         )}
                       </div>
                       <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed pt-0.5">
-                        {&ldquo;}{item.text}{&rdquo;}
+                        {"“"}{item.text}{"”"}
                       </p>
                     </div>
                   ))}
@@ -445,7 +445,7 @@ export default function PostboxPage() {
                     onClick={() => setVisibleCount((prev) => prev + 3)}
                     className="text-xs font-sans text-[#a39c93] underline underline-offset-4 hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
-                    View more lines
+                    {"View more lines"}
                   </button>
                 </div>
               )}
@@ -464,7 +464,7 @@ export default function PostboxPage() {
               className="text-xs font-sans text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-1.5"
             >
               <span>{"←"}</span>
-              <span>Home</span>
+              <span>{"Home"}</span>
             </button>
           </div>
         )}
