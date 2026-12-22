@@ -32,6 +32,12 @@ const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
   },
 };
 
+const THRESHOLD_SUBTITLES: Record<Threshold, string> = {
+  huminga: "Setting down a weight",
+  dumaloy: "Taking an imperfect step",
+  tumindig: "Holding a quiet boundary",
+};
+
 const REALM_LABELS: Record<Realm, string> = {
   corporate: "Work",
   family: "Home",
@@ -357,9 +363,12 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Specific Question Prompt */}
+                {/* Subtitle Context Line + Specific Question Prompt */}
                 <div className="text-center space-y-2 pt-1">
-                  <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2 max-w-sm mx-auto">
+                  <p className="font-sans text-xs text-[#a39c93] tracking-wide italic">
+                    {THRESHOLD_SUBTITLES[activeThreshold]}
+                  </p>
+                  <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug max-w-sm mx-auto">
                     {currentQuestion}
                   </p>
                 </div>
@@ -521,3 +530,4 @@ export default function PostboxPage() {
     </main>
   );
 }
+
