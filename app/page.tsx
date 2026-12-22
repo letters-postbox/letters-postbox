@@ -62,6 +62,7 @@ export default function PostboxPage() {
     async function loadEntries() {
       const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
       if (url && key) {
         const cleanUrl = url.replace(/\/$/, "");
         try {
@@ -142,6 +143,7 @@ export default function PostboxPage() {
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
@@ -185,6 +187,7 @@ export default function PostboxPage() {
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
@@ -244,10 +247,10 @@ export default function PostboxPage() {
         {isSubmitted && !isViewingFeed ? (
           <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-              {"Received."}
+              {"Received and shared."}
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              {"Close the tab and return to your day."}
+              {"For more small shifts, balik ka lang ulit."}
             </p>
           </div>
         ) : isViewingFeed ? (
@@ -472,7 +475,7 @@ export default function PostboxPage() {
                             className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
                             title="Hide entry"
                           >
-                            {"[hide]"}
+                            {"hide"}
                           </button>
                         )}
                       </div>
