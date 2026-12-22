@@ -32,12 +32,6 @@ const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
   },
 };
 
-const THRESHOLD_SUBTITLES: Record<Threshold, string> = {
-  huminga: "Setting down a weight",
-  dumaloy: "Taking an imperfect step",
-  tumindig: "Holding a quiet boundary",
-};
-
 const REALM_LABELS: Record<Realm, string> = {
   corporate: "Work",
   family: "Home",
@@ -363,12 +357,9 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Subtitle Context Line + Specific Question Prompt */}
+                {/* Specific Question Prompt */}
                 <div className="text-center space-y-2 pt-1">
-                  <p className="font-sans text-xs text-[#a39c93] tracking-wide italic">
-                    {THRESHOLD_SUBTITLES[activeThreshold]}
-                  </p>
-                  <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug max-w-sm mx-auto">
+                  <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2 max-w-sm mx-auto">
                     {currentQuestion}
                   </p>
                 </div>
@@ -513,7 +504,7 @@ export default function PostboxPage() {
       </div>
 
       {/* 3. Micro-Footer Area */}
-      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full space-y-3">
+      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
             <button
@@ -526,11 +517,6 @@ export default function PostboxPage() {
             </button>
           </div>
         )}
-        <div className="pt-2">
-          <p className="font-sans text-[10px] tracking-widest text-[#a39c93] uppercase font-medium">
-            {"© 2026 Light Up"}
-          </p>
-        </div>
       </footer>
     </main>
   );
