@@ -221,6 +221,12 @@ export default function PostboxPage() {
     ? PROMPT_MATRIX[activeRealm][activeThreshold]
     : "";
 
+  const safeIndex = Math.min(
+    currentSwipeIndex,
+    Math.max(0, filteredEntries.length - 1)
+  );
+  const currentEntry = filteredEntries[safeIndex];
+
   // Touch Swipe Gesture Handlers
   const minSwipeDistance = 40;
 
@@ -239,23 +245,23 @@ export default function PostboxPage() {
     const isLeftSwipe = distance > minSwipeDistance;
     const isRightSwipe = distance < -minSwipeDistance;
 
-    if (isLeftSwipe && currentSwipeIndex < filteredEntries.length - 1) {
-      setCurrentSwipeIndex((prev) => prev + 1);
+    if (isLeftSwipe && safeIndex < filteredEntries.length - 1) {
+      setCurrentSwipeIndex(safeIndex + 1);
     }
-    if (isRightSwipe && currentSwipeIndex > 0) {
-      setCurrentSwipeIndex((prev) => prev - 1);
+    if (isRightSwipe && safeIndex > 0) {
+      setCurrentSwipeIndex(safeIndex - 1);
     }
   };
 
   const handleSwipeLeft = () => {
-    if (currentSwipeIndex < filteredEntries.length - 1) {
-      setCurrentSwipeIndex((prev) => prev + 1);
+    if (safeIndex < filteredEntries.length - 1) {
+      setCurrentSwipeIndex(safeIndex + 1);
     }
   };
 
   const handleSwipeRight = () => {
-    if (currentSwipeIndex > 0) {
-      setCurrentSwipeIndex((prev) => prev - 1);
+    if (safeIndex > 0) {
+      setCurrentSwipeIndex(safeIndex - 1);
     }
   };
 
@@ -510,22 +516,22 @@ export default function PostboxPage() {
                     onTouchEnd={onTouchEnd}
                     className="touch-pan-y select-none"
                   >
-                    {filteredEntries[currentSwipeIndex] && (
+                    {currentEntry && (
                       <div
-                        key={filteredEntries[currentSwipeIndex].id}
+                        key={currentEntry.id}
                         className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-6 md:p-7 space-y-4 text-left shadow-sm transition-all relative animate-soft-fade min-h-[200px] flex flex-col justify-between"
                       >
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
                             <div className="flex items-center gap-2">
-                              <span>{REALM_LABELS[filteredEntries[currentSwipeIndex].realm]}</span>
+                              <span>{REALM_LABELS[currentEntry.realm]}</span>
                               <span>{"•"}</span>
-                              <span className="capitalize">{filteredEntries[currentSwipeIndex].threshold}</span>
+                              <span className="capitalize">{currentEntry.threshold}</span>
                             </div>
                             {isAdmin && (
                               <button
                                 type="button"
-                                onClick={() => handleHideEntry(filteredEntries[currentSwipeIndex].id)}
+                                onClick={() => handleHideEntry(currentEntry.id)}
                                 className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
                                 title="Hide entry"
                               >
@@ -534,18 +540,18 @@ export default function PostboxPage() {
                             )}
                           </div>
 
-                          {/* Threshold Context Line */}
+                          {/* Context Line inside shared shifts entry card */}
                           <p className="font-sans text-xs text-[#a39c93] tracking-wide italic">
-                            {THRESHOLD_SUBTITLES[filteredEntries[currentSwipeIndex].threshold]}
+                            {THRESHOLD_SUBTITLES[currentEntry.threshold]}
                           </p>
                         </div>
 
                         <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed py-1">
-                          {"“"}{filteredEntries[currentSwipeIndex].text}{"”"}
+                          {"“"}{currentEntry.text}{"”"}
                         </p>
 
                         <div className="text-right text-[10px] font-sans text-[#a39c93] tracking-wider pt-2 border-t border-[#e8e6e1]/30">
-                          {currentSwipeIndex + 1} {"of"} {filteredEntries.length}
+                          {safeIndex + 1} {"of"} {filteredEntries.length}
                         </div>
                       </div>
                     )}
@@ -555,10 +561,10 @@ export default function PostboxPage() {
                   <div className="flex items-center justify-between pt-2 px-2">
                     <button
                       type="button"
-                      disabled={currentSwipeIndex === 0}
+                      disabled={safeIndex === 0}
                       onClick={handleSwipeRight}
                       className={`font-sans text-xs transition-colors duration-300 font-medium cursor-pointer touch-manipulation flex items-center gap-1 ${
-                        currentSwipeIndex === 0
+                        safeIndex === 0
                           ? "text-[#e8e5de] cursor-not-allowed"
                           : "text-[#a39c93] hover:text-[#b0382b]"
                       }`}
@@ -568,15 +574,15 @@ export default function PostboxPage() {
                     </button>
 
                     <span className="font-sans text-[11px] text-[#a39c93] italic tracking-wide">
-                      {"Swipe or use arrows"}
+                      {"Use arrows or swipe"}
                     </span>
 
                     <button
                       type="button"
-                      disabled={currentSwipeIndex >= filteredEntries.length - 1}
+                      disabled={safeIndex >= filteredEntries.length - 1}
                       onClick={handleSwipeLeft}
                       className={`font-sans text-xs transition-colors duration-300 font-medium cursor-pointer touch-manipulation flex items-center gap-1 ${
-                        currentSwipeIndex >= filteredEntries.length - 1
+                        safeIndex >= filteredEntries.length - 1
                           ? "text-[#e8e5de] cursor-not-allowed"
                           : "text-[#a39c93] hover:text-[#b0382b]"
                       }`}
