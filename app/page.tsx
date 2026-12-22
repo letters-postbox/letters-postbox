@@ -523,7 +523,7 @@ export default function PostboxPage() {
                     {currentEntry && (
                       <div
                         key={currentEntry.id}
-                        className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-6 md:p-7 space-y-4 text-left shadow-sm transition-all relative animate-soft-fade min-h-[200px] flex flex-col justify-between"
+                        className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-6 md:p-7 space-y-4 text-left shadow-sm transition-all relative animate-soft-fade min-h-[180px] flex flex-col justify-between"
                       >
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
@@ -553,32 +553,28 @@ export default function PostboxPage() {
                         <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed py-1">
                           {"“"}{currentEntry.text}{"”"}
                         </p>
-
-                        <div className="text-right text-[10px] font-sans text-[#a39c93] tracking-wider pt-2 border-t border-[#e8e6e1]/30">
-                          {safeIndex + 1} {"of"} {filteredEntries.length}
-                        </div>
                       </div>
                     )}
                   </div>
 
-                  {/* Desktop Arrows & Mobile Swipe Indicators */}
-                  <div className="flex items-center justify-between pt-2 px-2">
+                  {/* Clean Minimalist Navigation Bar (Option 2) */}
+                  <div className="flex items-center justify-between pt-2 px-2 text-[#a39c93]">
                     <button
                       type="button"
                       disabled={safeIndex === 0}
                       onClick={handleSwipeRight}
                       className={`font-sans text-xs transition-colors duration-300 font-medium cursor-pointer touch-manipulation flex items-center gap-1 ${
                         safeIndex === 0
-                          ? "text-[#e8e5de] cursor-not-allowed"
-                          : "text-[#a39c93] hover:text-[#b0382b]"
+                          ? "opacity-30 cursor-not-allowed"
+                          : "hover:text-[#b0382b]"
                       }`}
                     >
                       <span>{"←"}</span>
                       <span>{"Previous"}</span>
                     </button>
 
-                    <span className="font-sans text-[11px] text-[#a39c93] italic tracking-wide">
-                      {"Use arrows or swipe"}
+                    <span className="font-sans text-[11px] tracking-wider">
+                      {safeIndex + 1} {"of"} {filteredEntries.length}
                     </span>
 
                     <button
@@ -587,8 +583,8 @@ export default function PostboxPage() {
                       onClick={handleSwipeLeft}
                       className={`font-sans text-xs transition-colors duration-300 font-medium cursor-pointer touch-manipulation flex items-center gap-1 ${
                         safeIndex >= filteredEntries.length - 1
-                          ? "text-[#e8e5de] cursor-not-allowed"
-                          : "text-[#a39c93] hover:text-[#b0382b]"
+                          ? "opacity-30 cursor-not-allowed"
+                          : "hover:text-[#b0382b]"
                       }`}
                     >
                       <span>{"Next"}</span>
@@ -625,3 +621,4 @@ export default function PostboxPage() {
     </main>
   );
 }
+
