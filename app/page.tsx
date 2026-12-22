@@ -32,6 +32,12 @@ const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
   },
 };
 
+const THRESHOLD_SUBTITLES: Record<Threshold, string> = {
+  huminga: "Setting down a weight",
+  dumaloy: "Taking an imperfect step",
+  tumindig: "Holding a quiet boundary",
+};
+
 const REALM_LABELS: Record<Realm, string> = {
   corporate: "Work",
   family: "Home",
@@ -51,7 +57,9 @@ export default function PostboxPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isViewingFeed, setIsViewingFeed] = useState(false);
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
-  const [visibleCount, setVisibleCount] = useState(3);
+  const [currentSwipeIndex, setCurrentSwipeIndex] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [touchEndX, setTouchEndX] = useState<number | null>(null);
   const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
@@ -174,7 +182,7 @@ export default function PostboxPage() {
     setActiveRealm(null);
     setActiveThreshold("huminga");
     setFeedFilter("all");
-    setVisibleCount(3);
+    setCurrentSwipeIndex(0);
   };
 
   const handleHideEntry = async (id: string) => {
@@ -212,6 +220,44 @@ export default function PostboxPage() {
   const currentQuestion = activeRealm
     ? PROMPT_MATRIX[activeRealm][activeThreshold]
     : "";
+
+  // Touch Swipe Gesture Handlers
+  const minSwipeDistance = 40;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEndX(null);
+    setTouchStartX(e.touches.clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEndX(e.touches.clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStartX || !touchEndX) return;
+    const distance = touchStartX - touchEndX;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe && currentSwipeIndex < filteredEntries.length - 1) {
+      setCurrentSwipeIndex((prev) => prev + 1);
+    }
+    if (isRightSwipe && currentSwipeIndex > 0) {
+      setCurrentSwipeIndex((prev) => prev - 1);
+    }
+  };
+
+  const handleSwipeLeft = () => {
+    if (currentSwipeIndex < filteredEntries.length - 1) {
+      setCurrentSwipeIndex((prev) => prev + 1);
+    }
+  };
+
+  const handleSwipeRight = () => {
+    if (currentSwipeIndex > 0) {
+      setCurrentSwipeIndex((prev) => prev - 1);
+    }
+  };
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#545454] flex flex-col justify-between px-6 py-10 md:py-16 selection:bg-[#b0382b]/20 selection:text-[#b0382b]">
@@ -291,7 +337,7 @@ export default function PostboxPage() {
                 type="button"
                 onClick={() => {
                   setIsViewingFeed(true);
-                  setVisibleCount(3);
+                  setCurrentSwipeIndex(0);
                 }}
                 className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none inline-flex items-center gap-2"
               >
@@ -327,7 +373,7 @@ export default function PostboxPage() {
                     type="button"
                     onClick={() => {
                       setIsViewingFeed(true);
-                      setVisibleCount(3);
+                      setCurrentSwipeIndex(0);
                     }}
                     className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
                   >
@@ -411,7 +457,7 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Collective Feed View */
+          /* Swiping Card Collective Feed View */
           <div className="animate-soft-fade space-y-6 py-2">
             {/* Category Filter Tabs */}
             <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase border-b border-[#e8e6e1]/50 pb-3">
@@ -419,7 +465,7 @@ export default function PostboxPage() {
                 type="button"
                 onClick={() => {
                   setFeedFilter("all");
-                  setVisibleCount(3);
+                  setCurrentSwipeIndex(0);
                 }}
                 className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
                   feedFilter === "all"
@@ -435,7 +481,7 @@ export default function PostboxPage() {
                   type="button"
                   onClick={() => {
                     setFeedFilter(realm);
-                    setVisibleCount(3);
+                    setCurrentSwipeIndex(0);
                   }}
                   className={`transition-colors duration-300 cursor-pointer touch-manipulation select-none pb-1 ${
                     feedFilter === realm
@@ -448,7 +494,7 @@ export default function PostboxPage() {
               ))}
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               {filteredEntries.length === 0 ? (
                 <div className="bg-[#ffffff]/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
                   <p className="font-sans text-xs text-[#a39c93] italic">
@@ -457,45 +503,88 @@ export default function PostboxPage() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {filteredEntries.slice(0, visibleCount).map((item) => (
-                    <div
-                      key={item.id}
-                      className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-left shadow-sm transition-all relative"
-                    >
-                      <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
-                        <div className="flex items-center gap-2">
-                          <span>{REALM_LABELS[item.realm]}</span>
-                          <span>{"•"}</span>
-                          <span className="capitalize">{item.threshold}</span>
-                        </div>
-                        {isAdmin && (
-                          <button
-                            type="button"
-                            onClick={() => handleHideEntry(item.id)}
-                            className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
-                            title="Hide entry"
-                          >
-                            {"hide"}
-                          </button>
-                        )}
-                      </div>
-                      <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed pt-0.5">
-                        {"“"}{item.text}{"”"}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {visibleCount < filteredEntries.length && (
-                <div className="text-center pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((prev) => prev + 3)}
-                    className="text-xs font-sans text-[#a39c93] underline underline-offset-4 hover:text-[#b0382b] transition-colors duration-300 font-medium tracking-wide cursor-pointer touch-manipulation select-none"
+                  {/* Touch Swipeable Card Deck */}
+                  <div
+                    onTouchStart={onTouchStart}
+                    onTouchMove={onTouchMove}
+                    onTouchEnd={onTouchEnd}
+                    className="touch-pan-y select-none"
                   >
-                    {"View more lines"}
-                  </button>
+                    {filteredEntries[currentSwipeIndex] && (
+                      <div
+                        key={filteredEntries[currentSwipeIndex].id}
+                        className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-6 md:p-7 space-y-4 text-left shadow-sm transition-all relative animate-soft-fade min-h-[200px] flex flex-col justify-between"
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between text-[10px] font-sans tracking-widest uppercase text-[#a39c93]">
+                            <div className="flex items-center gap-2">
+                              <span>{REALM_LABELS[filteredEntries[currentSwipeIndex].realm]}</span>
+                              <span>{"•"}</span>
+                              <span className="capitalize">{filteredEntries[currentSwipeIndex].threshold}</span>
+                            </div>
+                            {isAdmin && (
+                              <button
+                                type="button"
+                                onClick={() => handleHideEntry(filteredEntries[currentSwipeIndex].id)}
+                                className="text-[#a39c93] hover:text-[#b0382b] transition-colors text-[10px] lowercase cursor-pointer touch-manipulation opacity-50 hover:opacity-100"
+                                title="Hide entry"
+                              >
+                                {"[hide]"}
+                              </button>
+                            )}
+                          </div>
+
+                          {/* Threshold Context Line */}
+                          <p className="font-sans text-xs text-[#a39c93] tracking-wide italic">
+                            {THRESHOLD_SUBTITLES[filteredEntries[currentSwipeIndex].threshold]}
+                          </p>
+                        </div>
+
+                        <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed py-1">
+                          {"“"}{filteredEntries[currentSwipeIndex].text}{"”"}
+                        </p>
+
+                        <div className="text-right text-[10px] font-sans text-[#a39c93] tracking-wider pt-2 border-t border-[#e8e6e1]/30">
+                          {currentSwipeIndex + 1} {"of"} {filteredEntries.length}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Desktop Arrows & Mobile Swipe Indicators */}
+                  <div className="flex items-center justify-between pt-2 px-2">
+                    <button
+                      type="button"
+                      disabled={currentSwipeIndex === 0}
+                      onClick={handleSwipeRight}
+                      className={`font-sans text-xs transition-colors duration-300 font-medium cursor-pointer touch-manipulation flex items-center gap-1 ${
+                        currentSwipeIndex === 0
+                          ? "text-[#e8e5de] cursor-not-allowed"
+                          : "text-[#a39c93] hover:text-[#b0382b]"
+                      }`}
+                    >
+                      <span>{"←"}</span>
+                      <span>{"Previous"}</span>
+                    </button>
+
+                    <span className="font-sans text-[11px] text-[#a39c93] italic tracking-wide">
+                      {"Swipe or use arrows"}
+                    </span>
+
+                    <button
+                      type="button"
+                      disabled={currentSwipeIndex >= filteredEntries.length - 1}
+                      onClick={handleSwipeLeft}
+                      className={`font-sans text-xs transition-colors duration-300 font-medium cursor-pointer touch-manipulation flex items-center gap-1 ${
+                        currentSwipeIndex >= filteredEntries.length - 1
+                          ? "text-[#e8e5de] cursor-not-allowed"
+                          : "text-[#a39c93] hover:text-[#b0382b]"
+                      }`}
+                    >
+                      <span>{"Next"}</span>
+                      <span>{"→"}</span>
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -504,7 +593,7 @@ export default function PostboxPage() {
       </div>
 
       {/* 3. Micro-Footer Area */}
-      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full">
+      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full space-y-3">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
             <button
@@ -517,6 +606,11 @@ export default function PostboxPage() {
             </button>
           </div>
         )}
+        <div className="pt-2">
+          <p className="font-sans text-[10px] tracking-widest text-[#a39c93] uppercase font-medium">
+            {"© 2026 Light Up"}
+          </p>
+        </div>
       </footer>
     </main>
   );
