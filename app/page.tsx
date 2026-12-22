@@ -230,17 +230,21 @@ export default function PostboxPage() {
   // Touch Swipe Gesture Handlers
   const minSwipeDistance = 40;
 
-  const onTouchStart = (e: React.TouchEvent) => {
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     setTouchEndX(null);
-    setTouchStartX(e.touches.clientX);
+    if (e.touches && e.touches[0]) {
+      setTouchStartX(e.touches[0].clientX);
+    }
   };
 
-  const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEndX(e.touches.clientX);
+  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches && e.touches[0]) {
+      setTouchEndX(e.touches[0].clientX);
+    }
   };
 
   const onTouchEnd = () => {
-    if (!touchStartX || !touchEndX) return;
+    if (touchStartX === null || touchEndX === null) return;
     const distance = touchStartX - touchEndX;
     const isLeftSwipe = distance > minSwipeDistance;
     const isRightSwipe = distance < -minSwipeDistance;
