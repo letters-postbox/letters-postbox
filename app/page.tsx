@@ -306,7 +306,7 @@ export default function PostboxPage() {
               {"Received and shared."}
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              {"For more small shifts, balik ka lang ulit."}
+              {"Choosing differently takes time. The Postbox is always waiting for you. Balik ka lang ulit."}
             </p>
           </div>
         ) : isViewingFeed ? (
@@ -621,4 +621,3 @@ export default function PostboxPage() {
     </main>
   );
 }
-
