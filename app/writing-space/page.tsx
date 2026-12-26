@@ -59,7 +59,6 @@ export default function WritingSpacePage() {
             {"letters.postbox"}
           </a>
         </div>
-
         <div className="animate-soft-fade space-y-2 pt-3">
           <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
             {"Hingang malalim."}
@@ -83,23 +82,23 @@ export default function WritingSpacePage() {
             />
           </div>
 
-          {/* Somatic Grounding Micro-Text */}
-          <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-1 pb-1">
+          {/* Somatic Grounding Micro-Text (Primary Grounding Element) */}
+          <p className="font-sans text-xs md:text-sm text-[#737373] italic tracking-wide text-center pt-1 pb-1">
             {"Dahan-dahan. At your own pace and time."}
           </p>
 
-          {/* Action Options Bar (LEFT: Copy | RIGHT: Clear & Leave) */}
-          <div className="flex items-center justify-between pt-2 font-sans text-xs px-1">
+          {/* Action Options Bar (Balanced Micro-Actions) */}
+          <div className="flex items-center justify-between pt-2 font-sans text-[11px] px-1">
             {/* Left Action: Copy */}
             <button
               type="button"
               onClick={handleCopy}
               disabled={!hasText}
-              className={`transition-colors duration-200 font-medium touch-manipulation ${
+              className={`transition-colors duration-200 font-normal touch-manipulation ${
                 copied
                   ? "text-[#b0382b]"
                   : hasText
-                  ? "text-[#545454] hover:text-[#b0382b] cursor-pointer"
+                  ? "text-[#737373] hover:text-[#b0382b] cursor-pointer"
                   : "text-[#a39c93] hover:text-[#b0382b] cursor-not-allowed"
               }`}
             >
@@ -110,9 +109,9 @@ export default function WritingSpacePage() {
             <button
               type="button"
               onClick={handleClearAndLeave}
-              className={`transition-colors duration-200 font-medium cursor-pointer touch-manipulation ${
+              className={`transition-colors duration-200 font-normal cursor-pointer touch-manipulation ${
                 hasText
-                  ? "text-[#545454] hover:text-[#b0382b]"
+                  ? "text-[#737373] hover:text-[#b0382b]"
                   : "text-[#a39c93] hover:text-[#b0382b]"
               }`}
             >
