@@ -303,10 +303,10 @@ export default function PostboxPage() {
         {isSubmitted && !isViewingFeed ? (
           <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-              {"Received and shared."}
+              {"You chose differently today."}
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              {"Choosing differently takes time. The Postbox is always waiting for you. Balik ka lang ulit."}
+              {"Kapag handa ka na, balik ka lang ulit."}
             </p>
           </div>
         ) : isViewingFeed ? (
