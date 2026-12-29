@@ -115,6 +115,7 @@ export default function PostboxPage() {
                 apikey: key,
                 Authorization: `Bearer ${key}`,
               },
+              cache: "no-store", // Prevents Vercel/Next.js from serving cached responses
             }
           );
           if (res.ok) {
@@ -202,6 +203,7 @@ export default function PostboxPage() {
             threshold: activeThreshold,
             text: note.trim(),
           }),
+          cache: "no-store",
         });
       } catch (err) {
         console.error("Cloud sync failed:", err);
@@ -238,6 +240,7 @@ export default function PostboxPage() {
             apikey: key,
             Authorization: `Bearer ${key}`,
           },
+          cache: "no-store",
         });
       } catch (err) {
         console.error("Delete failed on cloud:", err);
@@ -264,9 +267,9 @@ export default function PostboxPage() {
   const dumaloyCount = entries.filter((e) => e.threshold === "dumaloy").length;
   const tumindigCount = entries.filter((e) => e.threshold === "tumindig").length;
 
-  const humingaPct = totalEntriesCount > 0 ? Math.round((humingaCount / totalEntriesCount) * 100) : 50;
-  const dumaloyPct = totalEntriesCount > 0 ? Math.round((dumaloyCount / totalEntriesCount) * 100) : 30;
-  const tumindigPct = totalEntriesCount > 0 ? Math.round((tumindigCount / totalEntriesCount) * 100) : 20;
+  const humingaPct = totalEntriesCount > 0 ? Math.round((humingaCount / totalEntriesCount) * 100) : 0;
+  const dumaloyPct = totalEntriesCount > 0 ? Math.round((dumaloyCount / totalEntriesCount) * 100) : 0;
+  const tumindigPct = totalEntriesCount > 0 ? Math.round((tumindigCount / totalEntriesCount) * 100) : 0;
 
   // Determine dominant threshold
   let topThreshold: Threshold = "huminga";
@@ -291,7 +294,9 @@ export default function PostboxPage() {
   if (realmCounts.family > realmCounts[topRealm]) topRealm = "family";
   if (realmCounts.relationships > realmCounts[topRealm]) topRealm = "relationships";
 
-  const macroStatement = `In recent days, ${topPct}% of us are ${VERB_MAP[topThreshold]} ${REALM_PHRASE_MAP[topRealm]}.`;
+  const macroStatement = totalEntriesCount > 0
+    ? `In recent days, ${topPct}% of us are ${VERB_MAP[topThreshold]} ${REALM_PHRASE_MAP[topRealm]}.`
+    : "In recent days, we are taking space to sense where we stand.";
 
   const safeIndex = Math.min(
     currentSwipeIndex,
