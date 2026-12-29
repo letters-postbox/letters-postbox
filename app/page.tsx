@@ -52,7 +52,7 @@ const PLACEHOLDER_MATRIX: Record<Realm, Record<Threshold, string>> = {
   },
 };
 
-// 🏷️ Subtitles for Posted Micro Cards (Patterned after approved meta phrases)
+// 🏷️ Subtitles for Posted Micro Cards
 const THRESHOLD_SUBTITLES: Record<Threshold, string> = {
   huminga: "Lessening a burden",
   dumaloy: "Taking an imperfect step",
@@ -537,7 +537,7 @@ export default function PostboxPage() {
             {/* MACRO COLLECTIVE MIRROR CARD */}
             <div className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-center shadow-sm">
               <span className="font-sans text-[10px] tracking-widest uppercase text-[#b0382b] font-medium">
-                {"Collective Tapestry"}
+                {"SENSING WHERE WE ARE"}
               </span>
               <p className="font-serif text-base md:text-lg text-[#545454] leading-snug">
                 {macroStatement}
