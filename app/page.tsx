@@ -63,7 +63,6 @@ export default function PostboxPage() {
   const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // EXACT MODIFICATION: 140 character limit constraint
   const MAX_CHARS = 140;
 
   useEffect(() => {
@@ -225,7 +224,6 @@ export default function PostboxPage() {
 
   const currentEntry = filteredEntries[safeIndex];
 
-  // Touch Swipe Gesture Handlers
   const minSwipeDistance = 40;
 
   const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -299,7 +297,6 @@ export default function PostboxPage() {
         </div>
 
         {isSubmitted && !isViewingFeed ? (
-          /* EXACT MODIFICATION: Updated Confirmation Message */
           <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
               {"You chose differently today."}
@@ -335,7 +332,6 @@ export default function PostboxPage() {
       {/* 2. Main Interaction Area */}
       <div className="max-w-md mx-auto w-full my-auto py-6">
         {isSubmitted && !isViewingFeed ? (
-          /* Progressive Confirmation Screen */
           <div
             key="submitted-action"
             className="animate-soft-fade flex flex-col items-center gap-6 py-6 w-full max-w-xs mx-auto text-center"
@@ -359,7 +355,6 @@ export default function PostboxPage() {
         ) : !isSubmitted && !isViewingFeed ? (
           <div>
             {!activeRealm ? (
-              /* Step 1: Category Selection + Direct Feed Link */
               <div
                 key="home-categories"
                 className="animate-soft-fade flex flex-col items-center gap-6 py-4 w-full max-w-xs mx-auto text-center"
@@ -392,9 +387,7 @@ export default function PostboxPage() {
                 <div className="border-t border-[#e8e6e1]/60 w-full" />
               </div>
             ) : (
-              /* Step 2: Direct Writing Space with Threshold Tabs */
               <div key="writing-space" className="animate-soft-fade space-y-6">
-                {/* Threshold Tabs (Huminga / Dumaloy / Tumindig) */}
                 <div className="flex justify-center gap-7 font-sans text-xs tracking-wider uppercase w-full border-b border-[#e8e6e1]/50 pb-4">
                   {THRESHOLD_LABELS.map((tab) => (
                     <button
@@ -412,17 +405,14 @@ export default function PostboxPage() {
                   ))}
                 </div>
 
-                {/* Specific Question Prompt */}
                 <div className="text-center space-y-2 pt-1">
                   <p className="font-serif text-lg md:text-xl text-[#545454] leading-snug pt-2 max-w-sm mx-auto">
                     {currentQuestion}
                   </p>
                 </div>
 
-                {/* Form */}
                 <form onSubmit={handleSubmit} className="space-y-6 pt-1 flex flex-col items-center">
                   <div className="space-y-1.5 w-full">
-                    {/* EXACT MODIFICATION: rows={2} and maxLength={140} */}
                     <textarea
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
@@ -436,12 +426,12 @@ export default function PostboxPage() {
                     </div>
                   </div>
 
-                  {/* Somatic Grounding Micro-Footer */}
                   <p className="font-sans text-[11px] text-[#a39c93] italic tracking-wide text-center pt-2 pb-1">
                     {"Dahan-dahan, at your own pace and time."}
                   </p>
 
-                  <div className="flex flex-col items-center gap-4 w-full">
+                  {/* VISUAL FIX 1: Proper spacing between Drop to Postbox & Change Category */}
+                  <div className="flex flex-col items-center gap-5 w-full pt-2">
                     <button
                       type="submit"
                       disabled={!note.trim()}
@@ -453,10 +443,11 @@ export default function PostboxPage() {
                     >
                       {"Drop to Postbox"}
                     </button>
+
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
-                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1.5 tracking-wide touch-manipulation select-none"
+                      className="font-sans text-xs text-[#a39c93] hover:text-[#b0382b] active:text-[#b0382b] transition-colors duration-300 cursor-pointer inline-flex items-center gap-1.5 tracking-wide touch-manipulation select-none pt-3 mt-1"
                     >
                       <span>{"←"}</span>
                       <span>{"Change Category"}</span>
@@ -467,9 +458,7 @@ export default function PostboxPage() {
             )}
           </div>
         ) : (
-          /* Swiping Card Collective Feed View */
           <div className="animate-soft-fade space-y-6 py-2">
-            {/* Category Filter Tabs */}
             <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase border-b border-[#e8e6e1]/50 pb-3">
               <button
                 type="button"
@@ -513,7 +502,6 @@ export default function PostboxPage() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {/* Touch Swipeable Card Deck */}
                   <div
                     onTouchStart={onTouchStart}
                     onTouchMove={onTouchMove}
@@ -543,7 +531,6 @@ export default function PostboxPage() {
                               </button>
                             )}
                           </div>
-                          {/* Context Line inside shared shifts entry card */}
                           <p className="font-sans text-xs text-[#a39c93] tracking-wide italic">
                             {THRESHOLD_SUBTITLES[currentEntry.threshold]}
                           </p>
@@ -555,7 +542,6 @@ export default function PostboxPage() {
                     )}
                   </div>
 
-                  {/* Clean Minimalist Navigation Bar */}
                   <div className="flex items-center justify-between pt-2 px-2 text-[#a39c93]">
                     <button
                       type="button"
@@ -595,7 +581,8 @@ export default function PostboxPage() {
       </div>
 
       {/* 3. Micro-Footer Area */}
-      <footer className="text-center pt-8 pb-4 max-w-md mx-auto w-full space-y-3">
+      {/* VISUAL FIX 2: Increased vertical separation (pt-12, space-y-8) so Home floats gracefully above copyright */}
+      <footer className="text-center pt-12 pb-6 max-w-md mx-auto w-full space-y-8">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
             <button
@@ -608,7 +595,7 @@ export default function PostboxPage() {
             </button>
           </div>
         )}
-        <div className="pt-2">
+        <div>
           <p className="font-sans text-[10px] tracking-widest text-[#a39c93] uppercase font-medium">
             {"© 2026 Light Up"}
           </p>
@@ -617,3 +604,5 @@ export default function PostboxPage() {
     </main>
   );
 }
+
+
