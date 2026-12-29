@@ -44,7 +44,7 @@ const PLACEHOLDER_MATRIX: Record<Realm, Record<Threshold, string>> = {
     tumindig: "On resting without feeling guilty...",
   },
   relationships: {
-    huminga: "On stepping back from saving everyone...",
+    huminga: "On letting them handle their own reaction...",
     dumaloy: "On stopping the need to prove yourself...",
     tumindig: "On putting your own needs first...",
   },
