@@ -52,10 +52,11 @@ const PLACEHOLDER_MATRIX: Record<Realm, Record<Threshold, string>> = {
   },
 };
 
+// 🏷️ Subtitles for Posted Micro Cards (Patterned after approved meta phrases)
 const THRESHOLD_SUBTITLES: Record<Threshold, string> = {
-  huminga: "Setting down a weight",
+  huminga: "Lessening a burden",
   dumaloy: "Taking an imperfect step",
-  tumindig: "Holding a quiet boundary",
+  tumindig: "Holding a boundary",
 };
 
 const REALM_LABELS: Record<Realm, string> = {
