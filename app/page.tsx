@@ -63,14 +63,14 @@ export default function PostboxPage() {
   const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  const MAX_CHARS = 300;
+  // EXACT MODIFICATION: Changed from 300 to 140
+  const MAX_CHARS = 140;
 
   useEffect(() => {
     let isMounted = true;
     async function loadEntries() {
       const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
       if (url && key) {
         const cleanUrl = url.replace(/\/$/, "");
         try {
@@ -151,7 +151,6 @@ export default function PostboxPage() {
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
@@ -188,18 +187,16 @@ export default function PostboxPage() {
   const handleHideEntry = async (id: string) => {
     const updated = entries.filter((item) => item.id !== id);
     setEntries(updated);
-
     if (typeof window !== "undefined") {
       localStorage.setItem("postbox_entries", JSON.stringify(updated));
     }
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
-        await fetch(`cleanUrl/rest/v1/postboxentries?id=eq.{id}`, {
+        await fetch(`${cleanUrl}/rest/v1/postbox_entries?id=eq.${id}`, {
           method: "DELETE",
           headers: {
             apikey: key,
@@ -225,6 +222,7 @@ export default function PostboxPage() {
     currentSwipeIndex,
     Math.max(0, filteredEntries.length - 1)
   );
+
   const currentEntry = filteredEntries[safeIndex];
 
   // Touch Swipe Gesture Handlers
@@ -427,7 +425,7 @@ export default function PostboxPage() {
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="Write here..."
-                      rows={5}
+                      rows={2}
                       maxLength={MAX_CHARS}
                       className="w-full bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                     />
@@ -543,13 +541,11 @@ export default function PostboxPage() {
                               </button>
                             )}
                           </div>
-
                           {/* Context Line inside shared shifts entry card */}
                           <p className="font-sans text-xs text-[#a39c93] tracking-wide italic">
                             {THRESHOLD_SUBTITLES[currentEntry.threshold]}
                           </p>
                         </div>
-
                         <p className="font-sans text-sm md:text-base text-[#545454] leading-relaxed py-1">
                           {"“"}{currentEntry.text}{"”"}
                         </p>
@@ -557,7 +553,7 @@ export default function PostboxPage() {
                     )}
                   </div>
 
-                  {/* Clean Minimalist Navigation Bar (Option 2) */}
+                  {/* Clean Minimalist Navigation Bar */}
                   <div className="flex items-center justify-between pt-2 px-2 text-[#a39c93]">
                     <button
                       type="button"
@@ -572,11 +568,9 @@ export default function PostboxPage() {
                       <span>{"←"}</span>
                       <span>{"Previous"}</span>
                     </button>
-
                     <span className="font-sans text-[11px] tracking-wider">
                       {safeIndex + 1} {"of"} {filteredEntries.length}
                     </span>
-
                     <button
                       type="button"
                       disabled={safeIndex >= filteredEntries.length - 1}
@@ -621,4 +615,3 @@ export default function PostboxPage() {
     </main>
   );
 }
-
