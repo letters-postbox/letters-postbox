@@ -70,10 +70,11 @@ const THRESHOLD_LABELS: { id: Threshold; label: string }[] = [
   { id: "tumindig", label: "Tumindig" },
 ];
 
+// 📊 Refined Action-Oriented Meta Verbs
 const VERB_MAP: Record<Threshold, string> = {
-  huminga: "choosing to set down a weight",
+  huminga: "choosing to lessen our burden",
   dumaloy: "choosing an imperfect step",
-  tumindig: "choosing a quiet boundary",
+  tumindig: "choosing to hold a boundary",
 };
 
 const REALM_PHRASE_MAP: Record<Realm, string> = {
