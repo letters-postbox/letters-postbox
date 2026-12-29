@@ -63,7 +63,7 @@ export default function PostboxPage() {
   const [entries, setEntries] = useState<PostboxEntry[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // EXACT MODIFICATION: Changed from 300 to 140
+  // EXACT MODIFICATION: 140 character limit constraint
   const MAX_CHARS = 140;
 
   useEffect(() => {
@@ -299,12 +299,13 @@ export default function PostboxPage() {
         </div>
 
         {isSubmitted && !isViewingFeed ? (
+          /* EXACT MODIFICATION: Updated Confirmation Message */
           <div key="submitted-header" className="animate-soft-fade space-y-2 pt-3">
             <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#545454]">
-              {"Received and shared."}
+              {"You chose differently today."}
             </h1>
             <p className="font-sans text-sm md:text-base text-[#737373] leading-relaxed max-w-sm mx-auto pt-1">
-              {"Choosing differently takes time. The Postbox is always waiting for you. Balik ka lang ulit."}
+              {"Kapag handa ka na, balik ka lang ulit."}
             </p>
           </div>
         ) : isViewingFeed ? (
@@ -421,6 +422,7 @@ export default function PostboxPage() {
                 {/* Form */}
                 <form onSubmit={handleSubmit} className="space-y-6 pt-1 flex flex-col items-center">
                   <div className="space-y-1.5 w-full">
+                    {/* EXACT MODIFICATION: rows={2} and maxLength={140} */}
                     <textarea
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
