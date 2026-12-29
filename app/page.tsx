@@ -34,19 +34,19 @@ const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
 
 const PLACEHOLDER_MATRIX: Record<Realm, Record<Threshold, string>> = {
   corporate: {
-    huminga: "on choosing not to fix it for them",
-    dumaloy: "on choosing good enough over perfect",
-    tumindig: "on choosing not to be available 24/7",
+    huminga: "On choosing not to fix it for them...",
+    dumaloy: "On choosing good enough over perfect...",
+    tumindig: "On choosing not to be available 24/7...",
   },
   family: {
-    huminga: "on letting go of other people's stress",
-    dumaloy: "on taking action without overthinking",
-    tumindig: "on resting without feeling guilty",
+    huminga: "On letting go of other people's stress...",
+    dumaloy: "On taking action without overthinking...",
+    tumindig: "On resting without feeling guilty...",
   },
   relationships: {
-    huminga: "on stepping back from saving everyone",
-    dumaloy: "on stopping the need to prove yourself",
-    tumindig: "on putting your own needs first",
+    huminga: "On stepping back from saving everyone...",
+    dumaloy: "On stopping the need to prove yourself...",
+    tumindig: "On putting your own needs first...",
   },
 };
 
@@ -445,7 +445,7 @@ export default function PostboxPage() {
                       placeholder={currentPlaceholder}
                       rows={2}
                       maxLength={MAX_CHARS}
-                      className="w-full bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
+                      className="w-full bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#c5c0b8] placeholder:italic placeholder:font-normal placeholder:text-xs md:placeholder:text-sm focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
                     />
                     <div className="text-right text-[11px] font-sans text-[#a39c93] tracking-wide pr-1">
                       {MAX_CHARS - note.length} {"characters left"}
