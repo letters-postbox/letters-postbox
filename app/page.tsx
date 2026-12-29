@@ -430,7 +430,6 @@ export default function PostboxPage() {
                     {"Dahan-dahan, at your own pace and time."}
                   </p>
 
-                  {/* VISUAL FIX 1: Proper spacing between Drop to Postbox & Change Category */}
                   <div className="flex flex-col items-center gap-5 w-full pt-2">
                     <button
                       type="submit"
@@ -581,8 +580,8 @@ export default function PostboxPage() {
       </div>
 
       {/* 3. Micro-Footer Area */}
-      {/* VISUAL FIX 2: Increased vertical separation (pt-12, space-y-8) so Home floats gracefully above copyright */}
-      <footer className="text-center pt-12 pb-6 max-w-md mx-auto w-full space-y-8">
+      {/* EXPLICIT VISUAL FIX: Expanded gap (pt-16 pb-8 space-y-16) to ensure 'Home' sits comfortably high above copyright */}
+      <footer className="text-center pt-16 pb-8 max-w-md mx-auto w-full space-y-16">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
             <button
@@ -595,7 +594,7 @@ export default function PostboxPage() {
             </button>
           </div>
         )}
-        <div>
+        <div className="pt-4">
           <p className="font-sans text-[10px] tracking-widest text-[#a39c93] uppercase font-medium">
             {"© 2026 Light Up"}
           </p>
@@ -604,5 +603,4 @@ export default function PostboxPage() {
     </main>
   );
 }
-
 
