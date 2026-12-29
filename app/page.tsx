@@ -14,24 +14,26 @@ interface PostboxEntry {
   created_at?: string;
 }
 
+// 🎯 The 9 Specific Question Prompts
 const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
   corporate: {
-    huminga: "What small weight did you set down at work today?",
-    dumaloy: "What small, imperfect step did you take at work today?",
-    tumindig: "What quiet boundary did you hold at work today?",
+    huminga: "What work task or problem did you realize wasn't your job to fix today?",
+    dumaloy: "What did you finish at work today without overthinking it?",
+    tumindig: "Where did you say 'no' at work today to protect your time?",
   },
   family: {
-    huminga: "What small weight did you set down at home today?",
-    dumaloy: "What small, imperfect step did you take at home today?",
-    tumindig: "What quiet boundary did you hold at home today?",
+    huminga: "What household problem or family issue did you choose not to carry today?",
+    dumaloy: "What did you do at home today without worrying if it was done perfectly?",
+    tumindig: "How did you protect your personal time at home today?",
   },
   relationships: {
-    huminga: "What small weight did you set down in your relationships today?",
-    dumaloy: "What small, imperfect step did you take in your relationships today?",
-    tumindig: "What quiet boundary did you hold in your relationships today?",
+    huminga: "Whose mood or expectations did you stop worrying about today?",
+    dumaloy: "When were you able to just be yourself with someone today?",
+    tumindig: "Where did you set a clear limit with someone today?",
   },
 };
 
+// ✍️ The 9 Specific "On..." Placeholders
 const PLACEHOLDER_MATRIX: Record<Realm, Record<Threshold, string>> = {
   corporate: {
     huminga: "On choosing not to fix it for them...",
@@ -67,6 +69,18 @@ const THRESHOLD_LABELS: { id: Threshold; label: string }[] = [
   { id: "dumaloy", label: "Dumaloy" },
   { id: "tumindig", label: "Tumindig" },
 ];
+
+const VERB_MAP: Record<Threshold, string> = {
+  huminga: "choosing to set down a weight",
+  dumaloy: "choosing an imperfect step",
+  tumindig: "choosing a quiet boundary",
+};
+
+const REALM_PHRASE_MAP: Record<Realm, string> = {
+  corporate: "at work",
+  family: "at home",
+  relationships: "in our relationships",
+};
 
 export default function PostboxPage() {
   const [activeRealm, setActiveRealm] = useState<Realm | null>(null);
@@ -241,6 +255,41 @@ export default function PostboxPage() {
   const currentPlaceholder = activeRealm
     ? PLACEHOLDER_MATRIX[activeRealm][activeThreshold]
     : "Write here...";
+
+  // Dynamic Macro Calculation
+  const totalEntriesCount = entries.length;
+  const humingaCount = entries.filter((e) => e.threshold === "huminga").length;
+  const dumaloyCount = entries.filter((e) => e.threshold === "dumaloy").length;
+  const tumindigCount = entries.filter((e) => e.threshold === "tumindig").length;
+
+  const humingaPct = totalEntriesCount > 0 ? Math.round((humingaCount / totalEntriesCount) * 100) : 50;
+  const dumaloyPct = totalEntriesCount > 0 ? Math.round((dumaloyCount / totalEntriesCount) * 100) : 30;
+  const tumindigPct = totalEntriesCount > 0 ? Math.round((tumindigCount / totalEntriesCount) * 100) : 20;
+
+  // Determine dominant threshold
+  let topThreshold: Threshold = "huminga";
+  let topPct = humingaPct;
+  if (dumaloyPct > topPct) {
+    topThreshold = "dumaloy";
+    topPct = dumaloyPct;
+  }
+  if (tumindigPct > topPct) {
+    topThreshold = "tumindig";
+    topPct = tumindigPct;
+  }
+
+  // Determine dominant realm for top threshold
+  const realmCounts: Record<Realm, number> = { corporate: 0, family: 0, relationships: 0 };
+  const targetSubmissions = entries.filter((e) => e.threshold === topThreshold);
+  (targetSubmissions.length > 0 ? targetSubmissions : entries).forEach((e) => {
+    realmCounts[e.realm] = (realmCounts[e.realm] || 0) + 1;
+  });
+
+  let topRealm: Realm = "corporate";
+  if (realmCounts.family > realmCounts[topRealm]) topRealm = "family";
+  if (realmCounts.relationships > realmCounts[topRealm]) topRealm = "relationships";
+
+  const macroStatement = `In recent days, ${topPct}% of us are ${VERB_MAP[topThreshold]} ${REALM_PHRASE_MAP[topRealm]}.`;
 
   const safeIndex = Math.min(
     currentSwipeIndex,
@@ -483,7 +532,44 @@ export default function PostboxPage() {
           </div>
         ) : (
           <div className="animate-soft-fade space-y-6 py-2">
-            <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase border-b border-[#e8e6e1]/50 pb-3">
+            {/* MACRO COLLECTIVE MIRROR CARD */}
+            <div className="bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-5 md:p-6 space-y-3 text-center shadow-sm">
+              <span className="font-sans text-[10px] tracking-widest uppercase text-[#b0382b] font-medium">
+                {"Collective Tapestry"}
+              </span>
+              <p className="font-serif text-base md:text-lg text-[#545454] leading-snug">
+                {macroStatement}
+              </p>
+
+              {/* Soft Proportional Pulse Bar */}
+              <div className="space-y-1.5 pt-2">
+                <div className="flex h-2 w-full rounded-full overflow-hidden bg-[#e8e6e1]/50">
+                  <div
+                    style={{ width: `${humingaPct}%` }}
+                    className="bg-[#b0382b]/70 transition-all duration-500"
+                    title={`Huminga: ${humingaPct}%`}
+                  />
+                  <div
+                    style={{ width: `${dumaloyPct}%` }}
+                    className="bg-[#737373]/50 transition-all duration-500"
+                    title={`Dumaloy: ${dumaloyPct}%`}
+                  />
+                  <div
+                    style={{ width: `${tumindigPct}%` }}
+                    className="bg-[#a39c93]/40 transition-all duration-500"
+                    title={`Tumindig: ${tumindigPct}%`}
+                  />
+                </div>
+                <div className="flex justify-between text-[10px] font-sans text-[#a39c93] px-0.5">
+                  <span>{`Huminga (${humingaPct}%)`}</span>
+                  <span>{`Dumaloy (${dumaloyPct}%)`}</span>
+                  <span>{`Tumindig (${tumindigPct}%)`}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* REALM FILTERS FOR MICRO CARDS */}
+            <div className="flex justify-center gap-5 md:gap-6 font-sans text-xs tracking-wider uppercase border-b border-[#e8e6e1]/50 pb-3 pt-2">
               <button
                 type="button"
                 onClick={() => {
@@ -517,6 +603,7 @@ export default function PostboxPage() {
               ))}
             </div>
 
+            {/* MICRO CARDS VIEW */}
             <div className="space-y-4">
               {filteredEntries.length === 0 ? (
                 <div className="bg-[#ffffff]/60 border border-dashed border-[#e8e6e1] rounded-2xl p-6 text-center">
