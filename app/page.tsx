@@ -32,6 +32,24 @@ const PROMPT_MATRIX: Record<Realm, Record<Threshold, string>> = {
   },
 };
 
+const PLACEHOLDER_MATRIX: Record<Realm, Record<Threshold, string>> = {
+  corporate: {
+    huminga: "on choosing not to fix it for them",
+    dumaloy: "on choosing good enough over perfect",
+    tumindig: "on choosing not to be available 24/7",
+  },
+  family: {
+    huminga: "on letting go of other people's stress",
+    dumaloy: "on taking action without overthinking",
+    tumindig: "on resting without feeling guilty",
+  },
+  relationships: {
+    huminga: "on stepping back from saving everyone",
+    dumaloy: "on stopping the need to prove yourself",
+    tumindig: "on putting your own needs first",
+  },
+};
+
 const THRESHOLD_SUBTITLES: Record<Threshold, string> = {
   huminga: "Setting down a weight",
   dumaloy: "Taking an imperfect step",
@@ -70,6 +88,7 @@ export default function PostboxPage() {
     async function loadEntries() {
       const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
       if (url && key) {
         const cleanUrl = url.replace(/\/$/, "");
         try {
@@ -150,6 +169,7 @@ export default function PostboxPage() {
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
@@ -192,6 +212,7 @@ export default function PostboxPage() {
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
     if (url && key) {
       const cleanUrl = url.replace(/\/$/, "");
       try {
@@ -216,6 +237,10 @@ export default function PostboxPage() {
   const currentQuestion = activeRealm
     ? PROMPT_MATRIX[activeRealm][activeThreshold]
     : "";
+
+  const currentPlaceholder = activeRealm
+    ? PLACEHOLDER_MATRIX[activeRealm][activeThreshold]
+    : "Write here...";
 
   const safeIndex = Math.min(
     currentSwipeIndex,
@@ -248,6 +273,7 @@ export default function PostboxPage() {
     if (isLeftSwipe && safeIndex < filteredEntries.length - 1) {
       setCurrentSwipeIndex(safeIndex + 1);
     }
+
     if (isRightSwipe && safeIndex > 0) {
       setCurrentSwipeIndex(safeIndex - 1);
     }
@@ -416,7 +442,7 @@ export default function PostboxPage() {
                     <textarea
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
-                      placeholder="Write here..."
+                      placeholder={currentPlaceholder}
                       rows={2}
                       maxLength={MAX_CHARS}
                       className="w-full bg-[#ffffff] border border-[#e8e6e1] rounded-2xl p-4 md:p-5 text-sm md:text-base text-[#545454] placeholder-[#a39c93] placeholder:italic focus:outline-none focus:border-[#b0382b] transition-all resize-none font-sans leading-relaxed shadow-sm"
@@ -442,7 +468,6 @@ export default function PostboxPage() {
                     >
                       {"Drop to Postbox"}
                     </button>
-
                     <button
                       type="button"
                       onClick={() => setActiveRealm(null)}
@@ -580,7 +605,6 @@ export default function PostboxPage() {
       </div>
 
       {/* 3. Micro-Footer Area */}
-      {/* EXPLICIT VISUAL FIX: Expanded gap (pt-16 pb-8 space-y-16) to ensure 'Home' sits comfortably high above copyright */}
       <footer className="text-center pt-16 pb-8 max-w-md mx-auto w-full space-y-16">
         {(isSubmitted || isViewingFeed) && (
           <div className="animate-soft-fade">
@@ -603,4 +627,3 @@ export default function PostboxPage() {
     </main>
   );
 }
-
